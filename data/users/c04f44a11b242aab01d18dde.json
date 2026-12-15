@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797371758342,
+  "updatedAt": 1797373009235,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -59,18 +59,19 @@
             {
               "id": "f-ec3",
               "name": "EC3",
-              "weight": 18,
+              "weight": 20,
               "grade": "",
               "examTag": ""
             },
             {
               "id": "f-ex3",
               "name": "Ex3",
-              "weight": 18,
+              "weight": 0,
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "lab-fisica-2",
@@ -110,7 +111,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "prog-2",
@@ -171,7 +173,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "lab-prog-2",
@@ -218,7 +221,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "algebra-lineal",
@@ -279,7 +283,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "calculo-2",
@@ -340,7 +345,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "linguistica",
@@ -401,7 +407,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "realidad-nacional",
@@ -462,7 +469,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "ingles-basico",
@@ -523,7 +531,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "curso-1797371112614",
@@ -584,7 +593,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "curso-1797371117042",
@@ -645,7 +655,8 @@
               "grade": "",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         },
         {
           "id": "curso-1797371118272",
@@ -706,7 +717,8 @@
               "grade": "4",
               "examTag": ""
             }
-          ]
+          ],
+          "collapsed": false
         }
       ]
     }
@@ -770,18 +782,19 @@
         {
           "id": "f-ec3",
           "name": "EC3",
-          "weight": 18,
+          "weight": 20,
           "grade": "",
           "examTag": ""
         },
         {
           "id": "f-ex3",
           "name": "Ex3",
-          "weight": 18,
+          "weight": 0,
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "lab-fisica-2",
@@ -821,7 +834,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "prog-2",
@@ -882,7 +896,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "lab-prog-2",
@@ -929,7 +944,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "algebra-lineal",
@@ -990,7 +1006,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "calculo-2",
@@ -1051,7 +1068,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "linguistica",
@@ -1112,7 +1130,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "realidad-nacional",
@@ -1173,7 +1192,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "ingles-basico",
@@ -1234,7 +1254,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "curso-1797371112614",
@@ -1295,7 +1316,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "curso-1797371117042",
@@ -1356,7 +1378,8 @@
           "grade": "",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     },
     {
       "id": "curso-1797371118272",
@@ -1417,7 +1440,8 @@
           "grade": "4",
           "examTag": ""
         }
-      ]
+      ],
+      "collapsed": false
     }
   ]
 }
