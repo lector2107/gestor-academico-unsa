@@ -4,77 +4,108 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestor Académico UNSA 2026-B — Ingeniería Electrónica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & IDENTIDAD UNSA (GUINDA / DORADO)
+       1. DESIGN TOKENS — LINEAR / VERCEL GLASSMORPHISM + IDENTIDAD UNSA
        ========================================================================= */
     :root {
-      --unsa-guinda: #7a1c2e;
-      --unsa-guinda-bright: #a8243e;
-      --unsa-guinda-soft: rgba(168, 36, 62, 0.16);
-      --unsa-gold: #e0b84c;
-      --unsa-gold-soft: rgba(224, 184, 76, 0.16);
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --indigo: #7c83ff;
-      --indigo-soft: rgba(124, 131, 255, 0.15);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --unsa-guinda: #80132e;
+      --unsa-guinda-bright: #b82348;
+      --unsa-guinda-soft: rgba(184, 35, 72, 0.16);
+      --unsa-gold: #e5b84b;
+      --unsa-gold-soft: rgba(229, 184, 75, 0.14);
+
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --emerald: #22c55e;
+      --emerald-soft: rgba(34, 197, 94, 0.14);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-soft: rgba(245, 158, 11, 0.14);
       --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.15);
+      --rose-soft: rgba(244, 63, 94, 0.14);
       --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.15);
+      --sky-soft: rgba(56, 189, 248, 0.14);
 
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --transition: 0.18s ease;
+      --radius-sm: 9px;
+      --radius-md: 13px;
+      --radius-lg: 18px;
+      --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="dark"] {
-      --bg-body: #090b10;
-      --bg-header: rgba(9, 11, 16, 0.88);
-      --bg-surface: #12151e;
-      --bg-surface-2: #181c28;
-      --bg-input: #0d1017;
-      --border: #202636;
-      --border-strong: #2e374d;
-      --text-main: #eef1f7;
-      --text-muted: #98a2b3;
-      --text-dim: #667085;
-      --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.72);
-      --chart-grid: rgba(152, 162, 179, 0.13);
+      --bg-body: #09090b;
+      --bg-header: rgba(9, 9, 11, 0.78);
+      --bg-surface: rgba(20, 20, 25, 0.72);
+      --bg-surface-2: rgba(28, 28, 35, 0.78);
+      --bg-input: rgba(12, 12, 16, 0.86);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.75);
+      --chart-grid: rgba(255, 255, 255, 0.08);
     }
 
     [data-theme="light"] {
-      --unsa-gold: #b8860b;
-      --unsa-gold-soft: rgba(184, 134, 11, 0.13);
-      --bg-body: #f5f6fa;
-      --bg-header: rgba(255, 255, 255, 0.92);
-      --bg-surface: #ffffff;
-      --bg-surface-2: #f8f9fc;
-      --bg-input: #f1f3f8;
-      --border: #e2e6f0;
-      --border-strong: #cbd2e2;
-      --text-main: #111827;
-      --text-muted: #4b5563;
-      --text-dim: #6b7280;
-      --shadow: 0 10px 26px -12px rgba(17, 24, 39, 0.09);
-      --chart-grid: rgba(17, 24, 39, 0.09);
+      --unsa-gold: #b45309;
+      --unsa-gold-soft: rgba(180, 83, 9, 0.11);
+      --emerald: #16a34a;
+      --emerald-soft: rgba(22, 163, 74, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.11);
+      --bg-body: #f4f4f5;
+      --bg-header: rgba(250, 250, 250, 0.84);
+      --bg-surface: rgba(255, 255, 255, 0.82);
+      --bg-surface-2: rgba(244, 244, 245, 0.88);
+      --bg-input: rgba(255, 255, 255, 0.94);
+      --border: rgba(9, 9, 11, 0.08);
+      --border-strong: rgba(9, 9, 11, 0.15);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --text-main: #09090b;
+      --text-muted: #52525b;
+      --text-dim: #71717a;
+      --shadow: 0 12px 30px -14px rgba(9, 9, 11, 0.1);
+      --chart-grid: rgba(9, 9, 11, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-body);
-      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(122, 28, 46, 0.18), transparent 65%);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 15% -10%, rgba(184, 35, 72, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% -10%, rgba(229, 184, 75, 0.09), transparent 60%);
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
       transition: background-color var(--transition), color var(--transition);
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorphism limpio + tipografía tabular para números */
+    .kpi-card, .collapsible-card, .chart-card, .filter-panel, .course-card, .auth-card, .modal-box {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--glass-highlight), var(--shadow);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .kpi-card:hover, .collapsible-card:hover, .course-card:hover {
+      border-color: var(--border-strong);
+    }
+    .kpi-big, .metric-val, .pond-val, .pomo-time, .target-input, .sim-num-input, .credits-input, .auth-code-input, .user-pill code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -1237,78 +1268,30 @@
       border-bottom: none;
     }
 
-    .cal-list { display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; }
-    .cal-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 10px; border-radius: var(--radius-sm);
-      background: var(--bg-input); border: 1px solid var(--border);
-      font-size: 12px; cursor: pointer; transition: border-color 0.15s ease;
+    .cal-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
     }
-    .cal-item:hover { border-color: var(--unsa-gold); }
-
-    .schedule-form {
+    .cal-form {
       display: grid;
-      grid-template-columns: 1.2fr 1.5fr 1fr 1fr 1fr auto;
+      grid-template-columns: 1.3fr 1fr 1.8fr 1fr 0.85fr auto;
       gap: 6px;
       margin-bottom: 12px;
       align-items: center;
     }
-    @media (max-width: 780px) { .schedule-form { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 860px) { .cal-form { grid-template-columns: 1fr 1fr; } }
 
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(125px, 1fr));
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+    .cal-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
+    .cal-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      background: var(--bg-input); border: 1px solid var(--border);
+      font-size: 12.5px; transition: border-color 0.15s ease;
     }
-    .sched-day-col {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px;
-      min-height: 110px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .sched-day-col.is-today {
-      border-color: var(--unsa-gold);
-      background: linear-gradient(180deg, var(--unsa-gold-soft), var(--bg-input) 45%);
-    }
-    .sched-day-head {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sched-day-col.is-today .sched-day-head { color: var(--unsa-gold); }
-    .sched-block {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--unsa-guinda-bright);
-      border-radius: 6px;
-      padding: 6px 7px;
-      font-size: 11.5px;
-      position: relative;
-    }
-    .sched-block.is-now {
-      border-color: var(--emerald);
-      border-left-color: var(--emerald);
-      box-shadow: 0 0 0 2px var(--emerald-soft);
-    }
-    .sched-block-del {
-      position: absolute; top: 3px; right: 4px;
-      background: transparent; border: none; color: var(--text-dim);
-      cursor: pointer; font-size: 11px; padding: 1px 4px;
-    }
-    .sched-block-del:hover { color: var(--rose); }
+    .cal-item:hover { border-color: var(--unsa-gold); }
+    .cal-item.is-done { opacity: 0.55; text-decoration: line-through; }
+    .cal-item-left { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; cursor: pointer; }
+    .cal-item-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     @media print {
       body { background: #fff !important; color: #000 !important; }
@@ -1581,41 +1564,37 @@
       </div>
     </section>
 
-    <!-- Paneles Colapsables 2: Calendario de Exámenes/Entregas & Horario Semanal -->
-    <section class="tools-grid">
-      <div class="collapsible-card">
-        <div class="collapsible-head" data-toggle-panel="calendar-body">
-          <span>📅 Próximos Exámenes y Entregas</span>
-          <span id="calendar-chevron">▾</span>
-        </div>
-        <div id="calendar-body" class="collapsible-body hidden">
-          <div id="calendar-list" class="cal-list"></div>
-        </div>
+    <!-- Agenda de Exámenes y Entregas (Ancho completo) -->
+    <section class="collapsible-card">
+      <div class="collapsible-head" data-toggle-panel="calendar-body">
+        <span style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>📅 Agenda de Exámenes y Entregas</span>
+          <span id="cal-summary-badge" class="delta-badge delta-zero">0 pendientes</span>
+        </span>
+        <span id="calendar-chevron">▾</span>
       </div>
-
-      <div class="collapsible-card">
-        <div class="collapsible-head" data-toggle-panel="schedule-body">
-          <span>🗓️ Horario Semanal UNSA (Lun–Sáb)</span>
-          <span id="schedule-chevron">▾</span>
+      <div id="calendar-body" class="collapsible-body hidden">
+        <form id="deadline-add-form" class="cal-form">
+          <select id="dl-course" class="field-select" required></select>
+          <select id="dl-kind" class="field-select">
+            <option value="exam">📝 Examen</option>
+            <option value="delivery">📄 Entrega / Práctica</option>
+            <option value="lab">🔬 Laboratorio</option>
+          </select>
+          <input id="dl-title" type="text" placeholder="Ej: Examen 3 / Informe Lab 4" class="field-input" required />
+          <input id="dl-date" type="date" class="field-input" required />
+          <input id="dl-time" type="time" class="field-input" title="Hora opcional" />
+          <button type="submit" class="btn btn-primary btn-sm">+ Agregar</button>
+        </form>
+        <div class="cal-toolbar">
+          <div id="cal-filter-bar" class="filter-buttons">
+            <button type="button" class="filter-btn active" data-cal-filter="all">Todos</button>
+            <button type="button" class="filter-btn" data-cal-filter="exam">📝 Exámenes</button>
+            <button type="button" class="filter-btn" data-cal-filter="delivery">📄 Entregas / Labs</button>
+            <button type="button" class="filter-btn" data-cal-filter="week">⏰ Esta semana (≤7d)</button>
+          </div>
         </div>
-        <div id="schedule-body" class="collapsible-body hidden">
-          <form id="schedule-add-form" class="schedule-form">
-            <select id="sched-day" class="field-select" required>
-              <option value="1">Lunes</option>
-              <option value="2">Martes</option>
-              <option value="3">Miércoles</option>
-              <option value="4">Jueves</option>
-              <option value="5">Viernes</option>
-              <option value="6">Sábado</option>
-            </select>
-            <input id="sched-course" type="text" placeholder="Curso (ej. Física II)" class="field-input" required />
-            <input id="sched-room" type="text" placeholder="Aula (ej. Lab 201)" class="field-input" />
-            <input id="sched-start" type="time" value="08:00" class="field-input" required />
-            <input id="sched-end" type="time" value="10:00" class="field-input" required />
-            <button type="submit" class="btn btn-primary btn-sm">+ Clase</button>
-          </form>
-          <div id="schedule-grid" class="schedule-grid"></div>
-        </div>
+        <div id="calendar-list" class="cal-list"></div>
       </div>
     </section>
 
@@ -1848,11 +1827,7 @@
           updatedAt: 0,
           activeSemester: '2026-B',
           semesters: {},
-          schedule: [
-            { id: 'sch-1', day: 1, start: '07:00', end: '09:00', courseName: 'Física II', room: 'Pab. Física' },
-            { id: 'sch-2', day: 2, start: '09:00', end: '11:00', courseName: 'Cálculo II', room: 'Aula 204' },
-            { id: 'sch-3', day: 3, start: '14:00', end: '16:00', courseName: 'Prog. II', room: 'Lab. Cómputo' }
-          ],
+          deadlines: [],
           targetGrade: 10.5,
           ppaPrevAvg: 14.5,
           ppaPrevCredits: 44,
@@ -2034,7 +2009,7 @@
         const base = getOwnerDefaultState();
         base.ppaPrevAvg = 14;
         base.ppaPrevCredits = 40;
-        base.schedule = [];
+        base.deadlines = [];
         base.semesters = {};
         base.courses = base.courses.map(c => ({
           ...c,
@@ -2088,7 +2063,7 @@
           updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
           activeSemester: activeSem,
           semesters,
-          schedule: Array.isArray(parsed.schedule) ? parsed.schedule : [],
+          deadlines: Array.isArray(parsed.deadlines) ? parsed.deadlines : [],
           targetGrade: typeof parsed.targetGrade === 'number' ? parsed.targetGrade : 10.5,
           ppaPrevAvg: typeof parsed.ppaPrevAvg === 'number' ? parsed.ppaPrevAvg : base.ppaPrevAvg,
           ppaPrevCredits: typeof parsed.ppaPrevCredits === 'number' ? parsed.ppaPrevCredits : base.ppaPrevCredits,
@@ -2934,99 +2909,137 @@
         badge.className = `delta-badge ${diff > 0.005 ? 'delta-pos' : (diff < -0.005 ? 'delta-neg' : 'delta-zero')}`;
       }
 
+      let activeCalFilter = 'all';
+
+      function renderCalendarCourseOptions() {
+        const sel = document.getElementById('dl-course');
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = appState.courses.map(c =>
+          `<option value="${escapeHtml(c.id)}">${escapeHtml(c.shortName || c.name)}</option>`
+        ).join('') + `<option value="general">General / Otro</option>`;
+        if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+      }
+
       function renderCalendarPanel() {
+        renderCalendarCourseOptions();
         const listEl = document.getElementById('calendar-list');
+        const sumBadge = document.getElementById('cal-summary-badge');
         if (!listEl) return;
+
         const items = [];
+        // 1. Deadlines explícitos en agenda
+        (appState.deadlines || []).forEach(dl => {
+          const courseObj = appState.courses.find(c => c.id === dl.courseId);
+          const days = getDaysRemaining(dl.date);
+          items.push({
+            source: 'deadline',
+            id: dl.id,
+            kind: dl.kind || 'delivery',
+            courseId: dl.courseId,
+            courseName: courseObj ? (courseObj.shortName || courseObj.name) : 'General',
+            title: dl.title,
+            date: dl.date,
+            time: dl.time || '',
+            done: Boolean(dl.done),
+            days,
+            sortKey: dl.done ? 50000 : (days !== null ? days : 9998)
+          });
+        });
+
+        // 2. Fechas de próximo examen dentro de cada curso
         appState.courses.forEach(c => {
           const days = getDaysRemaining(c.nextExamDate);
           if (days !== null) {
             items.push({
+              source: 'course-exam',
               kind: 'exam',
               courseId: c.id,
               courseName: c.shortName || c.name,
-              title: `Examen (${c.nextExamDate})`,
-              sortKey: days,
-              days
+              title: 'Próximo examen del curso',
+              date: c.nextExamDate,
+              time: '',
+              done: false,
+              days,
+              sortKey: days
             });
           }
+          // 3. Tareas pendientes dentro de cada curso
           (c.tasks || []).forEach(t => {
             if (!t.done) {
               items.push({
-                kind: 'task',
+                source: 'task',
+                kind: 'delivery',
                 courseId: c.id,
                 courseName: c.shortName || c.name,
                 title: t.text,
+                date: '',
+                time: '',
+                done: false,
+                days: null,
                 sortKey: 9999
               });
             }
           });
         });
+
         items.sort((a, b) => a.sortKey - b.sortKey);
 
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="kpi-sub">Sin exámenes ni tareas pendientes. Agrega fechas o tareas dentro de cada curso.</div>`;
+        // Badge resumen en cabecera
+        const activePending = items.filter(i => !i.done);
+        const urgentCount = activePending.filter(i => i.days !== null && i.days <= 3).length;
+        if (sumBadge) {
+          if (urgentCount > 0) {
+            sumBadge.className = 'delta-badge delta-neg';
+            sumBadge.textContent = `${urgentCount} urgente(s) • ${activePending.length} total`;
+          } else {
+            sumBadge.className = activePending.length > 0 ? 'delta-badge delta-pos' : 'delta-badge delta-zero';
+            sumBadge.textContent = `${activePending.length} pendiente(s)`;
+          }
+        }
+
+        // Aplicar filtro activo
+        const filtered = items.filter(it => {
+          if (activeCalFilter === 'exam') return it.kind === 'exam';
+          if (activeCalFilter === 'delivery') return it.kind === 'delivery' || it.kind === 'lab';
+          if (activeCalFilter === 'week') return it.days !== null && it.days >= 0 && it.days <= 7 && !it.done;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="kpi-sub">No hay exámenes ni entregas en esta vista. Agrega uno arriba 👆</div>`;
           return;
         }
-        listEl.innerHTML = items.map(it => {
-          let badge = `<span class="delta-badge delta-zero">Tarea</span>`;
-          if (it.kind === 'exam') {
-            if (it.days < 0) badge = `<span class="delta-badge delta-zero">Hace ${Math.abs(it.days)}d</span>`;
+
+        listEl.innerHTML = filtered.map(it => {
+          const icon = it.kind === 'exam' ? '📝' : (it.kind === 'lab' ? '🔬' : '📄');
+          let badge = `<span class="delta-badge delta-zero">Sin fecha</span>`;
+          if (it.done) {
+            badge = `<span class="delta-badge delta-pos">Completado ✓</span>`;
+          } else if (it.days !== null) {
+            if (it.days < 0) badge = `<span class="delta-badge delta-neg">Venció hace ${Math.abs(it.days)}d</span>`;
             else if (it.days === 0) badge = `<span class="delta-badge delta-neg">¡Es hoy!</span>`;
             else if (it.days === 1) badge = `<span class="delta-badge delta-neg">¡Mañana!</span>`;
             else if (it.days <= 7) badge = `<span class="delta-badge delta-neg">En ${it.days} días</span>`;
             else badge = `<span class="delta-badge delta-pos">En ${it.days} días</span>`;
           }
+          const dateMeta = it.date ? `${it.date}${it.time ? ' ' + it.time : ''}` : 'Tarea del curso';
           return `
-            <div class="cal-item" data-jump-course="${escapeHtml(it.courseId)}">
-              <div>
-                <strong>${it.kind === 'exam' ? '📝' : '✅'} ${escapeHtml(it.courseName)}</strong>
-                <span class="kpi-sub"> • ${escapeHtml(it.title)}</span>
+            <div class="cal-item ${it.done ? 'is-done' : ''}">
+              <div class="cal-item-left" data-jump-course="${escapeHtml(it.courseId)}">
+                <span>${icon}</span>
+                <div style="min-width:0;">
+                  <div><strong>${escapeHtml(it.courseName)}</strong> — ${escapeHtml(it.title)}</div>
+                  <div class="kpi-sub" style="font-size:11px;">${escapeHtml(dateMeta)}</div>
+                </div>
               </div>
-              ${badge}
-            </div>
-          `;
-        }).join('');
-      }
-
-      function renderSchedulePanel() {
-        const gridEl = document.getElementById('schedule-grid');
-        if (!gridEl) return;
-        const days = [
-          { num: 1, label: 'Lunes' },
-          { num: 2, label: 'Martes' },
-          { num: 3, label: 'Miércoles' },
-          { num: 4, label: 'Jueves' },
-          { num: 5, label: 'Viernes' },
-          { num: 6, label: 'Sábado' }
-        ];
-        const now = new Date();
-        const todayNum = now.getDay(); // 0=Dom, 1=Lun..6=Sáb
-        const curTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        const blocks = appState.schedule || [];
-
-        gridEl.innerHTML = days.map(d => {
-          const isToday = d.num === todayNum;
-          const dayBlocks = blocks.filter(b => Number(b.day) === d.num).sort((a, b) => a.start.localeCompare(b.start));
-          return `
-            <div class="sched-day-col ${isToday ? 'is-today' : ''}">
-              <div class="sched-day-head">
-                <span>${d.label}</span>
-                ${isToday ? '<span style="font-size:10px;">HOY</span>' : ''}
+              <div class="cal-item-right">
+                ${badge}
+                ${it.source === 'deadline' ? `
+                  <button type="button" class="icon-btn" data-dl-toggle="${escapeHtml(it.id)}" title="Marcar completado">✓</button>
+                  <button type="button" class="icon-btn del" data-dl-del="${escapeHtml(it.id)}" title="Eliminar">✕</button>
+                ` : ''}
               </div>
-              ${dayBlocks.length === 0 ? `<div class="kpi-sub" style="font-size:11px;">Libre</div>` :
-                dayBlocks.map(b => {
-                  const isNow = isToday && curTime >= b.start && curTime <= b.end;
-                  return `
-                    <div class="sched-block ${isNow ? 'is-now' : ''}">
-                      <button type="button" class="sched-block-del" data-del-sched="${escapeHtml(b.id)}" title="Quitar">✕</button>
-                      <div style="font-weight:800; padding-right:14px;">${escapeHtml(b.courseName)}</div>
-                      <div style="color:var(--unsa-gold); font-size:10.5px; font-weight:700;">${escapeHtml(b.start)}–${escapeHtml(b.end)}${isNow ? ' • AHORA' : ''}</div>
-                      ${b.room ? `<div style="color:var(--text-dim); font-size:10.5px;">📍 ${escapeHtml(b.room)}</div>` : ''}
-                    </div>
-                  `;
-                }).join('')
-              }
             </div>
           `;
         }).join('');
@@ -3215,7 +3228,6 @@
         const curSum = simMode ? computeGlobalSummary(true) : realSum;
         renderSemesterSelect();
         renderCalendarPanel();
-        renderSchedulePanel();
         renderCourseTabs(curSum.statsList);
 
         let visibleCount = 0;
@@ -4162,38 +4174,66 @@
         renderAll();
       });
 
-      document.getElementById('calendar-list').addEventListener('click', (e) => {
-        const item = e.target.closest('[data-jump-course]');
-        if (!item) return;
-        activeCourseFilter = item.dataset.jumpCourse;
-        activeStatusFilter = 'all';
-        renderAll();
-      });
-
-      document.getElementById('schedule-add-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const day = parseInt(document.getElementById('sched-day').value, 10);
-        const courseName = document.getElementById('sched-course').value.trim();
-        const room = document.getElementById('sched-room').value.trim();
-        const start = document.getElementById('sched-start').value;
-        const end = document.getElementById('sched-end').value;
-        if (!courseName || !start || !end) return;
-        if (!Array.isArray(appState.schedule)) appState.schedule = [];
-        appState.schedule.push({ id: 'sch-' + Date.now(), day, courseName, room, start, end });
-        document.getElementById('sched-course').value = '';
-        document.getElementById('sched-room').value = '';
-        saveState(true);
-        renderSchedulePanel();
-        showToast('Clase agregada al horario ✓');
-      });
-
-      document.getElementById('schedule-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-del-sched]');
+      document.getElementById('cal-filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cal-filter]');
         if (!btn) return;
-        const id = btn.dataset.delSched;
-        appState.schedule = (appState.schedule || []).filter(b => b.id !== id);
+        activeCalFilter = btn.dataset.calFilter;
+        document.querySelectorAll('#cal-filter-bar .filter-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.calFilter === activeCalFilter)
+        );
+        renderCalendarPanel();
+      });
+
+      document.getElementById('deadline-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const courseId = document.getElementById('dl-course').value;
+        const kind = document.getElementById('dl-kind').value;
+        const title = document.getElementById('dl-title').value.trim();
+        const date = document.getElementById('dl-date').value;
+        const time = document.getElementById('dl-time').value;
+        if (!title || !date) return;
+        if (!Array.isArray(appState.deadlines)) appState.deadlines = [];
+        appState.deadlines.push({
+          id: 'dl-' + Date.now(),
+          courseId,
+          kind,
+          title,
+          date,
+          time,
+          done: false
+        });
+        document.getElementById('dl-title').value = '';
         saveState(true);
-        renderSchedulePanel();
+        renderCalendarPanel();
+        showToast('Agregado a la agenda ✓');
+      });
+
+      document.getElementById('calendar-list').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-dl-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.dlToggle;
+          const item = (appState.deadlines || []).find(d => d.id === id);
+          if (item) {
+            item.done = !item.done;
+            saveState(true);
+            renderCalendarPanel();
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-dl-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.dlDel;
+          appState.deadlines = (appState.deadlines || []).filter(d => d.id !== id);
+          saveState(true);
+          renderCalendarPanel();
+          return;
+        }
+        const jumpEl = e.target.closest('[data-jump-course]');
+        if (jumpEl && jumpEl.dataset.jumpCourse !== 'general') {
+          activeCourseFilter = jumpEl.dataset.jumpCourse;
+          activeStatusFilter = 'all';
+          renderAll();
+        }
       });
 
       document.getElementById('btn-collapse-approved').addEventListener('click', () => {
