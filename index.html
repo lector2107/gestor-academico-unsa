@@ -9,22 +9,22 @@
        1. DESIGN TOKENS & IDENTIDAD UNSA (GUINDA / DORADO)
        ========================================================================= */
     :root {
-      --unsa-guinda: #800020;
-      --unsa-guinda-bright: #9e1b32;
-      --unsa-guinda-soft: rgba(158, 27, 50, 0.18);
-      --unsa-gold: #eab308;
-      --unsa-gold-soft: rgba(234, 179, 8, 0.16);
+      --unsa-guinda: #7a1c2e;
+      --unsa-guinda-bright: #a8243e;
+      --unsa-guinda-soft: rgba(168, 36, 62, 0.16);
+      --unsa-gold: #e0b84c;
+      --unsa-gold-soft: rgba(224, 184, 76, 0.16);
 
-      --indigo: #6366f1;
-      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --indigo: #7c83ff;
+      --indigo-soft: rgba(124, 131, 255, 0.15);
       --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-soft: rgba(16, 185, 129, 0.15);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-soft: rgba(245, 158, 11, 0.15);
       --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.16);
+      --rose-soft: rgba(244, 63, 94, 0.15);
       --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.16);
+      --sky-soft: rgba(56, 189, 248, 0.15);
 
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -33,33 +33,35 @@
     }
 
     [data-theme="dark"] {
-      --bg-body: #0b0e14;
-      --bg-header: rgba(11, 14, 20, 0.92);
-      --bg-surface: #131823;
-      --bg-surface-2: #1a2130;
-      --bg-input: #0e121b;
-      --border: #242d3f;
-      --border-strong: #354158;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
-      --chart-grid: rgba(148, 163, 184, 0.14);
+      --bg-body: #090b10;
+      --bg-header: rgba(9, 11, 16, 0.88);
+      --bg-surface: #12151e;
+      --bg-surface-2: #181c28;
+      --bg-input: #0d1017;
+      --border: #202636;
+      --border-strong: #2e374d;
+      --text-main: #eef1f7;
+      --text-muted: #98a2b3;
+      --text-dim: #667085;
+      --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.72);
+      --chart-grid: rgba(152, 162, 179, 0.13);
     }
 
     [data-theme="light"] {
-      --bg-body: #f4f6f9;
-      --bg-header: rgba(255, 255, 255, 0.94);
+      --unsa-gold: #b8860b;
+      --unsa-gold-soft: rgba(184, 134, 11, 0.13);
+      --bg-body: #f5f6fa;
+      --bg-header: rgba(255, 255, 255, 0.92);
       --bg-surface: #ffffff;
-      --bg-surface-2: #f8fafc;
-      --bg-input: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.1);
-      --chart-grid: rgba(15, 23, 42, 0.1);
+      --bg-surface-2: #f8f9fc;
+      --bg-input: #f1f3f8;
+      --border: #e2e6f0;
+      --border-strong: #cbd2e2;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
+      --shadow: 0 10px 26px -12px rgba(17, 24, 39, 0.09);
+      --chart-grid: rgba(17, 24, 39, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,6 +69,7 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-body);
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(122, 28, 46, 0.18), transparent 65%);
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
@@ -930,7 +933,7 @@
 
     .eval-head {
       display: grid;
-      grid-template-columns: 3fr 1.3fr 1.1fr 1.5fr 1fr 68px;
+      grid-template-columns: 3fr 1.1fr 1.5fr 1fr 68px;
       gap: 10px;
       padding: 0 8px;
       font-size: 11px;
@@ -941,7 +944,7 @@
 
     .eval-row {
       display: grid;
-      grid-template-columns: 3fr 1.3fr 1.1fr 1.5fr 1fr 68px;
+      grid-template-columns: 3fr 1.1fr 1.5fr 1fr 68px;
       gap: 10px;
       align-items: center;
       padding: 8px 10px;
@@ -1073,7 +1076,7 @@
     @media (max-width: 780px) {
       .eval-head { display: none; }
       .eval-row { grid-template-columns: 1fr 1fr; padding: 12px; }
-      .eval-col-name, .eval-col-tag { grid-column: 1 / -1; }
+      .eval-col-name { grid-column: 1 / -1; }
       .mobile-label { display: block; }
       .pond-val { text-align: left; }
     }
@@ -1200,6 +1203,113 @@
       display: flex; align-items: center; gap: 8px;
     }
 
+    /* =========================================================================
+       10. HORARIO SEMANAL, CALENDARIO, SEMESTRES & MODO COMPACTO
+       ========================================================================= */
+    .semester-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+    }
+    .semester-select {
+      background: transparent;
+      color: var(--unsa-gold);
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      padding: 2px 4px;
+    }
+    .semester-select option { background: var(--bg-surface); color: var(--text-main); }
+
+    .course-card.is-collapsed .sub-bar,
+    .course-card.is-collapsed .evals-body,
+    .course-card.is-collapsed .course-tabs-section {
+      display: none !important;
+    }
+    .course-card.is-collapsed .course-header {
+      border-bottom: none;
+    }
+
+    .cal-list { display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; }
+    .cal-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--bg-input); border: 1px solid var(--border);
+      font-size: 12px; cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .cal-item:hover { border-color: var(--unsa-gold); }
+
+    .schedule-form {
+      display: grid;
+      grid-template-columns: 1.2fr 1.5fr 1fr 1fr 1fr auto;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .schedule-form { grid-template-columns: 1fr 1fr; } }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(125px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .sched-day-col {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sched-day-col.is-today {
+      border-color: var(--unsa-gold);
+      background: linear-gradient(180deg, var(--unsa-gold-soft), var(--bg-input) 45%);
+    }
+    .sched-day-head {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sched-day-col.is-today .sched-day-head { color: var(--unsa-gold); }
+    .sched-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--unsa-guinda-bright);
+      border-radius: 6px;
+      padding: 6px 7px;
+      font-size: 11.5px;
+      position: relative;
+    }
+    .sched-block.is-now {
+      border-color: var(--emerald);
+      border-left-color: var(--emerald);
+      box-shadow: 0 0 0 2px var(--emerald-soft);
+    }
+    .sched-block-del {
+      position: absolute; top: 3px; right: 4px;
+      background: transparent; border: none; color: var(--text-dim);
+      cursor: pointer; font-size: 11px; padding: 1px 4px;
+    }
+    .sched-block-del:hover { color: var(--rose); }
+
     @media print {
       body { background: #fff !important; color: #000 !important; }
       .header-actions, .filter-panel, .sim-command-bar, .course-sim-panel,
@@ -1284,6 +1394,13 @@
           <code id="active-user-badge">UNSA-2026</code>
           <button id="btn-profile-edit" type="button" class="pomo-btn" title="Cambiar nombre de usuario o PIN">⚙️</button>
           <button id="btn-switch-user" type="button" class="pomo-btn" title="Cambiar de usuario">⇄</button>
+        </div>
+
+        <!-- Selector de Semestre (Historial) -->
+        <div class="semester-pill" title="Cambiar o crear semestre académico">
+          <span style="font-size:12px;">📚</span>
+          <select id="semester-select" class="semester-select"></select>
+          <button id="btn-new-semester" type="button" class="pomo-btn" title="Crear nuevo semestre">+</button>
         </div>
 
         <!-- Botón Sincronización GitHub -->
@@ -1459,6 +1576,45 @@
               <span id="ppa-impact-badge" class="delta-badge delta-zero">0.00</span>
             </div>
           </div>
+          <div id="ppa-auto-note" class="kpi-sub" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paneles Colapsables 2: Calendario de Exámenes/Entregas & Horario Semanal -->
+    <section class="tools-grid">
+      <div class="collapsible-card">
+        <div class="collapsible-head" data-toggle-panel="calendar-body">
+          <span>📅 Próximos Exámenes y Entregas</span>
+          <span id="calendar-chevron">▾</span>
+        </div>
+        <div id="calendar-body" class="collapsible-body hidden">
+          <div id="calendar-list" class="cal-list"></div>
+        </div>
+      </div>
+
+      <div class="collapsible-card">
+        <div class="collapsible-head" data-toggle-panel="schedule-body">
+          <span>🗓️ Horario Semanal UNSA (Lun–Sáb)</span>
+          <span id="schedule-chevron">▾</span>
+        </div>
+        <div id="schedule-body" class="collapsible-body hidden">
+          <form id="schedule-add-form" class="schedule-form">
+            <select id="sched-day" class="field-select" required>
+              <option value="1">Lunes</option>
+              <option value="2">Martes</option>
+              <option value="3">Miércoles</option>
+              <option value="4">Jueves</option>
+              <option value="5">Viernes</option>
+              <option value="6">Sábado</option>
+            </select>
+            <input id="sched-course" type="text" placeholder="Curso (ej. Física II)" class="field-input" required />
+            <input id="sched-room" type="text" placeholder="Aula (ej. Lab 201)" class="field-input" />
+            <input id="sched-start" type="time" value="08:00" class="field-input" required />
+            <input id="sched-end" type="time" value="10:00" class="field-input" required />
+            <button type="submit" class="btn btn-primary btn-sm">+ Clase</button>
+          </form>
+          <div id="schedule-grid" class="schedule-grid"></div>
         </div>
       </div>
     </section>
@@ -1487,7 +1643,11 @@
           <button type="button" class="filter-btn" data-status-filter="approved">Aprobados</button>
           <button type="button" class="filter-btn" data-status-filter="pending">En Progreso / Riesgo</button>
         </div>
-        <span id="visible-courses-count" class="kpi-sub">Mostrando 9 de 9 cursos</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="btn-collapse-approved" type="button" class="btn btn-xs" title="Contraer cursos ya aprobados">📦 Colapsar aprobados</button>
+          <button id="btn-collapse-all" type="button" class="btn btn-xs" title="Contraer o expandir todos los cursos">↕️ Colapsar todos</button>
+          <span id="visible-courses-count" class="kpi-sub">Mostrando 9 de 9 cursos</span>
+        </div>
       </div>
       <div id="course-tabs" class="course-tabs"></div>
     </section>
@@ -1626,6 +1786,27 @@
     </form>
   </div>
 
+  <!-- Modal Nuevo Semestre -->
+  <div id="semester-modal" class="modal-backdrop hidden">
+    <form id="semester-form" class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:15.5px; font-weight:800;">📚 Crear Nuevo Semestre</h3>
+        <button id="semester-close" type="button" class="icon-btn">✕</button>
+      </div>
+      <div>
+        <label class="sync-field-label" for="semester-name-input">Nombre del semestre (ej. 2027-A o 2026-A):</label>
+        <input id="semester-name-input" type="text" maxlength="16" placeholder="Ej: 2027-A" class="field-input" style="font-weight:700; text-transform:uppercase;" required />
+      </div>
+      <div class="sync-note">
+        Se guardarán tus cursos actuales en el semestre vigente y se creará el nuevo ciclo. El <strong>PPA Histórico</strong> se calculará automáticamente combinando todos tus semestres guardados.
+      </div>
+      <div class="modal-actions">
+        <button id="semester-cancel" type="button" class="btn">Cancelar</button>
+        <button type="submit" class="btn btn-primary">✓ Crear semestre</button>
+      </div>
+    </form>
+  </div>
+
   <!-- Notificación Toast -->
   <div id="toast" class="toast hidden">
     <span id="toast-dot" class="dot dot-emerald"></span>
@@ -1665,6 +1846,13 @@
       function getOwnerDefaultState() {
         return {
           updatedAt: 0,
+          activeSemester: '2026-B',
+          semesters: {},
+          schedule: [
+            { id: 'sch-1', day: 1, start: '07:00', end: '09:00', courseName: 'Física II', room: 'Pab. Física' },
+            { id: 'sch-2', day: 2, start: '09:00', end: '11:00', courseName: 'Cálculo II', room: 'Aula 204' },
+            { id: 'sch-3', day: 3, start: '14:00', end: '16:00', courseName: 'Prog. II', room: 'Lab. Cómputo' }
+          ],
           targetGrade: 10.5,
           ppaPrevAvg: 14.5,
           ppaPrevCredits: 44,
@@ -1846,8 +2034,11 @@
         const base = getOwnerDefaultState();
         base.ppaPrevAvg = 14;
         base.ppaPrevCredits = 40;
+        base.schedule = [];
+        base.semesters = {};
         base.courses = base.courses.map(c => ({
           ...c,
+          collapsed: false,
           attendance: { attended: 0, total: 0 },
           nextExamDate: '',
           notes: '',
@@ -1867,17 +2058,41 @@
       function normalizeStateShape(parsed, fallbackCode) {
         const base = getDefaultStateForCode(fallbackCode || activeUserCode || OWNER_ACCESS_CODE);
         if (!parsed || !Array.isArray(parsed.courses)) return base;
+        const activeSem = typeof parsed.activeSemester === 'string' && parsed.activeSemester.trim()
+          ? parsed.activeSemester.trim()
+          : '2026-B';
+        const normCourse = (c) => ({
+          ...c,
+          collapsed: Boolean(c.collapsed),
+          tasks: Array.isArray(c.tasks) ? c.tasks : [],
+          attendance: c.attendance || { attended: 0, total: 0 },
+          substitutory: c.substitutory || { enabled: false, grade: '' }
+        });
+        const courses = parsed.courses.map(normCourse);
+        const semesters = {};
+        if (parsed.semesters && typeof parsed.semesters === 'object') {
+          Object.keys(parsed.semesters).forEach(k => {
+            const s = parsed.semesters[k];
+            if (s && Array.isArray(s.courses)) {
+              semesters[k] = {
+                targetGrade: typeof s.targetGrade === 'number' ? s.targetGrade : 10.5,
+                courses: s.courses.map(normCourse)
+              };
+            }
+          });
+        }
+        if (!semesters[activeSem]) {
+          semesters[activeSem] = { targetGrade: typeof parsed.targetGrade === 'number' ? parsed.targetGrade : 10.5, courses };
+        }
         return {
           updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
+          activeSemester: activeSem,
+          semesters,
+          schedule: Array.isArray(parsed.schedule) ? parsed.schedule : [],
           targetGrade: typeof parsed.targetGrade === 'number' ? parsed.targetGrade : 10.5,
           ppaPrevAvg: typeof parsed.ppaPrevAvg === 'number' ? parsed.ppaPrevAvg : base.ppaPrevAvg,
           ppaPrevCredits: typeof parsed.ppaPrevCredits === 'number' ? parsed.ppaPrevCredits : base.ppaPrevCredits,
-          courses: parsed.courses.map(c => ({
-            ...c,
-            tasks: Array.isArray(c.tasks) ? c.tasks : [],
-            attendance: c.attendance || { attended: 0, total: 0 },
-            substitutory: c.substitutory || { enabled: false, grade: '' }
-          }))
+          courses
         };
       }
 
@@ -2198,6 +2413,11 @@
       let saveTimer = null;
       function saveState(immediate = false) {
         if (!activeUserHash) return;
+        if (!appState.semesters) appState.semesters = {};
+        appState.semesters[appState.activeSemester || '2026-B'] = {
+          targetGrade: appState.targetGrade,
+          courses: appState.courses
+        };
         appState.updatedAt = Date.now();
         const doSaveLocal = () => {
           try {
@@ -2672,8 +2892,36 @@
       }
 
       function updatePpaPanel(curSum) {
-        const prevAvg = parseGrade(appState.ppaPrevAvg) ?? 0;
-        const prevCr = Math.max(0, parseFloat(appState.ppaPrevCredits) || 0);
+        const sems = appState.semesters || {};
+        const otherKeys = Object.keys(sems).filter(k => k !== appState.activeSemester);
+        let prevAvg = parseGrade(appState.ppaPrevAvg) ?? 0;
+        let prevCr = Math.max(0, parseFloat(appState.ppaPrevCredits) || 0);
+        const noteEl = document.getElementById('ppa-auto-note');
+
+        if (otherKeys.length > 0) {
+          let histCr = 0;
+          let histPts = 0;
+          otherKeys.forEach(k => {
+            const semObj = sems[k];
+            const semTarget = semObj.targetGrade ?? 10.5;
+            (semObj.courses || []).forEach(c => {
+              const cr = Math.max(0, parseFloat(c.credits) || 0);
+              const st = calculateCourseStats(c, semTarget, false);
+              histCr += cr;
+              histPts += st.projectedGrade * cr;
+            });
+          });
+          if (histCr > 0) {
+            prevCr = histCr;
+            prevAvg = histPts / histCr;
+            if (noteEl) noteEl.textContent = `Calculado automáticamente de ${otherKeys.length} semestre(s) guardado(s): ${prevAvg.toFixed(2)} en ${prevCr} créd.`;
+          } else if (noteEl) {
+            noteEl.textContent = '';
+          }
+        } else if (noteEl) {
+          noteEl.textContent = 'Tip: si agregas semestres pasados con +, el PPA se calculará solo.';
+        }
+
         const semCr = curSum.totalCredits;
         const semAvg = curSum.ppsProj;
         const totalCr = prevCr + semCr;
@@ -2684,6 +2932,115 @@
         const badge = document.getElementById('ppa-impact-badge');
         badge.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2);
         badge.className = `delta-badge ${diff > 0.005 ? 'delta-pos' : (diff < -0.005 ? 'delta-neg' : 'delta-zero')}`;
+      }
+
+      function renderCalendarPanel() {
+        const listEl = document.getElementById('calendar-list');
+        if (!listEl) return;
+        const items = [];
+        appState.courses.forEach(c => {
+          const days = getDaysRemaining(c.nextExamDate);
+          if (days !== null) {
+            items.push({
+              kind: 'exam',
+              courseId: c.id,
+              courseName: c.shortName || c.name,
+              title: `Examen (${c.nextExamDate})`,
+              sortKey: days,
+              days
+            });
+          }
+          (c.tasks || []).forEach(t => {
+            if (!t.done) {
+              items.push({
+                kind: 'task',
+                courseId: c.id,
+                courseName: c.shortName || c.name,
+                title: t.text,
+                sortKey: 9999
+              });
+            }
+          });
+        });
+        items.sort((a, b) => a.sortKey - b.sortKey);
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="kpi-sub">Sin exámenes ni tareas pendientes. Agrega fechas o tareas dentro de cada curso.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(it => {
+          let badge = `<span class="delta-badge delta-zero">Tarea</span>`;
+          if (it.kind === 'exam') {
+            if (it.days < 0) badge = `<span class="delta-badge delta-zero">Hace ${Math.abs(it.days)}d</span>`;
+            else if (it.days === 0) badge = `<span class="delta-badge delta-neg">¡Es hoy!</span>`;
+            else if (it.days === 1) badge = `<span class="delta-badge delta-neg">¡Mañana!</span>`;
+            else if (it.days <= 7) badge = `<span class="delta-badge delta-neg">En ${it.days} días</span>`;
+            else badge = `<span class="delta-badge delta-pos">En ${it.days} días</span>`;
+          }
+          return `
+            <div class="cal-item" data-jump-course="${escapeHtml(it.courseId)}">
+              <div>
+                <strong>${it.kind === 'exam' ? '📝' : '✅'} ${escapeHtml(it.courseName)}</strong>
+                <span class="kpi-sub"> • ${escapeHtml(it.title)}</span>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSchedulePanel() {
+        const gridEl = document.getElementById('schedule-grid');
+        if (!gridEl) return;
+        const days = [
+          { num: 1, label: 'Lunes' },
+          { num: 2, label: 'Martes' },
+          { num: 3, label: 'Miércoles' },
+          { num: 4, label: 'Jueves' },
+          { num: 5, label: 'Viernes' },
+          { num: 6, label: 'Sábado' }
+        ];
+        const now = new Date();
+        const todayNum = now.getDay(); // 0=Dom, 1=Lun..6=Sáb
+        const curTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        const blocks = appState.schedule || [];
+
+        gridEl.innerHTML = days.map(d => {
+          const isToday = d.num === todayNum;
+          const dayBlocks = blocks.filter(b => Number(b.day) === d.num).sort((a, b) => a.start.localeCompare(b.start));
+          return `
+            <div class="sched-day-col ${isToday ? 'is-today' : ''}">
+              <div class="sched-day-head">
+                <span>${d.label}</span>
+                ${isToday ? '<span style="font-size:10px;">HOY</span>' : ''}
+              </div>
+              ${dayBlocks.length === 0 ? `<div class="kpi-sub" style="font-size:11px;">Libre</div>` :
+                dayBlocks.map(b => {
+                  const isNow = isToday && curTime >= b.start && curTime <= b.end;
+                  return `
+                    <div class="sched-block ${isNow ? 'is-now' : ''}">
+                      <button type="button" class="sched-block-del" data-del-sched="${escapeHtml(b.id)}" title="Quitar">✕</button>
+                      <div style="font-weight:800; padding-right:14px;">${escapeHtml(b.courseName)}</div>
+                      <div style="color:var(--unsa-gold); font-size:10.5px; font-weight:700;">${escapeHtml(b.start)}–${escapeHtml(b.end)}${isNow ? ' • AHORA' : ''}</div>
+                      ${b.room ? `<div style="color:var(--text-dim); font-size:10.5px;">📍 ${escapeHtml(b.room)}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')
+              }
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSemesterSelect() {
+        const sel = document.getElementById('semester-select');
+        if (!sel) return;
+        const sems = appState.semesters || {};
+        if (!sems[appState.activeSemester]) {
+          sems[appState.activeSemester] = { targetGrade: appState.targetGrade, courses: appState.courses };
+        }
+        const keys = Object.keys(sems).sort();
+        sel.innerHTML = keys.map(k => `<option value="${escapeHtml(k)}" ${k === appState.activeSemester ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('');
       }
 
       function renderSvgChart(realStats, simStats) {
@@ -2856,6 +3213,9 @@
 
         const realSum = computeGlobalSummary(false);
         const curSum = simMode ? computeGlobalSummary(true) : realSum;
+        renderSemesterSelect();
+        renderCalendarPanel();
+        renderSchedulePanel();
         renderCourseTabs(curSum.statsList);
 
         let visibleCount = 0;
@@ -2881,7 +3241,7 @@
           const subValNum = parseGrade(subObj.grade);
 
           return `
-            <article class="course-card ${simMode ? 'sim-active-card' : ''}" data-course-id="${escapeHtml(course.id)}">
+            <article class="course-card ${simMode ? 'sim-active-card' : ''} ${course.collapsed ? 'is-collapsed' : ''}" data-course-id="${escapeHtml(course.id)}">
               <div class="course-header">
                 <div class="course-title-row">
                   <div class="course-title-left">
@@ -2898,6 +3258,7 @@
                       🎛 ${simMode ? 'Simulando' : 'Simular'}
                     </button>
                     <span data-el="status-pill" class="status-pill pill-${st.status.color}">${st.status.label}</span>
+                    <button type="button" data-action="toggle-collapse" data-cidx="${cIdx}" class="icon-btn" title="${course.collapsed ? 'Expandir curso' : 'Colapsar curso'}">${course.collapsed ? '▸' : '▾'}</button>
                     <button type="button" data-action="delete-course" data-cidx="${cIdx}" class="icon-btn del" title="Eliminar curso">✕</button>
                   </div>
                 </div>
@@ -2978,7 +3339,6 @@
               <div class="evals-body">
                 <div class="eval-head">
                   <div>Evaluación</div>
-                  <div>Tipo (Susti)</div>
                   <div style="text-align:center;">Peso (%)</div>
                   <div style="text-align:center;">Nota (0-20)</div>
                   <div style="text-align:right;">Pond.</div>
@@ -2992,14 +3352,6 @@
                       <div class="eval-col-name">
                         <span class="mobile-label">Evaluación</span>
                         <input type="text" value="${escapeHtml(ev.name)}" data-action="edit-eval-name" data-cidx="${cIdx}" data-eidx="${eIdx}" class="field-input field-name" />
-                      </div>
-                      <div class="eval-col-tag">
-                        <span class="mobile-label">Tipo</span>
-                        <select data-action="edit-eval-tag" data-cidx="${cIdx}" data-eidx="${eIdx}" class="field-select">
-                          <option value="" ${ev.examTag === '' ? 'selected' : ''}>Normal</option>
-                          <option value="ex1" ${ev.examTag === 'ex1' ? 'selected' : ''}>Examen 1</option>
-                          <option value="ex2" ${ev.examTag === 'ex2' ? 'selected' : ''}>Examen 2</option>
-                        </select>
                       </div>
                       <div>
                         <span class="mobile-label">Peso (%)</span>
@@ -3472,7 +3824,11 @@
         const cIdx = parseInt(btn.dataset.cidx, 10);
         const eIdx = parseInt(btn.dataset.eidx, 10);
 
-        if (action === 'quick-sim-course') {
+        if (action === 'toggle-collapse') {
+          appState.courses[cIdx].collapsed = !appState.courses[cIdx].collapsed;
+          saveState(true);
+          renderAll();
+        } else if (action === 'quick-sim-course') {
           if (!simMode) setSimMode(true);
           const card = document.querySelector(`.course-card[data-course-id="${CSS.escape(btn.dataset.courseId)}"]`);
           if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3804,6 +4160,120 @@
         activeCourseFilter = item.dataset.jumpCourse;
         activeStatusFilter = 'all';
         renderAll();
+      });
+
+      document.getElementById('calendar-list').addEventListener('click', (e) => {
+        const item = e.target.closest('[data-jump-course]');
+        if (!item) return;
+        activeCourseFilter = item.dataset.jumpCourse;
+        activeStatusFilter = 'all';
+        renderAll();
+      });
+
+      document.getElementById('schedule-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const day = parseInt(document.getElementById('sched-day').value, 10);
+        const courseName = document.getElementById('sched-course').value.trim();
+        const room = document.getElementById('sched-room').value.trim();
+        const start = document.getElementById('sched-start').value;
+        const end = document.getElementById('sched-end').value;
+        if (!courseName || !start || !end) return;
+        if (!Array.isArray(appState.schedule)) appState.schedule = [];
+        appState.schedule.push({ id: 'sch-' + Date.now(), day, courseName, room, start, end });
+        document.getElementById('sched-course').value = '';
+        document.getElementById('sched-room').value = '';
+        saveState(true);
+        renderSchedulePanel();
+        showToast('Clase agregada al horario ✓');
+      });
+
+      document.getElementById('schedule-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-sched]');
+        if (!btn) return;
+        const id = btn.dataset.delSched;
+        appState.schedule = (appState.schedule || []).filter(b => b.id !== id);
+        saveState(true);
+        renderSchedulePanel();
+      });
+
+      document.getElementById('btn-collapse-approved').addEventListener('click', () => {
+        const sum = computeGlobalSummary(simMode);
+        let changed = 0;
+        appState.courses.forEach((c, idx) => {
+          if (sum.statsList[idx].status.key === 'approved' && !c.collapsed) {
+            c.collapsed = true;
+            changed++;
+          }
+        });
+        saveState(true);
+        renderAll();
+        showToast(changed > 0 ? `${changed} curso(s) aprobado(s) colapsado(s)` : 'Todos los aprobados ya están colapsados');
+      });
+
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        const anyOpen = appState.courses.some(c => !c.collapsed);
+        appState.courses.forEach(c => { c.collapsed = anyOpen; });
+        saveState(true);
+        renderAll();
+      });
+
+      document.getElementById('semester-select').addEventListener('change', (e) => {
+        const nextSem = e.target.value;
+        if (!appState.semesters) appState.semesters = {};
+        appState.semesters[appState.activeSemester] = {
+          targetGrade: appState.targetGrade,
+          courses: appState.courses
+        };
+        const targetSem = appState.semesters[nextSem];
+        if (!targetSem) return;
+        appState.activeSemester = nextSem;
+        appState.courses = targetSem.courses;
+        appState.targetGrade = typeof targetSem.targetGrade === 'number' ? targetSem.targetGrade : 10.5;
+        targetInput.value = formatCleanNum(appState.targetGrade);
+        activeCourseFilter = 'all';
+        activeStatusFilter = 'all';
+        setSimMode(false);
+        saveState(true);
+        renderAll();
+        showToast(`Semestre cambiado a ${nextSem}`);
+      });
+
+      const semesterModal = document.getElementById('semester-modal');
+      const semesterNameIn = document.getElementById('semester-name-input');
+      document.getElementById('btn-new-semester').addEventListener('click', () => {
+        semesterNameIn.value = '';
+        semesterModal.classList.remove('hidden');
+        semesterNameIn.focus();
+      });
+      const closeSemModal = () => semesterModal.classList.add('hidden');
+      document.getElementById('semester-close').addEventListener('click', closeSemModal);
+      document.getElementById('semester-cancel').addEventListener('click', closeSemModal);
+      document.getElementById('semester-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = semesterNameIn.value.trim().toUpperCase();
+        if (name.length < 3) {
+          showToast('Escribe un nombre válido (ej. 2027-A)', true);
+          return;
+        }
+        if (!appState.semesters) appState.semesters = {};
+        appState.semesters[appState.activeSemester] = {
+          targetGrade: appState.targetGrade,
+          courses: appState.courses
+        };
+        if (!appState.semesters[name]) {
+          const tpl = getBlankTemplateState();
+          appState.semesters[name] = { targetGrade: 10.5, courses: tpl.courses.slice(0, 6) };
+        }
+        appState.activeSemester = name;
+        appState.courses = appState.semesters[name].courses;
+        appState.targetGrade = appState.semesters[name].targetGrade;
+        targetInput.value = formatCleanNum(appState.targetGrade);
+        activeCourseFilter = 'all';
+        activeStatusFilter = 'all';
+        saveState(true);
+        closeSemModal();
+        renderAll();
+        showToast(`Semestre ${name} creado ✓`);
       });
 
       const ppaAvgIn = document.getElementById('ppa-prev-avg');
