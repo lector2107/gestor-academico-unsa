@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797371112614,
+  "updatedAt": 1797371118272,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -579,6 +579,128 @@
             },
             {
               "id": "curso-1797371112614-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "curso-1797371117042",
+          "shortName": "Nuevo Curso",
+          "name": "Nuevo Curso",
+          "credits": 3,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "curso-1797371117042-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371117042-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "curso-1797371117042-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371117042-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "curso-1797371117042-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371117042-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "curso-1797371118272",
+          "shortName": "Nuevo Curso",
+          "name": "Nuevo Curso",
+          "credits": 3,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "curso-1797371118272-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371118272-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "curso-1797371118272-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371118272-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "curso-1797371118272-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "curso-1797371118272-ex3",
               "name": "Ex3",
               "weight": 20,
               "grade": "",
@@ -1168,6 +1290,128 @@
         },
         {
           "id": "curso-1797371112614-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "curso-1797371117042",
+      "shortName": "Nuevo Curso",
+      "name": "Nuevo Curso",
+      "credits": 3,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "curso-1797371117042-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371117042-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "curso-1797371117042-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371117042-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "curso-1797371117042-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371117042-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "curso-1797371118272",
+      "shortName": "Nuevo Curso",
+      "name": "Nuevo Curso",
+      "credits": 3,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "curso-1797371118272-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371118272-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "curso-1797371118272-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371118272-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "curso-1797371118272-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "curso-1797371118272-ex3",
           "name": "Ex3",
           "weight": 20,
           "grade": "",
