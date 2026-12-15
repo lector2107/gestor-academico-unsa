@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797302921035,
+  "updatedAt": 1797302929384,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -46,21 +46,21 @@
               "id": "f-ec2",
               "name": "EC2",
               "weight": 15,
-              "grade": "13.5",
+              "grade": "12.5",
               "examTag": ""
             },
             {
               "id": "f-ex2",
               "name": "Ex2",
               "weight": 18,
-              "grade": "10",
+              "grade": "11.5",
               "examTag": "ex2"
             },
             {
               "id": "f-ec3",
               "name": "EC3",
               "weight": 18,
-              "grade": "",
+              "grade": "4",
               "examTag": ""
             },
             {
@@ -583,21 +583,21 @@
           "id": "f-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "13.5",
+          "grade": "12.5",
           "examTag": ""
         },
         {
           "id": "f-ex2",
           "name": "Ex2",
           "weight": 18,
-          "grade": "10",
+          "grade": "11.5",
           "examTag": "ex2"
         },
         {
           "id": "f-ec3",
           "name": "EC3",
           "weight": 18,
-          "grade": "",
+          "grade": "4",
           "examTag": ""
         },
         {
