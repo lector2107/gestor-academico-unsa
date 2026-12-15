@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797302929384,
+  "updatedAt": 1797303220642,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -67,7 +67,7 @@
               "id": "f-ex3",
               "name": "Ex3",
               "weight": 18,
-              "grade": "",
+              "grade": "1",
               "examTag": ""
             }
           ],
@@ -537,7 +537,7 @@
       ]
     }
   },
-  "schedule": [],
+  "deadlines": [],
   "targetGrade": 10.5,
   "ppaPrevAvg": 14.5,
   "ppaPrevCredits": 44,
@@ -604,7 +604,7 @@
           "id": "f-ex3",
           "name": "Ex3",
           "weight": 18,
-          "grade": "",
+          "grade": "1",
           "examTag": ""
         }
       ],
