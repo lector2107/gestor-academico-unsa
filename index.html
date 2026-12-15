@@ -1,0 +1,4134 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor Académico UNSA 2026-B — Ingeniería Electrónica</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & IDENTIDAD UNSA (GUINDA / DORADO)
+       ========================================================================= */
+    :root {
+      --unsa-guinda: #800020;
+      --unsa-guinda-bright: #9e1b32;
+      --unsa-guinda-soft: rgba(158, 27, 50, 0.18);
+      --unsa-gold: #eab308;
+      --unsa-gold-soft: rgba(234, 179, 8, 0.16);
+
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b0e14;
+      --bg-header: rgba(11, 14, 20, 0.92);
+      --bg-surface: #131823;
+      --bg-surface-2: #1a2130;
+      --bg-input: #0e121b;
+      --border: #242d3f;
+      --border-strong: #354158;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+      --chart-grid: rgba(148, 163, 184, 0.14);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f4f6f9;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --bg-input: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.1);
+      --chart-grid: rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       0. PANTALLA DE ACCESO POR CÓDIGO SIMPLE (MULTI-USUARIO)
+       ========================================================================= */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(158, 27, 50, 0.25), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(234, 179, 8, 0.14), transparent 45%),
+        var(--bg-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .auth-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-code-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--unsa-gold);
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      transition: border-color 0.15s ease;
+    }
+    .auth-code-input:focus { border-color: var(--unsa-gold); }
+
+    .auth-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .auth-remember input { accent-color: var(--unsa-guinda-bright); width: 15px; height: 15px; cursor: pointer; }
+
+    .auth-saved-users {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .auth-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .auth-chip:hover { border-color: var(--unsa-gold); color: var(--unsa-gold); }
+
+    .auth-hint {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.45;
+      background: var(--unsa-guinda-soft);
+      border: 1px solid rgba(158, 27, 50, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+    .auth-hint code {
+      color: var(--unsa-gold);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--unsa-guinda-soft);
+      border: 1px solid rgba(158, 27, 50, 0.45);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .user-pill code {
+      color: var(--unsa-gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================================================
+       2. HEADER STICKY & POMODORO
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+
+    .brand-shield {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--unsa-guinda), var(--unsa-guinda-bright));
+      border: 2px solid var(--unsa-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 16px rgba(128, 0, 32, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-muted); }
+
+    .save-badge { display: inline-flex; align-items: center; gap: 5px; color: var(--emerald); font-weight: 600; }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .dot-emerald { background: var(--emerald); }
+    .dot-amber { background: var(--amber); }
+    .dot-rose { background: var(--rose); }
+    .dot-guinda { background: var(--unsa-guinda-bright); }
+    .dot-gold { background: var(--unsa-gold); }
+    .dot-indigo { background: var(--indigo); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* Pomodoro compacto */
+    .pomo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pomo-time { font-variant-numeric: tabular-nums; min-width: 40px; text-align: center; color: var(--unsa-gold); }
+    .pomo-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 4px;
+    }
+    .pomo-btn:hover { background: var(--bg-input); color: var(--text-main); }
+
+    /* Control de Rueda del Mouse (Scroll Wheel) */
+    .wheel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+    }
+    .wheel-toggle-btn {
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .wheel-toggle-btn.is-on {
+      background: var(--emerald);
+      color: #052e16;
+      border-color: #34d399;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+    .wheel-toggle-btn.is-off {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+    .wheel-step-select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .wheel-step-select:focus { border-color: var(--unsa-gold); }
+
+    /* Indicador visual al pasar el cursor sobre notas cuando la rueda está ON */
+    body.wheel-enabled input[data-grade-wheel="true"]:not(:disabled):hover {
+      cursor: ns-resize;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px var(--emerald-soft);
+    }
+    @keyframes wheelFlashAnim {
+      0% { border-color: var(--unsa-gold); box-shadow: 0 0 0 3px var(--unsa-gold-soft); }
+      50% { border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
+      100% { border-color: var(--border-strong); box-shadow: none; }
+    }
+    .wheel-flash {
+      animation: wheelFlashAnim 0.42s ease;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-surface-2); border-color: var(--unsa-gold); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--unsa-guinda), var(--unsa-guinda-bright));
+      border-color: var(--unsa-guinda-bright);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(128, 0, 32, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); border-color: var(--unsa-gold); }
+
+    .btn-sim-active {
+      background: linear-gradient(135deg, var(--amber), var(--unsa-gold));
+      border-color: var(--unsa-gold);
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+      font-weight: 800;
+    }
+    .btn-emerald:hover:not(:disabled) { filter: brightness(1.08); border-color: #34d399; }
+
+    .btn-danger { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .btn-danger-ghost:hover:not(:disabled) { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .btn-xs { padding: 3px 7px; font-size: 11px; }
+
+    /* =========================================================================
+       3. BARRA FLOTANTE DE MODO SIMULACIÓN (STICKY COMMAND BAR)
+       ========================================================================= */
+    .sim-command-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 40;
+      background: var(--bg-surface);
+      border: 2px solid var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-image: linear-gradient(120deg, rgba(245, 158, 11, 0.12), rgba(99, 102, 241, 0.1));
+    }
+
+    .sim-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sim-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sim-pill-live {
+      background: var(--amber);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-comparators {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sim-stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .sim-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .sim-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .sim-guide {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+    }
+
+    .delta-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .delta-pos { background: var(--emerald-soft); color: var(--emerald); }
+    .delta-neg { background: var(--rose-soft); color: var(--rose); }
+    .delta-zero { background: var(--bg-surface-2); color: var(--text-dim); }
+
+    /* =========================================================================
+       4. LAYOUT PRINCIPAL, DASHBOARD KPIs & PANELES COLAPSABLES
+       ========================================================================= */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 980px) { .dashboard-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .kpi-big { font-size: 27px; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+    .target-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .target-input {
+      width: 68px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      outline: none;
+    }
+    .target-input:focus { border-color: var(--unsa-gold); }
+
+    .preset-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .preset-btn {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--unsa-guinda-bright);
+      border-color: var(--unsa-guinda-bright);
+      color: #fff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Paneles colapsables: Radar & PPA */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    .collapsible-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .collapsible-head {
+      padding: 12px 16px;
+      background: var(--bg-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .collapsible-head:hover { filter: brightness(1.05); }
+    .collapsible-body { padding: 14px 16px; border-top: 1px solid var(--border); }
+
+    .radar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .radar-item:last-child { margin-bottom: 0; }
+    .radar-item:hover { border-color: var(--unsa-gold); }
+
+    .ppa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ppa-result {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       5. GRÁFICO COMPARATIVO SVG PURO
+       ========================================================================= */
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+    .chart-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .chart-title { font-size: 14px; font-weight: 700; }
+    .chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .chart-scroll { width: 100%; overflow-x: auto; }
+    .svg-chart { width: 100%; min-width: 640px; height: 225px; display: block; }
+    .chart-bar-group { cursor: pointer; }
+    .chart-bar-group:hover rect { filter: brightness(1.16); }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--unsa-gold);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      max-width: 260px;
+    }
+
+    /* =========================================================================
+       6. FILTROS Y PESTAÑAS DE CURSOS
+       ========================================================================= */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--unsa-guinda-bright); border-color: var(--unsa-guinda-bright); color: #fff; }
+
+    .course-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .course-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      cursor: pointer;
+      max-width: 220px;
+    }
+    .course-tab .tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .course-tab.active { background: var(--unsa-guinda-soft); border-color: var(--unsa-guinda-bright); color: var(--text-main); }
+
+    /* =========================================================================
+       7. TARJETAS DE CURSOS & SIMULACIÓN PULIDA
+       ========================================================================= */
+    .courses-list { display: flex; flex-direction: column; gap: 18px; }
+
+    .course-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+    .course-card.sim-active-card {
+      border-color: var(--amber);
+      box-shadow: 0 10px 28px -10px rgba(245, 158, 11, 0.22);
+    }
+
+    .course-header {
+      padding: 16px 18px;
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .course-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .course-title-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 230px; flex-wrap: wrap; }
+
+    .course-name-input {
+      flex: 1;
+      min-width: 190px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      margin-left: -8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+    .course-name-input:hover, .course-name-input:focus { background: var(--bg-input); border-color: var(--border-strong); }
+    .course-name-input:focus { border-color: var(--unsa-gold); }
+
+    .credits-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .credits-input {
+      width: 32px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 12.5px;
+      text-align: center;
+      outline: none;
+    }
+
+    .course-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .pill-guinda { background: var(--unsa-guinda-soft); color: var(--unsa-guinda-bright); border-color: rgba(158, 27, 50, 0.4); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+
+    /* Comparador Antes vs Después dentro del Curso (en Modo Simulación) */
+    .course-sim-panel {
+      background: linear-gradient(120deg, rgba(245, 158, 11, 0.12), rgba(99, 102, 241, 0.08));
+      border: 1px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .course-sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .course-sim-msg { font-size: 13px; font-weight: 700; }
+    .course-sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .course-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 740px) { .course-metrics { grid-template-columns: repeat(2, 1fr); } }
+
+    .metric-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .metric-box.warn { border-color: var(--amber); background: var(--amber-soft); }
+    .metric-title { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .metric-val { font-size: 19px; font-weight: 800; margin-top: 2px; }
+    .metric-note { font-size: 11px; color: var(--text-dim); }
+
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-gold { color: var(--unsa-gold); }
+    .text-indigo { color: var(--indigo); }
+
+    /* Barra doble de progreso (real + simulado + línea meta) */
+    .course-progress-wrap { position: relative; padding: 5px 0; }
+    .real-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .target-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--unsa-gold);
+      box-shadow: 0 0 6px var(--unsa-gold);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Barra de Sustitutorio */
+    .sub-bar {
+      padding: 10px 18px;
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sub-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sub-toggle input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--unsa-guinda-bright); cursor: pointer; }
+    .sub-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sub-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    /* Tabla de Evaluaciones */
+    .evals-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+
+    .eval-head {
+      display: grid;
+      grid-template-columns: 3fr 1.3fr 1.1fr 1.5fr 1fr 68px;
+      gap: 10px;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .eval-row {
+      display: grid;
+      grid-template-columns: 3fr 1.3fr 1.1fr 1.5fr 1fr 68px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .eval-row.replaced { border-color: var(--emerald); background: var(--emerald-soft); }
+    .eval-row.simulated { border-color: var(--amber); background: var(--amber-soft); }
+
+    .field-input, .field-select {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--unsa-gold); }
+    .field-input.clamped-flash { border-color: var(--rose) !important; box-shadow: 0 0 0 2px var(--rose-soft); }
+    .field-input.wheel-flash, .sim-num-input.wheel-flash {
+      border-color: var(--unsa-gold) !important;
+      box-shadow: 0 0 0 3px var(--unsa-gold-soft);
+    }
+    .field-name { background: transparent; border-color: transparent; font-weight: 600; }
+    .field-name:hover, .field-name:focus { background: var(--bg-surface); border-color: var(--border-strong); }
+    .field-center { text-align: center; font-weight: 700; }
+    .grade-replaced { text-decoration: line-through; opacity: 0.65; }
+
+    .weight-wrap { position: relative; }
+    .weight-wrap input { padding-right: 20px; }
+    .weight-symbol {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; color: var(--text-dim); pointer-events: none;
+    }
+
+    .pond-val { text-align: right; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: var(--radius-sm);
+      border: none; background: transparent; color: var(--text-dim);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .icon-btn:hover { background: var(--bg-surface-2); color: var(--unsa-gold); }
+    .icon-btn.del:hover { background: var(--rose-soft); color: var(--rose); }
+
+    /* Controles de Simulación por Evaluación */
+    .sim-row-controls {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .sim-stepper-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sim-stepper-btn:hover { border-color: var(--unsa-gold); background: var(--bg-surface-2); }
+
+    .sim-slider {
+      flex: 1;
+      min-width: 140px;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      outline: none;
+      cursor: pointer;
+    }
+    .sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--amber);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      cursor: grab;
+    }
+    .sim-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--amber);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      cursor: grab;
+    }
+
+    .sim-num-input {
+      width: 58px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--amber);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .mobile-label { display: none; font-size: 11px; color: var(--text-dim); margin-bottom: 2px; }
+
+    @media (max-width: 780px) {
+      .eval-head { display: none; }
+      .eval-row { grid-template-columns: 1fr 1fr; padding: 12px; }
+      .eval-col-name, .eval-col-tag { grid-column: 1 / -1; }
+      .mobile-label { display: block; }
+      .pond-val { text-align: left; }
+    }
+
+    /* =========================================================================
+       8. PESTAÑAS INTERNAS POR CURSO (ESCENARIOS, TAREAS, ASISTENCIA/APUNTES)
+       ========================================================================= */
+    .course-tabs-section {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      padding: 12px 18px 16px;
+    }
+
+    .inner-tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .inner-tab-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .inner-tab-btn.active {
+      background: var(--unsa-guinda-soft);
+      border-color: var(--unsa-guinda-bright);
+      color: var(--text-main);
+    }
+
+    .inner-tab-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .scenario-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    .scenario-table th, .scenario-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+    .scenario-table th { color: var(--text-dim); font-weight: 700; font-size: 11px; }
+
+    .task-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .task-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      background: var(--bg-input); border: 1px solid var(--border); font-size: 12.5px;
+    }
+    .task-item.done span { text-decoration: line-through; color: var(--text-dim); }
+    .task-add-row { display: flex; gap: 8px; }
+
+    .att-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .att-grid { grid-template-columns: 1fr; } }
+
+    .attendance-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; margin-bottom: 8px; }
+    .att-input {
+      width: 54px; text-align: center; padding: 4px 6px;
+      background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: 6px; color: var(--text-main); font-weight: 700; outline: none;
+    }
+    .att-alert { font-size: 11.5px; font-weight: 700; color: var(--rose); background: var(--rose-soft); padding: 4px 8px; border-radius: 6px; }
+    .countdown-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .countdown-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--unsa-gold-soft); color: var(--unsa-gold); }
+
+    .notes-textarea {
+      width: 100%; min-height: 78px; resize: vertical;
+      background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+      font-size: 12.5px; color: var(--text-main); font-family: inherit; outline: none;
+    }
+    .notes-textarea:focus { border-color: var(--unsa-gold); }
+
+    /* =========================================================================
+       9. MODALES (CONFIRMACIÓN, SUB-CALCULADORA & SYNC GITHUB), TOAST
+       ========================================================================= */
+    .empty-state {
+      text-align: center; padding: 42px 20px;
+      background: var(--bg-surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg); color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); max-width: 480px; width: 100%;
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .subcalc-row { display: grid; grid-template-columns: 1fr 80px 30px; gap: 8px; align-items: center; margin-bottom: 8px; }
+
+    .sync-tabs { display: flex; gap: 6px; }
+    .sync-tab {
+      flex: 1; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-input); color: var(--text-muted); cursor: pointer;
+    }
+    .sync-tab.active {
+      background: var(--unsa-guinda-soft); border-color: var(--unsa-guinda-bright); color: var(--text-main);
+    }
+    .sync-field-label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .sync-note {
+      font-size: 11.5px; color: var(--text-muted); background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      background: var(--bg-surface-2); border: 1px solid var(--unsa-gold);
+      color: var(--text-main); padding: 10px 16px; border-radius: var(--radius-md);
+      font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .header-actions, .filter-panel, .sim-command-bar, .course-sim-panel,
+      .sim-row-controls, .icon-btn, .btn, .toast, .modal-backdrop, .tools-grid, .auth-overlay { display: none !important; }
+      .header { position: static; border-bottom: 2px solid #800020; background: #fff !important; }
+      .course-card, .kpi-card, .chart-card, .inner-tab-pane {
+        box-shadow: none !important; border: 1px solid #cbd5e1 !important;
+        background: #fff !important; break-inside: avoid;
+      }
+      input, select, textarea { border: none !important; background: transparent !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de Acceso por Código Simple (Multi-Usuario) -->
+  <div id="auth-overlay" class="auth-overlay">
+    <form id="auth-form" class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-shield">UNSA</div>
+        <div>
+          <div class="auth-title">Gestor Académico 2026-B</div>
+          <div class="auth-sub">Ingeniería Electrónica • Acceso multi-usuario</div>
+        </div>
+      </div>
+
+      <div class="auth-box">
+        <label for="auth-code-input" style="font-size:12.5px; font-weight:700;">Ingresa tu código de usuario:</label>
+        <input id="auth-code-input" type="text" class="auth-code-input" placeholder="Ej: UNSA-2026" autocomplete="off" maxlength="24" required />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="flex:1;">Entrar al Gestor</button>
+          <button id="auth-gen-btn" type="button" class="btn" title="Generar un código simple nuevo para otro usuario">✨ Nuevo código</button>
+        </div>
+        <label class="auth-remember">
+          <input id="auth-remember-chk" type="checkbox" checked />
+          <span>Recordar mi sesión en este navegador</span>
+        </label>
+      </div>
+
+      <div id="auth-saved-wrap" class="hidden">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Usuarios recientes en este navegador:</div>
+        <div id="auth-saved-users" class="auth-saved-users"></div>
+      </div>
+
+      <div class="auth-hint">
+        🔑 <strong>Tu código con tus notas ya cargadas:</strong> <code>UNSA-2026</code><br />
+        👥 <strong>Otros usuarios:</strong> escribe cualquier código nuevo (ej. <code>JUAN-01</code>) o pulsa <em>✨ Nuevo código</em> para iniciar un perfil independiente sin tus notas.
+      </div>
+    </form>
+  </div>
+
+  <!-- Barra Superior -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-shield">UNSA</div>
+        <div>
+          <div class="brand-title">Gestor Académico UNSA 2026-B</div>
+          <div class="brand-sub">
+            <span>Ingeniería Electrónica</span>
+            <span>•</span>
+            <span id="save-status" class="save-badge">
+              <span class="dot dot-emerald"></span>Guardado localmente ✓
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Usuario activo y cambio rápido -->
+        <div class="user-pill" title="Código de usuario activo">
+          <span>👤</span>
+          <code id="active-user-badge">UNSA-2026</code>
+          <button id="btn-switch-user" type="button" class="pomo-btn" title="Cambiar de usuario">⇄</button>
+        </div>
+
+        <!-- Botón Sincronización GitHub -->
+        <button id="btn-github-sync" type="button" class="btn" title="Configurar o sincronizar cambios con GitHub">☁️ GitHub</button>
+
+        <!-- Pomodoro compacto -->
+        <div class="pomo-pill" title="Temporizador Pomodoro (25/5 min)">
+          <span id="pomo-mode-icon">🍅</span>
+          <span id="pomo-display" class="pomo-time">25:00</span>
+          <button id="pomo-toggle" type="button" class="pomo-btn" title="Iniciar / Pausar">▶</button>
+          <button id="pomo-reset" type="button" class="pomo-btn" title="Reiniciar">↺</button>
+          <button id="pomo-switch" type="button" class="pomo-btn" title="Cambiar Estudio / Descanso">⇄</button>
+        </div>
+
+        <!-- Control Rueda del Mouse -->
+        <div class="wheel-pill" title="Ajusta cualquier nota girando la rueda del mouse sobre el campo (Shift = paso fino)">
+          <button id="btn-wheel-toggle" type="button" class="wheel-toggle-btn is-on">🖱️ Rueda: ON</button>
+          <select id="wheel-step-select" class="wheel-step-select" title="Incremento por giro de rueda">
+            <option value="1" selected>±1</option>
+            <option value="0.5">±0.5</option>
+            <option value="0.1">±0.1</option>
+          </select>
+        </div>
+
+        <button id="btn-sim-toggle" type="button" class="btn" title="Activar Modo Simulación">🎛 Modo Simulación</button>
+        <button id="btn-undo" type="button" class="btn" title="Deshacer último cambio (Ctrl+Z)" disabled>↶</button>
+        <button id="btn-theme" type="button" class="btn" title="Cambiar Modo Oscuro / Claro">☀️</button>
+        <button id="btn-print" type="button" class="btn" title="Imprimir reporte">🖨</button>
+        <button id="btn-export" type="button" class="btn" title="Exportar respaldo JSON">⬇ JSON</button>
+        <label for="input-import" class="btn" title="Importar respaldo JSON">⬆ JSON</label>
+        <input id="input-import" type="file" accept=".json" class="hidden" />
+        <button id="btn-reset" type="button" class="btn btn-danger-ghost" title="Restaurar datos iniciales">↺</button>
+        <button id="btn-add-course" type="button" class="btn btn-primary">+ Curso</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Barra Flotante de Simulación (Sticky Command Bar) -->
+    <section id="sim-command-bar" class="sim-command-bar hidden">
+      <div class="sim-bar-top">
+        <div class="sim-title-group">
+          <span class="sim-pill-live">🎛 MODO SIMULACIÓN ACTIVO</span>
+          <span style="font-size:12.5px; color:var(--text-muted);">Tus notas reales están seguras.</span>
+          <button id="btn-sim-guide-toggle" type="button" class="btn btn-xs">❓ ¿Cómo funciona?</button>
+        </div>
+
+        <div class="sim-comparators">
+          <div class="sim-stat-box">
+            <span style="color:var(--text-muted);">PPS:</span>
+            <strong id="sim-pps-real">0.00</strong>
+            <span>→</span>
+            <strong id="sim-pps-sim" class="text-gold">0.00</strong>
+            <span id="sim-pps-delta" class="delta-badge delta-zero">0.00</span>
+          </div>
+          <div class="sim-stat-box">
+            <span style="color:var(--text-muted);">Aprobados:</span>
+            <strong id="sim-app-real">0</strong>
+            <span>→</span>
+            <strong id="sim-app-sim" class="text-emerald">0</strong>
+            <span id="sim-app-delta" class="delta-badge delta-zero">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="sim-guide" class="sim-guide hidden">
+        <strong>Guía rápida (3 pasos):</strong>
+        1. Ajusta <em>cualquier</em> nota (pasada, pendiente o sustitutorio) con las barras o los botones <code>−</code> / <code>+</code>. •
+        2. Revisa arriba cómo cambia tu <strong>PPS</strong> y tus <strong>Cursos Aprobados</strong> al instante. •
+        3. Pulsa <strong>Aplicar simulación</strong> si deseas guardar esas notas como reales, o <strong>Salir sin guardar</strong> para volver intacto.
+      </div>
+
+      <div class="sim-bar-actions">
+        <div class="sim-presets">
+          <button id="btn-sim-min-all" type="button" class="btn btn-sm">🎯 Mínimo para aprobar todos</button>
+          <button id="btn-sim-meta-all" type="button" class="btn btn-sm">✨ Meta global en pendientes</button>
+          <button id="btn-sim-reset-all" type="button" class="btn btn-sm">↺ Restaurar todo a real</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-sim-apply" type="button" class="btn btn-emerald btn-sm">✓ Aplicar simulación a notas reales</button>
+          <button id="btn-sim-exit" type="button" class="btn btn-sm">✕ Salir sin guardar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard KPIs -->
+    <section class="dashboard-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>PPS (Con Créditos)</span>
+          <span id="kpi-total-credits" style="color:var(--unsa-gold);">26 créd.</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-pps-projected" class="kpi-big text-gold">0.00</span>
+          <span class="kpi-sub">proyectado</span>
+        </div>
+        <div class="kpi-sub">Acumulado: <strong id="kpi-pps-accum">0.00</strong> pts</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Estado de Cursos</span></div>
+        <div class="kpi-value-row">
+          <span id="kpi-approved" class="kpi-big text-emerald">0</span>
+          <span class="kpi-sub">aprobados de <strong id="kpi-total-courses">9</strong></span>
+        </div>
+        <div id="kpi-pending" class="kpi-sub">0 en progreso / riesgo</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Avance del Semestre</span></div>
+        <div class="kpi-value-row" style="justify-content:space-between;">
+          <span id="kpi-progress" class="kpi-big">0%</span>
+          <span class="kpi-sub">evaluado</span>
+        </div>
+        <div class="progress-track">
+          <div id="kpi-progress-bar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, var(--unsa-guinda-bright), var(--unsa-gold));"></div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>Meta Global</span>
+          <span>Escala 0–20</span>
+        </div>
+        <div class="target-controls">
+          <input id="global-target-input" type="text" inputmode="decimal" autocomplete="off" value="10.5" class="target-input" />
+          <div class="preset-group">
+            <button type="button" class="preset-btn" data-target="10.5">10.5</button>
+            <button type="button" class="preset-btn" data-target="11">11</button>
+            <button type="button" class="preset-btn" data-target="14">14</button>
+            <button type="button" class="preset-btn" data-target="16">16</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paneles Colapsables: Radar de Prioridades & Simulador PPA Histórico -->
+    <section class="tools-grid">
+      <div class="collapsible-card">
+        <div class="collapsible-head" data-toggle-panel="radar-body">
+          <span>🎯 Radar de Prioridades (Cursos por urgencia)</span>
+          <span id="radar-chevron">▾</span>
+        </div>
+        <div id="radar-body" class="collapsible-body hidden">
+          <div id="radar-list"></div>
+        </div>
+      </div>
+
+      <div class="collapsible-card">
+        <div class="collapsible-head" data-toggle-panel="ppa-body">
+          <span>🎓 Simulador de PPA Histórico (Carrera)</span>
+          <span id="ppa-chevron">▾</span>
+        </div>
+        <div id="ppa-body" class="collapsible-body hidden">
+          <div class="ppa-grid">
+            <div>
+              <label class="kpi-sub" style="display:block; margin-bottom:4px;">PPA acumulado anterior:</label>
+              <input id="ppa-prev-avg" type="text" inputmode="decimal" autocomplete="off" value="14.5" class="field-input field-center" />
+            </div>
+            <div>
+              <label class="kpi-sub" style="display:block; margin-bottom:4px;">Créditos aprobados previos:</label>
+              <input id="ppa-prev-credits" type="text" inputmode="decimal" autocomplete="off" value="44" class="field-input field-center" />
+            </div>
+          </div>
+          <div class="ppa-result">
+            <div>
+              <div class="kpi-sub">Nuevo PPA Proyectado</div>
+              <div id="ppa-new-val" class="kpi-big text-gold" style="font-size:22px;">0.00</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-sub">Impacto del semestre</div>
+              <span id="ppa-impact-badge" class="delta-badge delta-zero">0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráfico Comparativo SVG Puro -->
+    <section class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">Comparativa de Cursos: Acumulado vs Proyección</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--unsa-guinda-bright);"></span>Acumulado Real</span>
+          <span id="legend-sim-item" class="legend-item hidden"><span class="legend-swatch" style="background:var(--amber);"></span>Simulado</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--unsa-gold); opacity:0.45;"></span>Proyección</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald); height:3px;"></span>Meta (<span id="legend-target">10.5</span>)</span>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <svg id="svg-chart" class="svg-chart" viewBox="0 0 900 225" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- Navegación Rápida y Filtros -->
+    <section class="filter-panel">
+      <div class="filter-top">
+        <div id="status-filter-bar" class="filter-buttons">
+          <button type="button" class="filter-btn active" data-status-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-status-filter="approved">Aprobados</button>
+          <button type="button" class="filter-btn" data-status-filter="pending">En Progreso / Riesgo</button>
+        </div>
+        <span id="visible-courses-count" class="kpi-sub">Mostrando 9 de 9 cursos</span>
+      </div>
+      <div id="course-tabs" class="course-tabs"></div>
+    </section>
+
+    <!-- Lista de Cursos -->
+    <section id="courses-container" class="courses-list"></section>
+
+    <!-- Estado Vacío -->
+    <div id="empty-state" class="empty-state hidden">
+      <p style="margin-bottom:12px;">No hay cursos que coincidan con el filtro seleccionado.</p>
+      <button id="btn-empty-reset" type="button" class="btn btn-primary">Ver todos los cursos</button>
+    </div>
+
+  </main>
+
+  <!-- Tooltip del Gráfico SVG -->
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+
+  <!-- Modal de Confirmación -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modal-title" style="font-size:16px; font-weight:800;">Confirmar</h3>
+      <p id="modal-message" style="font-size:13.5px; color:var(--text-muted);"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn">Cancelar</button>
+        <button id="modal-confirm" type="button" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sub-calculadora de Continua -->
+  <div id="subcalc-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:15.5px; font-weight:800;">🧮 Sub-calculadora de Continua</h3>
+        <button id="subcalc-close" type="button" class="icon-btn">✕</button>
+      </div>
+      <p id="subcalc-subtitle" class="kpi-sub">Promedia tus prácticas, laboratorios o trabajos:</p>
+      <div id="subcalc-rows"></div>
+      <button id="subcalc-add-row" type="button" class="btn btn-sm" style="align-self:flex-start;">+ Añadir ítem</button>
+      <div class="ppa-result">
+        <span style="font-size:13px; font-weight:700;">Promedio calculado:</span>
+        <strong id="subcalc-result" class="text-gold" style="font-size:20px;">0.00</strong>
+      </div>
+      <div class="modal-actions">
+        <button id="subcalc-cancel" type="button" class="btn">Cancelar</button>
+        <button id="subcalc-apply" type="button" class="btn btn-primary">✓ Aplicar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sincronización con GitHub -->
+  <div id="sync-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:15.5px; font-weight:800;">☁️ Guardar Cambios en GitHub</h3>
+        <button id="sync-close" type="button" class="icon-btn">✕</button>
+      </div>
+
+      <div class="sync-tabs">
+        <button type="button" class="sync-tab active" data-sync-mode="worker">Worker (Solo código)</button>
+        <button type="button" class="sync-tab" data-sync-mode="pat">Directo con Token</button>
+      </div>
+
+      <!-- Modo Worker -->
+      <div id="sync-pane-worker" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="sync-field-label" for="sync-worker-url">URL de tu Cloudflare Worker:</label>
+          <input id="sync-worker-url" type="url" placeholder="https://unsa-notas-sync.tuusuario.workers.dev" class="field-input" />
+        </div>
+        <div class="sync-note">
+          <strong>Recomendado para múltiples usuarios:</strong> cualquier persona entra solo con su código simple y el Worker guarda sus datos en <code>data/users/&lt;hash&gt;.json</code> dentro de tu repo de GitHub sin exponer tu token. Puedes fijar <code>DEFAULT_SYNC_WORKER_URL</code> dentro de <code>index.html</code> antes de subirlo a GitHub.
+        </div>
+      </div>
+
+      <!-- Modo Directo GitHub PAT -->
+      <div id="sync-pane-pat" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="sync-field-label" for="sync-gh-repo">Repositorio (usuario/repo):</label>
+          <input id="sync-gh-repo" type="text" placeholder="tuusuario/gestor-academico-unsa" class="field-input" />
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px;">
+          <div>
+            <label class="sync-field-label" for="sync-gh-branch">Rama:</label>
+            <input id="sync-gh-branch" type="text" value="main" class="field-input" />
+          </div>
+          <div>
+            <label class="sync-field-label" for="sync-gh-token">GitHub Token (PAT):</label>
+            <input id="sync-gh-token" type="password" placeholder="github_pat_..." class="field-input" autocomplete="off" />
+          </div>
+        </div>
+        <div class="sync-note">
+          El token se guarda <strong>únicamente en el navegador actual</strong> (nunca se sube al código de GitHub). Crea un Fine-grained PAT con permiso <em>Contents: Read and write</em> solo para este repositorio.
+        </div>
+      </div>
+
+      <div id="sync-status-detail" class="sync-note">
+        Estado actual: <strong id="sync-modal-state">Solo guardado local</strong>
+      </div>
+
+      <div class="modal-actions" style="justify-content:space-between;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="sync-pull-now" type="button" class="btn btn-sm" title="Descargar último respaldo guardado en GitHub">⬇ Cargar de GitHub</button>
+          <button id="sync-push-now" type="button" class="btn btn-sm btn-emerald" title="Subir cambios actuales a GitHub ahora">⬆ Guardar en GitHub</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="sync-disable" type="button" class="btn btn-sm btn-danger-ghost">Desconectar</button>
+          <button id="sync-save-cfg" type="button" class="btn btn-sm btn-primary">Guardar config</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-dot" class="dot dot-emerald"></span>
+    <span id="toast-text">Guardado</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 0. CONFIGURACIÓN PRINCIPAL (EDITA DEFAULT_SYNC_WORKER_URL PARA GITHUB)
+      // =======================================================================
+      // Código simple predeterminado que carga todas tus notas precargadas:
+      const OWNER_ACCESS_CODE = 'UNSA-2026';
+
+      // Si despliegas cloudflare-worker/worker.js, pega aquí su URL antes de
+      // subir a GitHub para que cualquier usuario sincronice solo con su código:
+      const DEFAULT_SYNC_WORKER_URL = '';
+
+      const STATE_PREFIX = 'unsa_gestor_2026b_user_';
+      const SESSION_KEY = 'unsa_gestor_session_code_v3';
+      const REMEMBER_KEY = 'unsa_gestor_remember_code_v3';
+      const USERS_LIST_KEY = 'unsa_gestor_known_users_v3';
+      const THEME_KEY = 'unsa_gestor_theme_v3';
+      const WHEEL_KEY = 'unsa_gestor_wheel_v3';
+      const SYNC_CFG_KEY = 'unsa_gestor_github_sync_v3';
+
+      let activeUserCode = '';
+      let activeUserHash = '';
+
+      // =======================================================================
+      // 1. DATOS INICIALES PRECARGADOS (NOTAS REALES DEL USUARIO + PLANTILLA)
+      // =======================================================================
+      function getOwnerDefaultState() {
+        return {
+          updatedAt: 0,
+          targetGrade: 10.5,
+          ppaPrevAvg: 14.5,
+          ppaPrevCredits: 44,
+          courses: [
+            {
+              id: 'fisica-2',
+              shortName: 'Física II',
+              name: 'Física II (Electricidad y Magnetismo)',
+              credits: 4,
+              attendance: { attended: 22, total: 24 },
+              nextExamDate: '',
+              notes: 'Sustitutorio con 12 reemplaza Ex1 (6). Acumulado real: 7.62 en 64%.',
+              tasks: [
+                { id: 't-f1', text: 'Repasar Inducción de Faraday y Circuito RCL', done: false }
+              ],
+              substitutory: { enabled: true, grade: '12' },
+              evaluations: [
+                { id: 'f-ec1', name: 'EC1', weight: 15, grade: '14', examTag: '' },
+                { id: 'f-ex1', name: 'Ex1', weight: 16, grade: '6', examTag: 'ex1' },
+                { id: 'f-ec2', name: 'EC2', weight: 15, grade: '12', examTag: '' },
+                { id: 'f-ex2', name: 'Ex2', weight: 18, grade: '10', examTag: 'ex2' },
+                { id: 'f-ec3', name: 'EC3', weight: 18, grade: '', examTag: '' },
+                { id: 'f-ex3', name: 'Ex3', weight: 18, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'lab-fisica-2',
+              shortName: 'Lab. Fís II',
+              name: 'Laboratorio de Física II',
+              credits: 1,
+              attendance: { attended: 10, total: 10 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'lf-ec1', name: 'EC1', weight: 33, grade: '18', examTag: '' },
+                { id: 'lf-ec2', name: 'EC2', weight: 33, grade: '18', examTag: '' },
+                { id: 'lf-ec3', name: 'EC3', weight: 34, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'prog-2',
+              shortName: 'Prog. II',
+              name: 'Programación para Electrónica II',
+              credits: 4,
+              attendance: { attended: 20, total: 22 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'p-ec1', name: 'EC1', weight: 15, grade: '18', examTag: '' },
+                { id: 'p-ex1', name: 'Ex1', weight: 10, grade: '11', examTag: 'ex1' },
+                { id: 'p-ec2', name: 'EC2', weight: 15, grade: '18', examTag: '' },
+                { id: 'p-ex2', name: 'Ex2', weight: 10, grade: '19', examTag: 'ex2' },
+                { id: 'p-ec3', name: 'EC3', weight: 25, grade: '', examTag: '' },
+                { id: 'p-ex3', name: 'Ex3', weight: 25, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'lab-prog-2',
+              shortName: 'Lab. Prog II',
+              name: 'Laboratorio de Programación para Electrónica II',
+              credits: 1,
+              attendance: { attended: 10, total: 10 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'lp-ec1', name: 'EC1', weight: 20, grade: '17', examTag: '' },
+                { id: 'lp-ec2', name: 'EC2', weight: 20, grade: '18', examTag: '' },
+                { id: 'lp-ec3', name: 'EC3', weight: 30, grade: '', examTag: '' },
+                { id: 'lp-fin', name: 'Ex. Final Lab', weight: 30, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'algebra-lineal',
+              shortName: 'Álg. Lineal',
+              name: 'Álgebra Lineal',
+              credits: 4,
+              attendance: { attended: 21, total: 24 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'al-ec1', name: 'EC1', weight: 15, grade: '13', examTag: '' },
+                { id: 'al-ex1', name: 'Ex1', weight: 15, grade: '14', examTag: 'ex1' },
+                { id: 'al-ec2', name: 'EC2', weight: 15, grade: '18', examTag: '' },
+                { id: 'al-ex2', name: 'Ex2', weight: 15, grade: '13', examTag: 'ex2' },
+                { id: 'al-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+                { id: 'al-ex3', name: 'Ex3', weight: 20, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'calculo-2',
+              shortName: 'Cálculo II',
+              name: 'Cálculo II',
+              credits: 4,
+              attendance: { attended: 22, total: 24 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'c2-ec1', name: 'EC1', weight: 15, grade: '14', examTag: '' },
+                { id: 'c2-ex1', name: 'Ex1', weight: 15, grade: '15', examTag: 'ex1' },
+                { id: 'c2-ec2', name: 'EC2', weight: 15, grade: '16', examTag: '' },
+                { id: 'c2-ex2', name: 'Ex2', weight: 15, grade: '16', examTag: 'ex2' },
+                { id: 'c2-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+                { id: 'c2-ex3', name: 'Ex3', weight: 20, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'linguistica',
+              shortName: 'Lingüística',
+              name: 'Lingüística, Comprensión y Redacción Académica',
+              credits: 3,
+              attendance: { attended: 18, total: 20 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'lg-ec1', name: 'EC1', weight: 20, grade: '17', examTag: '' },
+                { id: 'lg-ex1', name: 'Ex1', weight: 10, grade: '16', examTag: 'ex1' },
+                { id: 'lg-ec2', name: 'EC2', weight: 25, grade: '18', examTag: '' },
+                { id: 'lg-ex2', name: 'Ex2', weight: 10, grade: '8', examTag: 'ex2' },
+                { id: 'lg-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+                { id: 'lg-ex3', name: 'Ex3', weight: 15, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'realidad-nacional',
+              shortName: 'Real. Nac.',
+              name: 'Realidad Nacional',
+              credits: 3,
+              attendance: { attended: 16, total: 18 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'rn-ec1', name: 'EC1', weight: 20, grade: '15', examTag: '' },
+                { id: 'rn-ex1', name: 'Ex1', weight: 10, grade: '13', examTag: 'ex1' },
+                { id: 'rn-ec2', name: 'EC2', weight: 25, grade: '18', examTag: '' },
+                { id: 'rn-ex2', name: 'Ex2', weight: 10, grade: '17', examTag: 'ex2' },
+                { id: 'rn-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+                { id: 'rn-ex3', name: 'Ex3', weight: 15, grade: '', examTag: '' }
+              ]
+            },
+            {
+              id: 'ingles-basico',
+              shortName: 'Inglés Bás.',
+              name: 'Inglés Básico',
+              credits: 2,
+              attendance: { attended: 16, total: 18 },
+              nextExamDate: '',
+              notes: '',
+              tasks: [],
+              substitutory: { enabled: false, grade: '' },
+              evaluations: [
+                { id: 'ib-ec1', name: 'EC1', weight: 20, grade: '17', examTag: '' },
+                { id: 'ib-ex1', name: 'Ex1', weight: 10, grade: '20', examTag: 'ex1' },
+                { id: 'ib-ec2', name: 'EC2', weight: 20, grade: '18', examTag: '' },
+                { id: 'ib-ex2', name: 'Ex2', weight: 10, grade: '14', examTag: 'ex2' },
+                { id: 'ib-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+                { id: 'ib-ex3', name: 'Ex3', weight: 20, grade: '', examTag: '' }
+              ]
+            }
+          ]
+        };
+      }
+
+      // Plantilla limpia para otros usuarios (mismos cursos UNSA, sin tus notas)
+      function getBlankTemplateState() {
+        const base = getOwnerDefaultState();
+        base.ppaPrevAvg = 14;
+        base.ppaPrevCredits = 40;
+        base.courses = base.courses.map(c => ({
+          ...c,
+          attendance: { attended: 0, total: 0 },
+          nextExamDate: '',
+          notes: '',
+          tasks: [],
+          substitutory: { enabled: false, grade: '' },
+          evaluations: c.evaluations.map(ev => ({ ...ev, grade: '' }))
+        }));
+        return base;
+      }
+
+      function getDefaultStateForCode(code) {
+        return normalizeCode(code) === normalizeCode(OWNER_ACCESS_CODE)
+          ? getOwnerDefaultState()
+          : getBlankTemplateState();
+      }
+
+      function normalizeStateShape(parsed, fallbackCode) {
+        const base = getDefaultStateForCode(fallbackCode || activeUserCode || OWNER_ACCESS_CODE);
+        if (!parsed || !Array.isArray(parsed.courses)) return base;
+        return {
+          updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
+          targetGrade: typeof parsed.targetGrade === 'number' ? parsed.targetGrade : 10.5,
+          ppaPrevAvg: typeof parsed.ppaPrevAvg === 'number' ? parsed.ppaPrevAvg : base.ppaPrevAvg,
+          ppaPrevCredits: typeof parsed.ppaPrevCredits === 'number' ? parsed.ppaPrevCredits : base.ppaPrevCredits,
+          courses: parsed.courses.map(c => ({
+            ...c,
+            tasks: Array.isArray(c.tasks) ? c.tasks : [],
+            attendance: c.attendance || { attended: 0, total: 0 },
+            substitutory: c.substitutory || { enabled: false, grade: '' }
+          }))
+        };
+      }
+
+      // =======================================================================
+      // 2. GESTIÓN DE USUARIOS POR CÓDIGO Y HASH SEGURO
+      // =======================================================================
+      function normalizeCode(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      }
+
+      async function computeUserHash(code) {
+        const clean = normalizeCode(code);
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode('unsa2026b:' + clean);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest)).slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback determinístico si se abre por file:// sin crypto.subtle
+        let h1 = 0x811c9dc5;
+        let h2 = 0x12345678;
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0;
+        }
+        return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+      }
+
+      function getStorageKeyForHash(hash) {
+        return STATE_PREFIX + (hash || 'default');
+      }
+
+      function getKnownUsers() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(USERS_LIST_KEY));
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function registerKnownUser(code) {
+        const clean = normalizeCode(code);
+        if (!clean) return;
+        const list = getKnownUsers().filter(u => u !== clean);
+        list.unshift(clean);
+        try {
+          localStorage.setItem(USERS_LIST_KEY, JSON.stringify(list.slice(0, 8)));
+        } catch (_) {}
+      }
+
+      function renderKnownUsersChips() {
+        const wrap = document.getElementById('auth-saved-wrap');
+        const box = document.getElementById('auth-saved-users');
+        const list = getKnownUsers();
+        if (!wrap || !box) return;
+        if (list.length === 0) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        box.innerHTML = list.map(u => `
+          <button type="button" class="auth-chip" data-pick-user="${escapeHtml(u)}">
+            <span>👤</span><span>${escapeHtml(u)}</span>
+          </button>
+        `).join('');
+      }
+
+      function loadLocalStateForUser(code, hash) {
+        try {
+          const raw = localStorage.getItem(getStorageKeyForHash(hash));
+          if (raw) {
+            return normalizeStateShape(JSON.parse(raw), code);
+          }
+          // Migración automática si el usuario dueño tenía datos previos en la clave antigua de aa.html
+          if (normalizeCode(code) === normalizeCode(OWNER_ACCESS_CODE)) {
+            const legacyRaw = localStorage.getItem('unsa_gestor_academico_2026b_v3');
+            if (legacyRaw) {
+              return normalizeStateShape(JSON.parse(legacyRaw), code);
+            }
+          }
+        } catch (err) {
+          console.warn('Error leyendo localStorage:', err);
+        }
+        return getDefaultStateForCode(code);
+      }
+
+      // =======================================================================
+      // 3. SINCRONIZACIÓN CON GITHUB (WORKER PROXY O GITHUB API DIRECTA)
+      // =======================================================================
+      function getSyncConfig() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(SYNC_CFG_KEY)) || {};
+        } catch (_) {}
+        const workerUrl = (saved.workerUrl ?? DEFAULT_SYNC_WORKER_URL ?? '').trim().replace(/\/+$/, '');
+        const mode = saved.mode || (workerUrl ? 'worker' : 'local');
+        return {
+          mode,
+          workerUrl,
+          repo: (saved.repo || '').trim(),
+          branch: (saved.branch || 'main').trim() || 'main',
+          token: (saved.token || '').trim()
+        };
+      }
+
+      function isCloudConfigured(cfg = getSyncConfig()) {
+        if (cfg.mode === 'worker' && cfg.workerUrl) return true;
+        if (cfg.mode === 'pat' && cfg.repo && cfg.token) return true;
+        return false;
+      }
+
+      function setSaveBadge(text, dotClass) {
+        const statusEl = document.getElementById('save-status');
+        if (!statusEl) return;
+        statusEl.innerHTML = `<span class="dot ${dotClass}"></span>${escapeHtml(text)}`;
+      }
+
+      function toBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function fromBase64Utf8(b64) {
+        const bin = atob(String(b64 || '').replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      let remoteFileShaCache = {}; // userHash -> sha
+      let cloudSaveTimer = null;
+      let cloudPushInFlight = false;
+      let cloudPushPending = false;
+
+      async function fetchFromGitHub(userHash, userCode) {
+        const cfg = getSyncConfig();
+        if (!isCloudConfigured(cfg)) return null;
+
+        if (cfg.mode === 'worker') {
+          const res = await fetch(`${cfg.workerUrl}?id=${encodeURIComponent(userHash)}`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.status === 404) return null;
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          if (payload && payload.sha) remoteFileShaCache[userHash] = payload.sha;
+          return payload && payload.data ? normalizeStateShape(payload.data, userCode) : null;
+        }
+
+        if (cfg.mode === 'pat') {
+          const filePath = `data/users/${userHash}.json`;
+          const url = `https://api.github.com/repos/${cfg.repo}/contents/${filePath}?ref=${encodeURIComponent(cfg.branch)}`;
+          const res = await fetch(url, {
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': `Bearer ${cfg.token}`
+            }
+          });
+          if (res.status === 404) return null;
+          if (!res.ok) throw new Error(`GitHub ${res.status}`);
+          const json = await res.json();
+          if (json.sha) remoteFileShaCache[userHash] = json.sha;
+          const decoded = JSON.parse(fromBase64Utf8(json.content));
+          return normalizeStateShape(decoded, userCode);
+        }
+        return null;
+      }
+
+      async function pushToGitHub(userHash, userCode, stateSnapshot) {
+        const cfg = getSyncConfig();
+        if (!isCloudConfigured(cfg)) return false;
+
+        if (cfg.mode === 'worker') {
+          const res = await fetch(cfg.workerUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: userHash,
+              sha: remoteFileShaCache[userHash] || undefined,
+              data: stateSnapshot
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          if (payload && payload.sha) remoteFileShaCache[userHash] = payload.sha;
+          return true;
+        }
+
+        if (cfg.mode === 'pat') {
+          const filePath = `data/users/${userHash}.json`;
+          const apiBase = `https://api.github.com/repos/${cfg.repo}/contents/${filePath}`;
+          const headers = {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${cfg.token}`,
+            'Content-Type': 'application/json'
+          };
+
+          const doPut = async (sha) => {
+            const body = {
+              message: `Actualizar notas (${userHash.slice(0, 8)})`,
+              content: toBase64Utf8(JSON.stringify(stateSnapshot, null, 2)),
+              branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+            return fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify(body) });
+          };
+
+          let sha = remoteFileShaCache[userHash];
+          if (!sha) {
+            const headRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            if (headRes.ok) {
+              const headJson = await headRes.json();
+              sha = headJson.sha;
+            }
+          }
+
+          let res = await doPut(sha);
+          if (res.status === 409) {
+            const refRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            if (refRes.ok) {
+              const refJson = await refRes.json();
+              sha = refJson.sha;
+              res = await doPut(sha);
+            }
+          }
+          if (!res.ok) throw new Error(`GitHub ${res.status}`);
+          const savedJson = await res.json();
+          if (savedJson.content && savedJson.content.sha) {
+            remoteFileShaCache[userHash] = savedJson.content.sha;
+          }
+          return true;
+        }
+        return false;
+      }
+
+      async function flushCloudPush(showFeedback = false) {
+        if (!activeUserHash || !isCloudConfigured()) return;
+        if (cloudPushInFlight) {
+          cloudPushPending = true;
+          return;
+        }
+        cloudPushInFlight = true;
+        cloudPushPending = false;
+        setSaveBadge('Guardando en GitHub...', 'dot-amber');
+        try {
+          const snap = JSON.parse(JSON.stringify(appState));
+          await pushToGitHub(activeUserHash, activeUserCode, snap);
+          setSaveBadge('Guardado en GitHub ✓', 'dot-emerald');
+          if (showFeedback) showToast('Cambios guardados en GitHub ✓');
+        } catch (err) {
+          console.warn('Error sincronizando con GitHub:', err);
+          setSaveBadge('Local ✓ (Error GitHub)', 'dot-rose');
+          if (showFeedback) showToast('No se pudo guardar en GitHub (revisa config)', true);
+        } finally {
+          cloudPushInFlight = false;
+          if (cloudPushPending) {
+            flushCloudPush(false);
+          }
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!isCloudConfigured()) return;
+        setSaveBadge('Pendiente de GitHub...', 'dot-amber');
+        if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(() => flushCloudPush(false), 1400);
+      }
+
+      // =======================================================================
+      // 4. ESTADO, PERSISTENCIA, RUEDA DEL MOUSE, TEMA E HISTORIAL UNDO
+      // =======================================================================
+      let appState = getOwnerDefaultState();
+      let undoStack = [];
+      let activeCourseFilter = 'all';
+      let activeStatusFilter = 'all';
+      let courseInnerTab = {}; // courseId -> 'scenarios' | 'tasks' | 'attendance'
+
+      // Estado de Modo Simulación
+      let simMode = false;
+      let simOverrides = {}; // evalId -> string (grade)
+      let simSubOverrides = {}; // courseId -> { enabled: bool, grade: string }
+
+      // Estado de Rueda del Mouse (activado por defecto)
+      let wheelConfig = (() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(WHEEL_KEY));
+          if (saved && typeof saved.enabled === 'boolean') {
+            return { enabled: saved.enabled, step: Number(saved.step) || 1 };
+          }
+        } catch (_) {}
+        return { enabled: true, step: 1 };
+      })();
+
+      function syncWheelUI() {
+        const btn = document.getElementById('btn-wheel-toggle');
+        const sel = document.getElementById('wheel-step-select');
+        if (btn) {
+          btn.textContent = wheelConfig.enabled ? '🖱️ Rueda: ON' : '🖱️ Rueda: OFF';
+          btn.className = `wheel-toggle-btn ${wheelConfig.enabled ? 'is-on' : 'is-off'}`;
+        }
+        if (sel) {
+          sel.value = String(wheelConfig.step);
+          sel.disabled = !wheelConfig.enabled;
+        }
+        document.body.classList.toggle('wheel-enabled', wheelConfig.enabled);
+        try { localStorage.setItem(WHEEL_KEY, JSON.stringify(wheelConfig)); } catch (_) {}
+      }
+      syncWheelUI();
+
+      let saveTimer = null;
+      function saveState(immediate = false) {
+        if (!activeUserHash) return;
+        appState.updatedAt = Date.now();
+        const doSaveLocal = () => {
+          try {
+            localStorage.setItem(getStorageKeyForHash(activeUserHash), JSON.stringify(appState));
+            if (!isCloudConfigured()) {
+              setSaveBadge('Guardado localmente ✓', 'dot-emerald');
+            }
+          } catch (_) {
+            setSaveBadge('Sin almacenamiento local', 'dot-amber');
+          }
+          scheduleCloudPush();
+        };
+        if (saveTimer) clearTimeout(saveTimer);
+        if (immediate) doSaveLocal();
+        else saveTimer = setTimeout(doSaveLocal, 180);
+      }
+
+      function pushUndoSnapshot() {
+        const snap = JSON.stringify(appState);
+        if (undoStack.length > 0 && undoStack[undoStack.length - 1] === snap) return;
+        undoStack.push(snap);
+        if (undoStack.length > 35) undoStack.shift();
+        updateUndoButton();
+      }
+
+      function updateUndoButton() {
+        const btn = document.getElementById('btn-undo');
+        if (btn) btn.disabled = undoStack.length === 0;
+      }
+
+      function performUndo() {
+        if (undoStack.length === 0) return;
+        appState = JSON.parse(undoStack.pop());
+        document.getElementById('global-target-input').value = formatCleanNum(appState.targetGrade);
+        document.getElementById('ppa-prev-avg').value = formatCleanNum(appState.ppaPrevAvg);
+        document.getElementById('ppa-prev-credits').value = formatCleanNum(appState.ppaPrevCredits);
+        saveState(true);
+        updateUndoButton();
+        renderAll();
+        showToast('Cambio deshecho (Ctrl+Z)');
+      }
+
+      // Tema Oscuro / Claro
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('btn-theme');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+      applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) { return 'dark'; } })());
+
+      // =======================================================================
+      // 5. PARSEO SEGURO DE NÚMEROS (SIN BUGS DE FOCO NI DECIMALES)
+      // =======================================================================
+      function normalizeDecimalStr(val) {
+        return String(val ?? '').trim().replace(',', '.');
+      }
+
+      function parseGrade(val) {
+        const s = normalizeDecimalStr(val);
+        if (s === '' || s === '.' || s === '-') return null;
+        const n = Number(s);
+        if (!Number.isFinite(n)) return null;
+        return Math.max(0, Math.min(20, n));
+      }
+
+      function parseWeight(val) {
+        const s = normalizeDecimalStr(val);
+        if (s === '') return 0;
+        const n = Number(s);
+        return (!Number.isFinite(n) || n < 0) ? 0 : n;
+      }
+
+      function formatCleanNum(n) {
+        if (n === null || n === undefined || !Number.isFinite(n)) return '';
+        return String(parseFloat(n.toFixed(2)));
+      }
+
+      function getSliderColor(val) {
+        if (val === null || val === undefined) return '#64748b';
+        if (val < 10.5) return '#f43f5e';
+        if (val < 14) return '#f59e0b';
+        return '#10b981';
+      }
+
+      function getSliderBackground(val) {
+        const v = val === null ? 0 : Math.max(0, Math.min(20, val));
+        const pct = (v / 20) * 100;
+        const col = getSliderColor(val);
+        return `linear-gradient(to right, ${col} 0%, ${col} ${pct}%, var(--bg-surface-2) ${pct}%, var(--bg-surface-2) 100%)`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getDaysRemaining(dateStr) {
+        if (!dateStr) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        if (isNaN(target.getTime())) return null;
+        return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      // =======================================================================
+      // 6. CÁLCULO DE ESTADÍSTICAS (REAL Y SIMULADO)
+      // =======================================================================
+      function calculateCourseStats(course, targetGrade, useSim = false) {
+        const evals = course.evaluations || [];
+        let totalWeight = 0;
+        let evaluatedWeight = 0;
+        let accumulatedPoints = 0;
+
+        const subObj = (useSim && simSubOverrides[course.id])
+          ? simSubOverrides[course.id]
+          : (course.substitutory || { enabled: false, grade: '' });
+
+        const subEnabled = Boolean(subObj.enabled);
+        const subGrade = subEnabled ? parseGrade(subObj.grade) : null;
+
+        const baseGrades = evals.map(ev => {
+          const realG = parseGrade(ev.grade);
+          if (useSim && simOverrides[ev.id] !== undefined) {
+            return { realG, curG: parseGrade(simOverrides[ev.id]), isSimChanged: simOverrides[ev.id] !== (ev.grade ?? '') };
+          }
+          return { realG, curG: realG, isSimChanged: false };
+        });
+
+        let replacedEvalId = null;
+        let replacedEvalName = '';
+        let originalReplacedGrade = null;
+
+        if (subEnabled && subGrade !== null) {
+          const candidates = [];
+          evals.forEach((ev, idx) => {
+            if ((ev.examTag === 'ex1' || ev.examTag === 'ex2') && baseGrades[idx].curG !== null) {
+              candidates.push({ ev, numGrade: baseGrades[idx].curG });
+            }
+          });
+          if (candidates.length > 0) {
+            candidates.sort((a, b) => {
+              if (a.numGrade !== b.numGrade) return a.numGrade - b.numGrade;
+              return parseWeight(b.ev.weight) - parseWeight(a.ev.weight);
+            });
+            if (subGrade > candidates[0].numGrade) {
+              replacedEvalId = candidates[0].ev.id;
+              replacedEvalName = candidates[0].ev.name || 'Examen';
+              originalReplacedGrade = candidates[0].numGrade;
+            }
+          }
+        }
+
+        const evalDetails = evals.map((ev, idx) => {
+          const weight = parseWeight(ev.weight);
+          totalWeight += weight;
+
+          const { realG, curG, isSimChanged } = baseGrades[idx];
+          const isReplaced = replacedEvalId === ev.id;
+          const effectiveGrade = isReplaced ? subGrade : curG;
+
+          let weightedPoints = 0;
+          if (effectiveGrade !== null) {
+            evaluatedWeight += weight;
+            weightedPoints = (weight * effectiveGrade) / 100;
+            accumulatedPoints += weightedPoints;
+          }
+
+          return {
+            ...ev,
+            weight,
+            realGrade: realG,
+            curGrade: curG,
+            isSimChanged,
+            isReplaced,
+            effectiveGrade,
+            weightedPoints
+          };
+        });
+
+        const pendingEvals = evalDetails.filter(e => e.effectiveGrade === null);
+        const pendingWeight = Math.max(0, totalWeight - evaluatedWeight);
+        const pointsNeeded = Math.max(0, targetGrade - accumulatedPoints);
+        const avgNeeded = pendingWeight > 0 ? (pointsNeeded / pendingWeight) * 100 : null;
+        const projectedGrade = evaluatedWeight > 0
+          ? Math.min(20, (accumulatedPoints / evaluatedWeight) * 100)
+          : 0;
+
+        let status = { label: 'En progreso', color: 'guinda', key: 'pending' };
+        if (accumulatedPoints >= targetGrade) {
+          status = { label: 'Aprobado', color: 'emerald', key: 'approved' };
+        } else if (pendingWeight === 0 && accumulatedPoints < targetGrade) {
+          status = { label: 'Debajo de meta', color: 'rose', key: 'pending' };
+        } else if (avgNeeded !== null && avgNeeded > 20) {
+          status = { label: 'Inalcanzable (>20)', color: 'rose', key: 'pending' };
+        } else if (avgNeeded !== null && avgNeeded > 14) {
+          status = { label: 'En riesgo', color: 'amber', key: 'pending' };
+        }
+
+        return {
+          evalDetails,
+          pendingEvals,
+          totalWeight,
+          evaluatedWeight,
+          pendingWeight,
+          accumulatedPoints,
+          projectedGrade,
+          pointsNeeded,
+          avgNeeded,
+          replacedEvalId,
+          replacedEvalName,
+          originalReplacedGrade,
+          subEnabled,
+          subGrade,
+          status
+        };
+      }
+
+      function computeGlobalSummary(useSim = false) {
+        const statsList = appState.courses.map(c => calculateCourseStats(c, appState.targetGrade, useSim));
+        const total = statsList.length;
+        const approved = statsList.filter(s => s.accumulatedPoints >= appState.targetGrade).length;
+
+        let totalCredits = 0;
+        let weightedAccum = 0;
+        let weightedProj = 0;
+        appState.courses.forEach((c, i) => {
+          const cr = Math.max(0, parseFloat(c.credits) || 0);
+          totalCredits += cr;
+          weightedAccum += statsList[i].accumulatedPoints * cr;
+          weightedProj += statsList[i].projectedGrade * cr;
+        });
+
+        return {
+          statsList,
+          total,
+          approved,
+          pending: total - approved,
+          totalCredits,
+          ppsAccum: totalCredits > 0 ? weightedAccum / totalCredits : 0,
+          ppsProj: totalCredits > 0 ? weightedProj / totalCredits : 0,
+          avgProgress: total > 0 ? statsList.reduce((a, s) => a + Math.min(100, s.evaluatedWeight), 0) / total : 0
+        };
+      }
+
+      // =======================================================================
+      // 7. ACTUALIZACIÓN DIRIGIDA SIN RE-RENDERIZAR INPUTS
+      // =======================================================================
+      function updateComputedUI(specificCourseId = null) {
+        const realSum = computeGlobalSummary(false);
+        const curSum = simMode ? computeGlobalSummary(true) : realSum;
+
+        document.getElementById('kpi-total-credits').textContent = `${curSum.totalCredits} créd.`;
+        document.getElementById('kpi-pps-projected').textContent = curSum.ppsProj.toFixed(2);
+        document.getElementById('kpi-pps-accum').textContent = curSum.ppsAccum.toFixed(2);
+        document.getElementById('kpi-approved').textContent = curSum.approved;
+        document.getElementById('kpi-total-courses').textContent = curSum.total;
+        document.getElementById('kpi-pending').textContent = `${curSum.pending} en progreso / riesgo`;
+        document.getElementById('kpi-progress').textContent = `${curSum.avgProgress.toFixed(0)}%`;
+        document.getElementById('kpi-progress-bar').style.width = `${Math.min(100, curSum.avgProgress)}%`;
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.target) - appState.targetGrade) < 0.01);
+        });
+
+        if (simMode) {
+          document.getElementById('sim-pps-real').textContent = realSum.ppsProj.toFixed(2);
+          document.getElementById('sim-pps-sim').textContent = curSum.ppsProj.toFixed(2);
+          const ppsDiff = curSum.ppsProj - realSum.ppsProj;
+          const ppsDeltaEl = document.getElementById('sim-pps-delta');
+          ppsDeltaEl.textContent = (ppsDiff >= 0 ? '+' : '') + ppsDiff.toFixed(2);
+          ppsDeltaEl.className = `delta-badge ${ppsDiff > 0.005 ? 'delta-pos' : (ppsDiff < -0.005 ? 'delta-neg' : 'delta-zero')}`;
+
+          document.getElementById('sim-app-real').textContent = realSum.approved;
+          document.getElementById('sim-app-sim').textContent = curSum.approved;
+          const appDiff = curSum.approved - realSum.approved;
+          const appDeltaEl = document.getElementById('sim-app-delta');
+          appDeltaEl.textContent = (appDiff >= 0 ? '+' : '') + appDiff;
+          appDeltaEl.className = `delta-badge ${appDiff > 0 ? 'delta-pos' : (appDiff < 0 ? 'delta-neg' : 'delta-zero')}`;
+        }
+
+        updatePpaPanel(curSum);
+        updateRadarPanel(curSum.statsList);
+        renderSvgChart(realSum.statsList, simMode ? curSum.statsList : null);
+
+        appState.courses.forEach((course, cIdx) => {
+          if (specificCourseId && course.id !== specificCourseId) return;
+          const card = document.querySelector(`.course-card[data-course-id="${CSS.escape(course.id)}"]`);
+          if (!card) return;
+
+          const stReal = realSum.statsList[cIdx];
+          const st = curSum.statsList[cIdx];
+          const target = appState.targetGrade;
+
+          const pill = card.querySelector('[data-el="status-pill"]');
+          if (pill) {
+            pill.textContent = st.status.label;
+            pill.className = `status-pill pill-${st.status.color}`;
+          }
+
+          const mAccum = card.querySelector('[data-el="m-accum"]');
+          if (mAccum) {
+            mAccum.innerHTML = `${st.accumulatedPoints.toFixed(2)} <span style="font-size:12px; color:var(--text-dim);">/ 20</span>`;
+            mAccum.className = `metric-val ${st.accumulatedPoints >= target ? 'text-emerald' : ''}`;
+          }
+          const mEvalPct = card.querySelector('[data-el="m-eval-pct"]');
+          if (mEvalPct) mEvalPct.textContent = `${st.evaluatedWeight.toFixed(0)}% evaluado`;
+
+          const mNeed = card.querySelector('[data-el="m-need"]');
+          if (mNeed) {
+            mNeed.innerHTML = `${st.pointsNeeded.toFixed(2)} <span style="font-size:12px; color:var(--text-dim);">pts</span>`;
+            mNeed.className = `metric-val ${st.pointsNeeded === 0 ? 'text-emerald' : 'text-gold'}`;
+          }
+          const mPendPct = card.querySelector('[data-el="m-pend-pct"]');
+          if (mPendPct) mPendPct.textContent = `${st.pendingWeight.toFixed(0)}% pendiente`;
+
+          const mAvg = card.querySelector('[data-el="m-avg"]');
+          if (mAvg) {
+            mAvg.textContent = st.pointsNeeded === 0 ? '0.00' : (st.avgNeeded !== null ? st.avgNeeded.toFixed(2) : '—');
+            mAvg.className = `metric-val ${st.avgNeeded !== null && st.avgNeeded > 14 ? (st.avgNeeded > 20 ? 'text-rose' : 'text-amber') : ''}`;
+          }
+
+          const weightWarn = Math.abs(st.totalWeight - 100) > 0.01;
+          const mWeightBox = card.querySelector('[data-el="m-weight-box"]');
+          if (mWeightBox) mWeightBox.className = `metric-box ${weightWarn ? 'warn' : ''}`;
+          const mWeight = card.querySelector('[data-el="m-weight"]');
+          if (mWeight) {
+            mWeight.textContent = `${st.totalWeight.toFixed(0)}%`;
+            mWeight.className = `metric-val ${weightWarn ? 'text-amber' : ''}`;
+          }
+          const mWeightNote = card.querySelector('[data-el="m-weight-note"]');
+          if (mWeightNote) mWeightNote.textContent = weightWarn ? '⚠ Debe sumar 100%' : 'Pesos correctos';
+
+          const progFill = card.querySelector('[data-el="prog-fill"]');
+          if (progFill) {
+            progFill.style.width = `${Math.min(100, (st.accumulatedPoints / 20) * 100)}%`;
+            progFill.style.background = st.accumulatedPoints >= target
+              ? 'var(--emerald)'
+              : (simMode ? 'linear-gradient(90deg, var(--amber), var(--unsa-gold))' : 'linear-gradient(90deg, var(--unsa-guinda-bright), var(--unsa-gold))');
+          }
+          const realMarker = card.querySelector('[data-el="real-marker"]');
+          if (realMarker) {
+            realMarker.style.left = `${Math.min(100, (stReal.accumulatedPoints / 20) * 100)}%`;
+            realMarker.classList.toggle('hidden', !simMode);
+          }
+          const targetMarker = card.querySelector('[data-el="target-marker"]');
+          if (targetMarker) {
+            targetMarker.style.left = `${Math.min(100, (target / 20) * 100)}%`;
+          }
+
+          if (simMode) {
+            const simComp = card.querySelector('[data-el="course-sim-comp"]');
+            if (simComp) {
+              const diff = st.accumulatedPoints - stReal.accumulatedPoints;
+              const diffCls = diff > 0.005 ? 'delta-pos' : (diff < -0.005 ? 'delta-neg' : 'delta-zero');
+              simComp.innerHTML = `
+                <span>Acumulado: <strong>${stReal.accumulatedPoints.toFixed(2)}</strong> → <strong class="text-gold">${st.accumulatedPoints.toFixed(2)}</strong></span>
+                <span class="delta-badge ${diffCls}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)} pts</span>
+              `;
+            }
+            const simMsg = card.querySelector('[data-el="course-sim-msg"]');
+            if (simMsg) {
+              if (st.accumulatedPoints >= target) {
+                const margin = st.accumulatedPoints - target;
+                simMsg.innerHTML = `<span class="text-emerald">✅ Aprobarías este curso con ${st.accumulatedPoints.toFixed(2)} (margen +${margin.toFixed(2)})</span>`;
+              } else if (st.pendingWeight > 0) {
+                simMsg.innerHTML = `<span class="text-amber">⚠️ Te faltan ${st.pointsNeeded.toFixed(2)} pts (necesitas prom. ${st.avgNeeded.toFixed(2)} en pendientes)</span>`;
+              } else {
+                simMsg.innerHTML = `<span class="text-rose">✕ Quedarías debajo de la meta por ${st.pointsNeeded.toFixed(2)} pts</span>`;
+              }
+            }
+          }
+
+          const subBadge = card.querySelector('[data-el="sub-badge"]');
+          if (subBadge) {
+            if (st.replacedEvalId) {
+              subBadge.className = 'sub-badge';
+              subBadge.textContent = `Reemplaza ${st.replacedEvalName} (${st.originalReplacedGrade} → ${st.subGrade})`;
+            } else {
+              subBadge.className = 'kpi-sub';
+              subBadge.textContent = 'Reemplaza Ex1 o Ex2 si es mayor';
+            }
+          }
+
+          st.evalDetails.forEach((ev, eIdx) => {
+            const row = card.querySelector(`.eval-row[data-eidx="${eIdx}"]`);
+            if (!row) return;
+            row.classList.toggle('replaced', ev.isReplaced);
+            row.classList.toggle('simulated', simMode && ev.isSimChanged && !ev.isReplaced);
+
+            const gradeInput = row.querySelector('[data-action="edit-eval-grade"]');
+            if (gradeInput) gradeInput.classList.toggle('grade-replaced', ev.isReplaced);
+
+            const pondEl = row.querySelector('[data-el="pond"]');
+            if (pondEl) {
+              pondEl.textContent = ev.effectiveGrade !== null ? ev.weightedPoints.toFixed(2) : '—';
+              pondEl.className = `pond-val ${ev.isReplaced ? 'text-emerald' : (simMode && ev.isSimChanged ? 'text-gold' : '')}`;
+            }
+
+            if (simMode) {
+              const deltaEl = row.querySelector('[data-el="sim-delta"]');
+              if (deltaEl) {
+                if (ev.isSimChanged && ev.curGrade !== null) {
+                  if (ev.realGrade !== null) {
+                    const d = ev.curGrade - ev.realGrade;
+                    deltaEl.textContent = `${ev.realGrade} → ${formatCleanNum(ev.curGrade)} (${d >= 0 ? '+' : ''}${formatCleanNum(d)})`;
+                    deltaEl.className = `delta-badge ${d >= 0 ? 'delta-pos' : 'delta-neg'}`;
+                  } else {
+                    deltaEl.textContent = `Pend → ${formatCleanNum(ev.curGrade)}`;
+                    deltaEl.className = 'delta-badge delta-pos';
+                  }
+                } else {
+                  deltaEl.textContent = ev.realGrade !== null ? `Real: ${ev.realGrade}` : 'Pendiente';
+                  deltaEl.className = 'delta-badge delta-zero';
+                }
+              }
+            }
+          });
+
+          const scenPane = card.querySelector('[data-el="scenarios-pane"]');
+          if (scenPane) scenPane.innerHTML = buildScenariosHtml(st, target);
+
+          const att = course.attendance || { attended: 0, total: 0 };
+          const attPct = att.total > 0 ? Math.min(100, (att.attended / att.total) * 100) : 100;
+          const attLow = att.total > 0 && attPct < 80;
+          const attPctEl = card.querySelector('[data-el="att-pct"]');
+          if (attPctEl) {
+            attPctEl.textContent = `${attPct.toFixed(0)}%`;
+            attPctEl.className = attLow ? 'text-rose' : 'text-emerald';
+          }
+          const attBar = card.querySelector('[data-el="att-bar"]');
+          if (attBar) {
+            attBar.style.width = `${attPct}%`;
+            attBar.style.background = attLow ? 'var(--rose)' : 'var(--emerald)';
+          }
+          const attAlert = card.querySelector('[data-el="att-alert"]');
+          if (attAlert) attAlert.classList.toggle('hidden', !attLow);
+        });
+      }
+
+      // =======================================================================
+      // 8. RADAR DE PRIORIDADES, PPA HISTÓRICO Y GRÁFICO SVG
+      // =======================================================================
+      function updateRadarPanel(statsList) {
+        const listEl = document.getElementById('radar-list');
+        if (!listEl) return;
+
+        const items = appState.courses.map((c, idx) => ({
+          course: c,
+          st: statsList[idx],
+          urgency: statsList[idx].pointsNeeded > 0 ? (statsList[idx].avgNeeded ?? 99) : -1
+        })).sort((a, b) => b.urgency - a.urgency);
+
+        listEl.innerHTML = items.slice(0, 5).map(({ course, st }) => {
+          const badge = st.pointsNeeded === 0
+            ? `<span class="delta-badge delta-pos">Aprobado</span>`
+            : `<span class="delta-badge ${st.avgNeeded > 14 ? 'delta-neg' : 'delta-zero'}">Nec. ${st.avgNeeded !== null ? st.avgNeeded.toFixed(1) : '—'}</span>`;
+          return `
+            <div class="radar-item" data-jump-course="${escapeHtml(course.id)}">
+              <div>
+                <strong>${escapeHtml(course.shortName || course.name)}</strong>
+                <span class="kpi-sub"> • Acum: ${st.accumulatedPoints.toFixed(2)}</span>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updatePpaPanel(curSum) {
+        const prevAvg = parseGrade(appState.ppaPrevAvg) ?? 0;
+        const prevCr = Math.max(0, parseFloat(appState.ppaPrevCredits) || 0);
+        const semCr = curSum.totalCredits;
+        const semAvg = curSum.ppsProj;
+        const totalCr = prevCr + semCr;
+        const newPpa = totalCr > 0 ? ((prevAvg * prevCr) + (semAvg * semCr)) / totalCr : semAvg;
+        const diff = newPpa - prevAvg;
+
+        document.getElementById('ppa-new-val').textContent = newPpa.toFixed(2);
+        const badge = document.getElementById('ppa-impact-badge');
+        badge.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2);
+        badge.className = `delta-badge ${diff > 0.005 ? 'delta-pos' : (diff < -0.005 ? 'delta-neg' : 'delta-zero')}`;
+      }
+
+      function renderSvgChart(realStats, simStats) {
+        const svg = document.getElementById('svg-chart');
+        if (!svg) return;
+
+        const target = appState.targetGrade;
+        document.getElementById('legend-target').textContent = target.toFixed(1);
+        document.getElementById('legend-sim-item').classList.toggle('hidden', !simStats);
+
+        const W = 900, H = 225, padL = 38, padR = 16, padT = 18, padB = 40;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const yScale = (v) => padT + chartH - (Math.min(20, Math.max(0, v)) / 20) * chartH;
+
+        let html = '';
+        [0, 5, 10, 15, 20].forEach(tick => {
+          const y = yScale(tick);
+          html += `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-dim)" font-size="11">${tick}</text>
+          `;
+        });
+
+        const n = appState.courses.length;
+        if (n > 0) {
+          const slotW = chartW / n;
+          const barW = Math.min(22, slotW * 0.28);
+
+          appState.courses.forEach((c, idx) => {
+            const stR = realStats[idx];
+            const stS = simStats ? simStats[idx] : null;
+            const cx = padL + slotW * idx + slotW / 2;
+
+            const rH = (Math.min(20, stR.accumulatedPoints) / 20) * chartH;
+            const rY = yScale(stR.accumulatedPoints);
+
+            const pVal = stS ? stS.projectedGrade : stR.projectedGrade;
+            const pH = (Math.min(20, pVal) / 20) * chartH;
+            const pY = yScale(pVal);
+
+            html += `<g class="chart-bar-group" data-chart-idx="${idx}">`;
+            if (stS) {
+              const sH = (Math.min(20, stS.accumulatedPoints) / 20) * chartH;
+              const sY = yScale(stS.accumulatedPoints);
+              html += `
+                <rect x="${cx - barW * 1.4}" y="${rY}" width="${barW * 0.85}" height="${Math.max(1, rH)}" rx="3" fill="var(--unsa-guinda-bright)" opacity="0.7" />
+                <rect x="${cx - barW * 0.45}" y="${sY}" width="${barW * 0.95}" height="${Math.max(1, sH)}" rx="3" fill="${stS.accumulatedPoints >= target ? 'var(--emerald)' : 'var(--amber)'}" />
+                <rect x="${cx + barW * 0.6}" y="${pY}" width="${barW * 0.8}" height="${Math.max(1, pH)}" rx="3" fill="var(--unsa-gold)" opacity="0.4" />
+              `;
+            } else {
+              html += `
+                <rect x="${cx - barW - 2}" y="${rY}" width="${barW}" height="${Math.max(1, rH)}" rx="4" fill="${stR.accumulatedPoints >= target ? 'var(--emerald)' : 'var(--unsa-guinda-bright)'}" />
+                <rect x="${cx + 2}" y="${pY}" width="${barW}" height="${Math.max(1, pH)}" rx="4" fill="var(--unsa-gold)" opacity="0.48" />
+              `;
+            }
+            html += `
+              <text x="${cx}" y="${H - 14}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">
+                ${escapeHtml((c.shortName || c.name).slice(0, 11))}
+              </text>
+            </g>`;
+          });
+        }
+
+        const tY = yScale(target);
+        html += `
+          <line x1="${padL}" y1="${tY}" x2="${W - padR}" y2="${tY}" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="${W - padR}" y="${tY - 5}" text-anchor="end" fill="var(--emerald)" font-size="11" font-weight="700">Meta ${target.toFixed(1)}</text>
+        `;
+        svg.innerHTML = html;
+
+        const tooltip = document.getElementById('chart-tooltip');
+        svg.querySelectorAll('.chart-bar-group').forEach(g => {
+          g.addEventListener('mousemove', (e) => {
+            const idx = parseInt(g.dataset.chartIdx, 10);
+            const c = appState.courses[idx];
+            const stR = realStats[idx];
+            const stS = simStats ? simStats[idx] : null;
+            tooltip.innerHTML = `
+              <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(c.name)}</div>
+              <div>Real: <strong>${stR.accumulatedPoints.toFixed(2)}</strong> / 20 (${stR.evaluatedWeight.toFixed(0)}%)</div>
+              ${stS ? `<div>Simulado: <strong class="text-gold">${stS.accumulatedPoints.toFixed(2)}</strong> / 20</div>` : ''}
+              <div>Proyección: <strong>${(stS || stR).projectedGrade.toFixed(2)}</strong> • Créd: ${c.credits || 0}</div>
+            `;
+            tooltip.style.left = Math.min(window.innerWidth - 265, e.clientX + 14) + 'px';
+            tooltip.style.top = (e.clientY - 12) + 'px';
+            tooltip.classList.remove('hidden');
+          });
+          g.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+          g.addEventListener('click', () => {
+            activeCourseFilter = appState.courses[parseInt(g.dataset.chartIdx, 10)].id;
+            renderAll();
+          });
+        });
+      }
+
+      // =======================================================================
+      // 9. RENDERIZADO COMPLETO
+      // =======================================================================
+      function buildScenariosHtml(stats, target) {
+        if (stats.pointsNeeded <= 0) {
+          return `<div class="text-emerald" style="font-size:12.5px; font-weight:700;">✓ ¡Meta de ${target.toFixed(2)} alcanzada!</div>`;
+        }
+        if (stats.pendingWeight <= 0) {
+          return `<div class="text-rose" style="font-size:12.5px; font-weight:600;">Sin evaluaciones pendientes. Faltaron ${stats.pointsNeeded.toFixed(2)} pts.</div>`;
+        }
+        let html = `
+          <div style="font-size:12.5px;">
+            Faltan <strong>${stats.pointsNeeded.toFixed(2)} pts</strong> en el <strong>${stats.pendingWeight.toFixed(0)}%</strong> restante
+            (promedio mínimo: <strong class="${stats.avgNeeded > 14 ? 'text-amber' : 'text-emerald'}">${stats.avgNeeded.toFixed(2)}</strong>).
+          </div>
+        `;
+        if (stats.pendingEvals.length >= 2) {
+          const first = stats.pendingEvals[0];
+          const restWeight = stats.pendingWeight - first.weight;
+          const restLabel = stats.pendingEvals.length === 2 ? stats.pendingEvals[1].name : 'Resto';
+          if (restWeight > 0) {
+            html += `
+              <table class="scenario-table">
+                <thead>
+                  <tr>
+                    <th>Si en ${escapeHtml(first.name)} (${first.weight}%) sacas</th>
+                    <th>Necesitas en ${escapeHtml(restLabel)} (${restWeight.toFixed(0)}%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${[11, 13, 15, 17].map(g => {
+                    const gained = (first.weight * g) / 100;
+                    const rem = Math.max(0, stats.pointsNeeded - gained);
+                    const req = (rem / restWeight) * 100;
+                    const cls = req <= 11 ? 'text-emerald' : (req <= 15 ? 'text-gold' : 'text-rose');
+                    const txt = req <= 0 ? '0.0 (Aprobado)' : (req > 20 ? `${req.toFixed(1)} (Imposible)` : req.toFixed(1));
+                    return `<tr><td><strong>${g}</strong></td><td class="${cls}"><strong>${txt}</strong></td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            `;
+          }
+        }
+        return html;
+      }
+
+      function renderCourseTabs(statsList) {
+        const tabsEl = document.getElementById('course-tabs');
+        let html = `
+          <button type="button" data-course-tab="all" class="course-tab ${activeCourseFilter === 'all' ? 'active' : ''}">
+            <span class="tab-name">Todos (${appState.courses.length})</span>
+          </button>
+        `;
+        appState.courses.forEach((course, idx) => {
+          const st = statsList[idx];
+          html += `
+            <button type="button" data-course-tab="${escapeHtml(course.id)}" class="course-tab ${activeCourseFilter === course.id ? 'active' : ''}">
+              <span class="dot dot-${st.status.color}"></span>
+              <span class="tab-name">${escapeHtml(course.name)}</span>
+            </button>
+          `;
+        });
+        tabsEl.innerHTML = html;
+      }
+
+      function renderAll() {
+        const container = document.getElementById('courses-container');
+        const emptyState = document.getElementById('empty-state');
+        const target = appState.targetGrade;
+
+        if (activeCourseFilter !== 'all' && !appState.courses.some(c => c.id === activeCourseFilter)) {
+          activeCourseFilter = 'all';
+        }
+
+        const realSum = computeGlobalSummary(false);
+        const curSum = simMode ? computeGlobalSummary(true) : realSum;
+        renderCourseTabs(curSum.statsList);
+
+        let visibleCount = 0;
+        const cardsHtml = appState.courses.map((course, cIdx) => {
+          const st = curSum.statsList[cIdx];
+          if (activeCourseFilter !== 'all' && course.id !== activeCourseFilter) return '';
+          if (activeStatusFilter === 'approved' && st.status.key !== 'approved') return '';
+          if (activeStatusFilter === 'pending' && st.status.key !== 'pending') return '';
+          visibleCount++;
+
+          const innerTab = courseInnerTab[course.id] || 'scenarios';
+          const att = course.attendance || { attended: 0, total: 0 };
+          const daysLeft = getDaysRemaining(course.nextExamDate);
+          let countdownText = 'Sin fecha';
+          if (daysLeft !== null) {
+            if (daysLeft > 1) countdownText = `Faltan ${daysLeft} días`;
+            else if (daysLeft === 1) countdownText = '¡Mañana!';
+            else if (daysLeft === 0) countdownText = '¡Es hoy!';
+            else countdownText = `Hace ${Math.abs(daysLeft)} días`;
+          }
+
+          const subObj = (simMode && simSubOverrides[course.id]) ? simSubOverrides[course.id] : course.substitutory;
+          const subValNum = parseGrade(subObj.grade);
+
+          return `
+            <article class="course-card ${simMode ? 'sim-active-card' : ''}" data-course-id="${escapeHtml(course.id)}">
+              <div class="course-header">
+                <div class="course-title-row">
+                  <div class="course-title-left">
+                    <input type="text" value="${escapeHtml(course.name)}" placeholder="Nombre del curso"
+                      data-action="edit-course-name" data-cidx="${cIdx}" class="course-name-input" />
+                    <label class="credits-pill" title="Créditos del curso">
+                      <span>Créd:</span>
+                      <input type="text" inputmode="decimal" autocomplete="off" value="${course.credits ?? 0}"
+                        data-action="edit-credits" data-cidx="${cIdx}" class="credits-input" />
+                    </label>
+                  </div>
+                  <div class="course-header-right">
+                    <button type="button" data-action="quick-sim-course" data-course-id="${escapeHtml(course.id)}" class="btn btn-xs ${simMode ? 'btn-sim-active' : ''}">
+                      🎛 ${simMode ? 'Simulando' : 'Simular'}
+                    </button>
+                    <span data-el="status-pill" class="status-pill pill-${st.status.color}">${st.status.label}</span>
+                    <button type="button" data-action="delete-course" data-cidx="${cIdx}" class="icon-btn del" title="Eliminar curso">✕</button>
+                  </div>
+                </div>
+
+                ${simMode ? `
+                  <div class="course-sim-panel">
+                    <div class="course-sim-top">
+                      <div data-el="course-sim-comp" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px;"></div>
+                      <div class="course-sim-presets">
+                        <button type="button" data-action="sim-course-min" data-cidx="${cIdx}" class="btn btn-xs">🎯 Mínimo para aprobar</button>
+                        <button type="button" data-action="sim-course-fill" data-cidx="${cIdx}" data-val="14" class="btn btn-xs">⭐ Apuntar a 14</button>
+                        <button type="button" data-action="sim-course-fill" data-cidx="${cIdx}" data-val="18" class="btn btn-xs">🚀 Todo 18</button>
+                        <button type="button" data-action="sim-course-reset" data-cidx="${cIdx}" class="btn btn-xs">↺ Restaurar curso</button>
+                      </div>
+                    </div>
+                    <div data-el="course-sim-msg" class="course-sim-msg"></div>
+                  </div>
+                ` : ''}
+
+                <div class="course-metrics">
+                  <div class="metric-box">
+                    <div class="metric-title">Acumulado ${simMode ? '(Simulado)' : ''}</div>
+                    <div data-el="m-accum" class="metric-val">0.00</div>
+                    <div data-el="m-eval-pct" class="metric-note">0% evaluado</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-title">Falta para ${target.toFixed(1)}</div>
+                    <div data-el="m-need" class="metric-val">0.00</div>
+                    <div data-el="m-pend-pct" class="metric-note">0% pendiente</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-title">Promedio necesario</div>
+                    <div data-el="m-avg" class="metric-val">—</div>
+                    <div class="metric-note">en lo que resta</div>
+                  </div>
+                  <div data-el="m-weight-box" class="metric-box">
+                    <div class="metric-title">Suma de pesos</div>
+                    <div data-el="m-weight" class="metric-val">100%</div>
+                    <div data-el="m-weight-note" class="metric-note">Pesos correctos</div>
+                  </div>
+                </div>
+
+                <div class="course-progress-wrap">
+                  <div class="progress-track">
+                    <div data-el="prog-fill" class="progress-fill" style="width:0%;"></div>
+                  </div>
+                  <div data-el="real-marker" class="real-marker hidden" title="Acumulado Real"></div>
+                  <div data-el="target-marker" class="target-marker" title="Meta: ${target.toFixed(1)}"></div>
+                </div>
+              </div>
+
+              <!-- Sustitutorio -->
+              <div class="sub-bar">
+                <label class="sub-toggle">
+                  <input type="checkbox" ${subObj.enabled ? 'checked' : ''} data-action="toggle-sub" data-cidx="${cIdx}" />
+                  <span>Examen Sustitutorio ${simMode ? '(Simulado)' : ''}</span>
+                </label>
+
+                ${subObj.enabled ? `
+                  <div class="sub-controls">
+                    <span style="font-size:12px; color:var(--text-muted);">Nota:</span>
+                    <input type="text" inputmode="decimal" autocomplete="off" placeholder="—"
+                      value="${escapeHtml(subObj.grade ?? '')}"
+                      data-action="edit-sub-grade" data-cidx="${cIdx}" data-grade-wheel="true"
+                      title="Usa la rueda del mouse para subir o bajar la nota"
+                      class="field-input field-center" style="width:68px;" />
+                    ${simMode ? `
+                      <input type="range" min="0" max="20" step="0.5" value="${subValNum ?? 12}"
+                        data-action="sim-sub-slider" data-cidx="${cIdx}" class="sim-slider"
+                        style="width:120px; background:${getSliderBackground(subValNum ?? 12)};" />
+                    ` : ''}
+                    <span data-el="sub-badge" class="kpi-sub"></span>
+                  </div>
+                ` : `<span style="font-size:12px; color:var(--text-dim);">Actívalo para reemplazar la menor nota entre Ex1 y Ex2</span>`}
+              </div>
+
+              <!-- Evaluaciones -->
+              <div class="evals-body">
+                <div class="eval-head">
+                  <div>Evaluación</div>
+                  <div>Tipo (Susti)</div>
+                  <div style="text-align:center;">Peso (%)</div>
+                  <div style="text-align:center;">Nota (0-20)</div>
+                  <div style="text-align:right;">Pond.</div>
+                  <div></div>
+                </div>
+
+                ${st.evalDetails.map((ev, eIdx) => {
+                  const simVal = ev.curGrade !== null ? ev.curGrade : 12;
+                  return `
+                    <div class="eval-row" data-eidx="${eIdx}">
+                      <div class="eval-col-name">
+                        <span class="mobile-label">Evaluación</span>
+                        <input type="text" value="${escapeHtml(ev.name)}" data-action="edit-eval-name" data-cidx="${cIdx}" data-eidx="${eIdx}" class="field-input field-name" />
+                      </div>
+                      <div class="eval-col-tag">
+                        <span class="mobile-label">Tipo</span>
+                        <select data-action="edit-eval-tag" data-cidx="${cIdx}" data-eidx="${eIdx}" class="field-select">
+                          <option value="" ${ev.examTag === '' ? 'selected' : ''}>Normal</option>
+                          <option value="ex1" ${ev.examTag === 'ex1' ? 'selected' : ''}>Examen 1</option>
+                          <option value="ex2" ${ev.examTag === 'ex2' ? 'selected' : ''}>Examen 2</option>
+                        </select>
+                      </div>
+                      <div>
+                        <span class="mobile-label">Peso (%)</span>
+                        <div class="weight-wrap">
+                          <input type="text" inputmode="decimal" autocomplete="off" value="${ev.weight}"
+                            data-action="edit-eval-weight" data-cidx="${cIdx}" data-eidx="${eIdx}" class="field-input field-center" />
+                          <span class="weight-symbol">%</span>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="mobile-label">Nota (0-20)</span>
+                        <input type="text" inputmode="decimal" autocomplete="off" placeholder="Pend."
+                          value="${escapeHtml(ev.grade ?? '')}"
+                          data-action="edit-eval-grade" data-cidx="${cIdx}" data-eidx="${eIdx}" data-grade-wheel="true"
+                          ${simMode ? 'disabled title="Edita abajo en los controles de simulación"' : 'title="Usa la rueda del mouse para subir o bajar la nota"'}
+                          class="field-input field-center" />
+                      </div>
+                      <div data-el="pond" class="pond-val">—</div>
+                      <div class="row-actions">
+                        <button type="button" data-action="open-subcalc" data-cidx="${cIdx}" data-eidx="${eIdx}" class="icon-btn" title="Sub-calculadora de continua">🧮</button>
+                        <button type="button" data-action="delete-eval" data-cidx="${cIdx}" data-eidx="${eIdx}" class="icon-btn del" title="Eliminar">✕</button>
+                      </div>
+
+                      ${simMode ? `
+                        <div class="sim-row-controls">
+                          <span data-el="sim-delta" class="delta-badge delta-zero">Real: ${ev.realGrade ?? 'Pend.'}</span>
+                          <button type="button" data-action="sim-step" data-eval-id="${escapeHtml(ev.id)}" data-cidx="${cIdx}" data-step="-1" class="sim-stepper-btn">−</button>
+                          <input type="range" min="0" max="20" step="0.5" value="${simVal}"
+                            data-action="sim-slider" data-eval-id="${escapeHtml(ev.id)}" data-cidx="${cIdx}"
+                            class="sim-slider" style="background:${getSliderBackground(ev.curGrade)};" />
+                          <button type="button" data-action="sim-step" data-eval-id="${escapeHtml(ev.id)}" data-cidx="${cIdx}" data-step="1" class="sim-stepper-btn">+</button>
+                          <input type="text" inputmode="decimal" autocomplete="off" placeholder="Pend."
+                            value="${ev.curGrade !== null ? formatCleanNum(ev.curGrade) : ''}"
+                            data-action="sim-text-input" data-eval-id="${escapeHtml(ev.id)}" data-cidx="${cIdx}" data-grade-wheel="true"
+                            title="Usa la rueda del mouse para subir o bajar la nota"
+                            class="sim-num-input" />
+                          <button type="button" data-action="sim-reset-eval" data-eval-id="${escapeHtml(ev.id)}" data-cidx="${cIdx}" class="icon-btn" title="Revertir a nota real">↺</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+
+                <div style="padding-top:4px;">
+                  <button type="button" data-action="add-eval" data-cidx="${cIdx}" class="btn btn-sm">+ Añadir evaluación</button>
+                </div>
+              </div>
+
+              <!-- Pestañas internas por curso -->
+              <div class="course-tabs-section">
+                <div class="inner-tab-bar">
+                  <button type="button" data-action="switch-inner-tab" data-course-id="${escapeHtml(course.id)}" data-tab="scenarios"
+                    class="inner-tab-btn ${innerTab === 'scenarios' ? 'active' : ''}">📊 Escenarios</button>
+                  <button type="button" data-action="switch-inner-tab" data-course-id="${escapeHtml(course.id)}" data-tab="tasks"
+                    class="inner-tab-btn ${innerTab === 'tasks' ? 'active' : ''}">✅ Tareas (${(course.tasks || []).filter(t => !t.done).length})</button>
+                  <button type="button" data-action="switch-inner-tab" data-course-id="${escapeHtml(course.id)}" data-tab="attendance"
+                    class="inner-tab-btn ${innerTab === 'attendance' ? 'active' : ''}">📅 Asistencia & Apuntes</button>
+                </div>
+
+                <!-- Tab Escenarios -->
+                <div data-el="scenarios-pane" class="inner-tab-pane ${innerTab === 'scenarios' ? '' : 'hidden'}"></div>
+
+                <!-- Tab Tareas -->
+                <div class="inner-tab-pane ${innerTab === 'tasks' ? '' : 'hidden'}">
+                  <div class="task-list">
+                    ${(course.tasks || []).length === 0 ? `<div class="kpi-sub">Sin tareas pendientes. ¡Añade temas o entregas!</div>` :
+                      course.tasks.map((t, tIdx) => `
+                        <div class="task-item ${t.done ? 'done' : ''}">
+                          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+                            <input type="checkbox" ${t.done ? 'checked' : ''} data-action="toggle-task" data-cidx="${cIdx}" data-tidx="${tIdx}" />
+                            <span>${escapeHtml(t.text)}</span>
+                          </label>
+                          <button type="button" data-action="delete-task" data-cidx="${cIdx}" data-tidx="${tIdx}" class="icon-btn del">✕</button>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                  <div class="task-add-row">
+                    <input type="text" placeholder="Nueva tarea o tema a repasar..." data-task-input="${cIdx}" class="field-input" />
+                    <button type="button" data-action="add-task" data-cidx="${cIdx}" class="btn btn-primary btn-sm">Añadir</button>
+                  </div>
+                </div>
+
+                <!-- Tab Asistencia & Apuntes -->
+                <div class="inner-tab-pane ${innerTab === 'attendance' ? '' : 'hidden'}">
+                  <div class="att-grid">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px;">
+                        <span>Asistencia (Mín. 80%)</span>
+                        <strong data-el="att-pct" class="text-emerald">100%</strong>
+                      </div>
+                      <div class="attendance-row">
+                        <span>Asistidas:</span>
+                        <input type="text" inputmode="decimal" autocomplete="off" value="${att.attended}" data-action="edit-att-attended" data-cidx="${cIdx}" class="att-input" />
+                        <span>/ Total:</span>
+                        <input type="text" inputmode="decimal" autocomplete="off" value="${att.total}" data-action="edit-att-total" data-cidx="${cIdx}" class="att-input" />
+                        <span data-el="att-alert" class="att-alert hidden">⚠ Riesgo (&lt;80%)</span>
+                      </div>
+                      <div class="progress-track">
+                        <div data-el="att-bar" class="progress-fill" style="width:100%;"></div>
+                      </div>
+                      <div class="countdown-row">
+                        <label style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+                          <span>Próximo examen:</span>
+                          <input type="date" value="${escapeHtml(course.nextExamDate || '')}" data-action="edit-exam-date" data-cidx="${cIdx}" class="field-input" style="width:auto; padding:4px 7px; font-size:12px;" />
+                        </label>
+                        <span class="countdown-pill">${countdownText}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <textarea placeholder="Apuntes rápidos del curso (temas, profesor, laboratorio...)"
+                        data-action="edit-notes" data-cidx="${cIdx}" class="notes-textarea">${escapeHtml(course.notes || '')}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.innerHTML = cardsHtml;
+        document.getElementById('visible-courses-count').textContent = `Mostrando ${visibleCount} de ${appState.courses.length} cursos`;
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+
+        updateComputedUI();
+      }
+
+      // =======================================================================
+      // 10. EVENTOS FLUIDOS EN CURSOS & RUEDA DEL MOUSE (SIN DUPLICADOS)
+      // =======================================================================
+      const coursesContainer = document.getElementById('courses-container');
+
+      coursesContainer.addEventListener('input', (e) => {
+        const el = e.target;
+        const action = el.dataset.action;
+        if (!action) return;
+
+        const cIdx = parseInt(el.dataset.cidx, 10);
+        const eIdx = parseInt(el.dataset.eidx, 10);
+        const course = appState.courses[cIdx];
+        if (!course) return;
+
+        if (action === 'edit-course-name') {
+          course.name = el.value;
+          course.shortName = el.value.slice(0, 12);
+          saveState();
+          const tab = document.querySelector(`[data-course-tab="${CSS.escape(course.id)}"] .tab-name`);
+          if (tab) tab.textContent = course.name || 'Sin nombre';
+          return;
+        }
+        if (action === 'edit-eval-name') {
+          course.evaluations[eIdx].name = el.value;
+          saveState();
+          return;
+        }
+        if (action === 'edit-notes') {
+          course.notes = el.value;
+          saveState();
+          return;
+        }
+
+        if (action === 'edit-eval-grade') {
+          course.evaluations[eIdx].grade = normalizeDecimalStr(el.value);
+          saveState();
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'edit-eval-weight') {
+          course.evaluations[eIdx].weight = parseWeight(el.value);
+          saveState();
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'edit-credits') {
+          course.credits = parseWeight(el.value);
+          saveState();
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'edit-sub-grade') {
+          const val = normalizeDecimalStr(el.value);
+          if (simMode) {
+            if (!simSubOverrides[course.id]) simSubOverrides[course.id] = { ...course.substitutory };
+            simSubOverrides[course.id].grade = val;
+            const slider = el.parentElement.querySelector('[data-action="sim-sub-slider"]');
+            const num = parseGrade(val);
+            if (slider && num !== null) {
+              slider.value = num;
+              slider.style.background = getSliderBackground(num);
+            }
+          } else {
+            course.substitutory.grade = val;
+            saveState();
+          }
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'sim-sub-slider') {
+          if (!simSubOverrides[course.id]) simSubOverrides[course.id] = { ...course.substitutory };
+          simSubOverrides[course.id].grade = el.value;
+          el.style.background = getSliderBackground(parseFloat(el.value));
+          const textIn = el.parentElement.querySelector('[data-action="edit-sub-grade"]');
+          if (textIn) textIn.value = formatCleanNum(parseFloat(el.value));
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'edit-att-attended') {
+          course.attendance.attended = Math.max(0, parseInt(el.value, 10) || 0);
+          saveState();
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'edit-att-total') {
+          course.attendance.total = Math.max(0, parseInt(el.value, 10) || 0);
+          saveState();
+          updateComputedUI(course.id);
+          return;
+        }
+
+        if (action === 'sim-slider') {
+          const evalId = el.dataset.evalId;
+          const num = parseFloat(el.value);
+          simOverrides[evalId] = formatCleanNum(num);
+          el.style.background = getSliderBackground(num);
+          const siblingInput = el.parentElement.querySelector('[data-action="sim-text-input"]');
+          if (siblingInput) siblingInput.value = formatCleanNum(num);
+          updateComputedUI(course.id);
+          return;
+        }
+        if (action === 'sim-text-input') {
+          const evalId = el.dataset.evalId;
+          const val = normalizeDecimalStr(el.value);
+          simOverrides[evalId] = val;
+          const num = parseGrade(val);
+          const slider = el.parentElement.querySelector('[data-action="sim-slider"]');
+          if (slider) {
+            if (num !== null) slider.value = num;
+            slider.style.background = getSliderBackground(num);
+          }
+          updateComputedUI(course.id);
+          return;
+        }
+      });
+
+      coursesContainer.addEventListener('blur', (e) => {
+        const el = e.target;
+        const action = el.dataset.action;
+        if (!['edit-eval-grade', 'edit-sub-grade', 'sim-text-input'].includes(action)) return;
+
+        const cIdx = parseInt(el.dataset.cidx, 10);
+        const eIdx = parseInt(el.dataset.eidx, 10);
+        const course = appState.courses[cIdx];
+        if (!course) return;
+
+        const raw = normalizeDecimalStr(el.value);
+        if (raw === '') {
+          if (action === 'edit-eval-grade') {
+            pushUndoSnapshot();
+            course.evaluations[eIdx].grade = '';
+            saveState(true);
+          } else if (action === 'sim-text-input') {
+            simOverrides[el.dataset.evalId] = '';
+          } else if (action === 'edit-sub-grade' && !simMode) {
+            pushUndoSnapshot();
+            course.substitutory.grade = '';
+            saveState(true);
+          }
+          updateComputedUI(course.id);
+          return;
+        }
+
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) {
+          el.value = '';
+          showToast('Ingresa un número válido (0 a 20)', true);
+          return;
+        }
+
+        const clamped = Math.max(0, Math.min(20, parsed));
+        if (clamped !== parsed) {
+          el.classList.add('clamped-flash');
+          setTimeout(() => el.classList.remove('clamped-flash'), 700);
+          showToast('Nota ajustada al rango 0 – 20');
+        }
+        const clean = formatCleanNum(clamped);
+        el.value = clean;
+
+        if (action === 'edit-eval-grade') {
+          pushUndoSnapshot();
+          course.evaluations[eIdx].grade = clean;
+          saveState(true);
+        } else if (action === 'edit-sub-grade') {
+          if (simMode) {
+            if (!simSubOverrides[course.id]) simSubOverrides[course.id] = { ...course.substitutory };
+            simSubOverrides[course.id].grade = clean;
+          } else {
+            pushUndoSnapshot();
+            course.substitutory.grade = clean;
+            saveState(true);
+          }
+        } else if (action === 'sim-text-input') {
+          simOverrides[el.dataset.evalId] = clean;
+        }
+        updateComputedUI(course.id);
+      }, true);
+
+      function applyGradeStep(el, direction, isFine) {
+        const cIdx = parseInt(el.dataset.cidx, 10);
+        const eIdx = parseInt(el.dataset.eidx, 10);
+        const action = el.dataset.action;
+        const course = appState.courses[cIdx];
+        if (!course) return;
+
+        let step = wheelConfig.step || 1;
+        if (isFine) {
+          step = step === 1 ? 0.5 : 0.1;
+        }
+
+        const current = parseGrade(el.value);
+        let nextVal;
+        if (current === null) {
+          nextVal = direction > 0 ? step : 0;
+        } else {
+          nextVal = current + (direction * step);
+        }
+        nextVal = Math.max(0, Math.min(20, Math.round(nextVal * 100) / 100));
+        const clean = formatCleanNum(nextVal);
+
+        el.value = clean;
+        el.classList.remove('wheel-flash');
+        void el.offsetWidth;
+        el.classList.add('wheel-flash');
+        clearTimeout(el._wheelFlashTimer);
+        el._wheelFlashTimer = setTimeout(() => el.classList.remove('wheel-flash'), 300);
+
+        if (action === 'edit-eval-grade') {
+          course.evaluations[eIdx].grade = clean;
+          saveState();
+        } else if (action === 'edit-sub-grade') {
+          if (simMode) {
+            if (!simSubOverrides[course.id]) simSubOverrides[course.id] = { ...course.substitutory };
+            simSubOverrides[course.id].grade = clean;
+            const slider = el.parentElement.querySelector('[data-action="sim-sub-slider"]');
+            if (slider) {
+              slider.value = nextVal;
+              slider.style.background = getSliderBackground(nextVal);
+            }
+          } else {
+            course.substitutory.grade = clean;
+            saveState();
+          }
+        } else if (action === 'sim-text-input') {
+          const evalId = el.dataset.evalId;
+          simOverrides[evalId] = clean;
+          const slider = el.parentElement.querySelector('[data-action="sim-slider"]');
+          if (slider) {
+            slider.value = nextVal;
+            slider.style.background = getSliderBackground(nextVal);
+          }
+        }
+
+        updateComputedUI(course.id);
+      }
+
+      document.addEventListener('wheel', (e) => {
+        if (!wheelConfig.enabled) return;
+        const el = e.target.closest('input[data-grade-wheel="true"]');
+        if (!el || el.disabled) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const direction = e.deltaY < 0 ? 1 : (e.deltaY > 0 ? -1 : 0);
+        if (direction === 0) return;
+        applyGradeStep(el, direction, e.shiftKey);
+      }, { passive: false });
+
+      document.getElementById('btn-wheel-toggle').addEventListener('click', () => {
+        wheelConfig.enabled = !wheelConfig.enabled;
+        syncWheelUI();
+        showToast(
+          wheelConfig.enabled
+            ? 'Rueda del mouse activada: pasa el cursor sobre cualquier nota y gira la rueda'
+            : 'Rueda del mouse desactivada'
+        );
+      });
+
+      document.getElementById('wheel-step-select').addEventListener('change', (e) => {
+        wheelConfig.step = parseFloat(e.target.value) || 1;
+        syncWheelUI();
+        showToast(`Paso de rueda ajustado a ±${wheelConfig.step}`);
+      });
+
+      coursesContainer.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if (el.dataset.gradeWheel === 'true' && !el.disabled && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+          e.preventDefault();
+          applyGradeStep(el, e.key === 'ArrowUp' ? 1 : -1, e.shiftKey);
+          return;
+        }
+        if (e.key !== 'Enter') return;
+        if (el.dataset.action === 'edit-eval-grade' || el.dataset.action === 'sim-text-input') {
+          e.preventDefault();
+          const card = el.closest('.course-card');
+          const inputs = Array.from(card.querySelectorAll(`[data-action="${el.dataset.action}"]`));
+          const idx = inputs.indexOf(el);
+          el.blur();
+          if (idx >= 0 && idx + 1 < inputs.length) {
+            inputs[idx + 1].focus();
+            inputs[idx + 1].select();
+          }
+        } else if (el.dataset.taskInput !== undefined) {
+          e.preventDefault();
+          const cIdx = parseInt(el.dataset.taskInput, 10);
+          addTaskToCourse(cIdx, el.value);
+        }
+      });
+
+      coursesContainer.addEventListener('change', (e) => {
+        const el = e.target;
+        const action = el.dataset.action;
+        if (!action) return;
+
+        const cIdx = parseInt(el.dataset.cidx, 10);
+        const eIdx = parseInt(el.dataset.eidx, 10);
+        const course = appState.courses[cIdx];
+        if (!course) return;
+
+        if (action === 'toggle-sub') {
+          if (simMode) {
+            if (!simSubOverrides[course.id]) simSubOverrides[course.id] = { ...course.substitutory };
+            simSubOverrides[course.id].enabled = el.checked;
+            renderAll();
+          } else {
+            pushUndoSnapshot();
+            course.substitutory.enabled = el.checked;
+            saveState(true);
+            renderAll();
+          }
+        } else if (action === 'edit-eval-tag') {
+          pushUndoSnapshot();
+          course.evaluations[eIdx].examTag = el.value;
+          saveState(true);
+          updateComputedUI(course.id);
+        } else if (action === 'edit-exam-date') {
+          pushUndoSnapshot();
+          course.nextExamDate = el.value;
+          saveState(true);
+          renderAll();
+        } else if (action === 'toggle-task') {
+          const tIdx = parseInt(el.dataset.tidx, 10);
+          course.tasks[tIdx].done = el.checked;
+          saveState(true);
+          renderAll();
+        }
+      });
+
+      function addTaskToCourse(cIdx, text) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appState.courses[cIdx].tasks.push({ id: 't-' + Date.now(), text: clean, done: false });
+        saveState(true);
+        renderAll();
+      }
+
+      coursesContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const cIdx = parseInt(btn.dataset.cidx, 10);
+        const eIdx = parseInt(btn.dataset.eidx, 10);
+
+        if (action === 'quick-sim-course') {
+          if (!simMode) setSimMode(true);
+          const card = document.querySelector(`.course-card[data-course-id="${CSS.escape(btn.dataset.courseId)}"]`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (action === 'sim-step') {
+          const evalId = btn.dataset.evalId;
+          const step = parseFloat(btn.dataset.step);
+          const course = appState.courses[cIdx];
+          const ev = course.evaluations.find(x => x.id === evalId);
+          const cur = parseGrade(simOverrides[evalId] !== undefined ? simOverrides[evalId] : ev.grade) ?? 12;
+          const next = Math.max(0, Math.min(20, cur + step));
+          simOverrides[evalId] = formatCleanNum(next);
+          const wrap = btn.parentElement;
+          const slider = wrap.querySelector('[data-action="sim-slider"]');
+          const textIn = wrap.querySelector('[data-action="sim-text-input"]');
+          if (slider) { slider.value = next; slider.style.background = getSliderBackground(next); }
+          if (textIn) textIn.value = formatCleanNum(next);
+          updateComputedUI(course.id);
+        } else if (action === 'sim-reset-eval') {
+          const evalId = btn.dataset.evalId;
+          const course = appState.courses[cIdx];
+          const ev = course.evaluations.find(x => x.id === evalId);
+          delete simOverrides[evalId];
+          const wrap = btn.parentElement;
+          const realNum = parseGrade(ev.grade);
+          const slider = wrap.querySelector('[data-action="sim-slider"]');
+          const textIn = wrap.querySelector('[data-action="sim-text-input"]');
+          if (slider) { slider.value = realNum ?? 12; slider.style.background = getSliderBackground(realNum); }
+          if (textIn) textIn.value = ev.grade ?? '';
+          updateComputedUI(course.id);
+        } else if (action === 'sim-course-min') {
+          fillCourseSimMinimum(appState.courses[cIdx]);
+          renderAll();
+        } else if (action === 'sim-course-fill') {
+          const val = btn.dataset.val;
+          appState.courses[cIdx].evaluations.forEach(ev => {
+            if (parseGrade(ev.grade) === null) simOverrides[ev.id] = val;
+          });
+          renderAll();
+        } else if (action === 'sim-course-reset') {
+          const course = appState.courses[cIdx];
+          course.evaluations.forEach(ev => delete simOverrides[ev.id]);
+          delete simSubOverrides[course.id];
+          renderAll();
+        } else if (action === 'add-eval') {
+          pushUndoSnapshot();
+          appState.courses[cIdx].evaluations.push({
+            id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            name: 'Nueva Eval.', weight: 10, grade: '', examTag: ''
+          });
+          saveState(true);
+          renderAll();
+        } else if (action === 'delete-eval') {
+          pushUndoSnapshot();
+          appState.courses[cIdx].evaluations.splice(eIdx, 1);
+          saveState(true);
+          renderAll();
+        } else if (action === 'delete-course') {
+          const name = appState.courses[cIdx].name || 'este curso';
+          openConfirmModal('Eliminar curso', `¿Seguro que deseas eliminar "${name}"?`, () => {
+            pushUndoSnapshot();
+            appState.courses.splice(cIdx, 1);
+            saveState(true);
+            renderAll();
+            showToast('Curso eliminado');
+          });
+        } else if (action === 'switch-inner-tab') {
+          courseInnerTab[btn.dataset.courseId] = btn.dataset.tab;
+          renderAll();
+        } else if (action === 'add-task') {
+          const input = coursesContainer.querySelector(`[data-task-input="${cIdx}"]`);
+          if (input) addTaskToCourse(cIdx, input.value);
+        } else if (action === 'delete-task') {
+          const tIdx = parseInt(btn.dataset.tidx, 10);
+          appState.courses[cIdx].tasks.splice(tIdx, 1);
+          saveState(true);
+          renderAll();
+        } else if (action === 'open-subcalc') {
+          openSubCalcModal(cIdx, eIdx);
+        }
+      });
+
+      // =======================================================================
+      // 11. LÓGICA DE MODO SIMULACIÓN GLOBAL
+      // =======================================================================
+      function fillCourseSimMinimum(course) {
+        course.evaluations.forEach(ev => {
+          if (parseGrade(ev.grade) === null) delete simOverrides[ev.id];
+        });
+        const st = calculateCourseStats(course, appState.targetGrade, true);
+        if (st.pointsNeeded > 0 && st.pendingWeight > 0) {
+          const needed = Math.min(20, Math.ceil(((st.pointsNeeded / st.pendingWeight) * 100) * 10) / 10);
+          st.pendingEvals.forEach(ev => {
+            simOverrides[ev.id] = formatCleanNum(needed);
+          });
+        }
+      }
+
+      function setSimMode(active) {
+        simMode = active;
+        if (!active) {
+          simOverrides = {};
+          simSubOverrides = {};
+        }
+        document.getElementById('sim-command-bar').classList.toggle('hidden', !active);
+        const btn = document.getElementById('btn-sim-toggle');
+        btn.classList.toggle('btn-sim-active', active);
+        btn.textContent = active ? '🎛 Simulación: ON' : '🎛 Modo Simulación';
+        renderAll();
+      }
+
+      document.getElementById('btn-sim-toggle').addEventListener('click', () => setSimMode(!simMode));
+      document.getElementById('btn-sim-guide-toggle').addEventListener('click', () => {
+        document.getElementById('sim-guide').classList.toggle('hidden');
+      });
+      document.getElementById('btn-sim-min-all').addEventListener('click', () => {
+        appState.courses.forEach(c => fillCourseSimMinimum(c));
+        renderAll();
+        showToast('Mínimo para aprobar calculado en todos los cursos');
+      });
+      document.getElementById('btn-sim-meta-all').addEventListener('click', () => {
+        const val = formatCleanNum(appState.targetGrade);
+        appState.courses.forEach(c => {
+          c.evaluations.forEach(ev => {
+            if (parseGrade(ev.grade) === null) simOverrides[ev.id] = val;
+          });
+        });
+        renderAll();
+        showToast(`Meta (${val}) aplicada a evaluaciones pendientes`);
+      });
+      document.getElementById('btn-sim-reset-all').addEventListener('click', () => {
+        simOverrides = {};
+        simSubOverrides = {};
+        renderAll();
+        showToast('Simulación restaurada a tus notas reales');
+      });
+      document.getElementById('btn-sim-exit').addEventListener('click', () => {
+        setSimMode(false);
+        showToast('Saliste de simulación sin alterar tus notas');
+      });
+      document.getElementById('btn-sim-apply').addEventListener('click', () => {
+        openConfirmModal('Aplicar simulación', '¿Deseas guardar las notas simuladas como tus notas reales?', () => {
+          pushUndoSnapshot();
+          appState.courses.forEach(c => {
+            if (simSubOverrides[c.id]) {
+              c.substitutory = { ...simSubOverrides[c.id] };
+            }
+            c.evaluations.forEach(ev => {
+              if (simOverrides[ev.id] !== undefined) {
+                ev.grade = simOverrides[ev.id];
+              }
+            });
+          });
+          saveState(true);
+          setSimMode(false);
+          showToast('Notas simuladas aplicadas correctamente');
+        });
+      });
+
+      // =======================================================================
+      // 12. SUB-CALCULADORA DE CONTINUA & POMODORO (WEB AUDIO API)
+      // =======================================================================
+      let subCalcTarget = null;
+      let subCalcItems = [
+        { label: 'Práctica / Lab 1', grade: '' },
+        { label: 'Práctica / Lab 2', grade: '' },
+        { label: 'Trabajo / Proyecto', grade: '' }
+      ];
+
+      function renderSubCalcRows() {
+        const box = document.getElementById('subcalc-rows');
+        box.innerHTML = subCalcItems.map((it, idx) => `
+          <div class="subcalc-row">
+            <input type="text" value="${escapeHtml(it.label)}" data-sc-label="${idx}" class="field-input" />
+            <input type="text" inputmode="decimal" autocomplete="off" placeholder="0-20" value="${escapeHtml(it.grade)}" data-sc-grade="${idx}" class="field-input field-center" />
+            <button type="button" data-sc-del="${idx}" class="icon-btn del">✕</button>
+          </div>
+        `).join('');
+        updateSubCalcResult();
+      }
+
+      function updateSubCalcResult() {
+        const nums = subCalcItems.map(i => parseGrade(i.grade)).filter(v => v !== null);
+        const avg = nums.length > 0 ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+        document.getElementById('subcalc-result').textContent = avg.toFixed(2);
+        return avg;
+      }
+
+      function openSubCalcModal(cIdx, eIdx) {
+        subCalcTarget = { cIdx, eIdx };
+        const ev = appState.courses[cIdx].evaluations[eIdx];
+        document.getElementById('subcalc-subtitle').textContent = `Destino: ${appState.courses[cIdx].shortName} → ${ev.name}`;
+        renderSubCalcRows();
+        document.getElementById('subcalc-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('subcalc-rows').addEventListener('input', (e) => {
+        if (e.target.dataset.scLabel !== undefined) subCalcItems[e.target.dataset.scLabel].label = e.target.value;
+        if (e.target.dataset.scGrade !== undefined) {
+          subCalcItems[e.target.dataset.scGrade].grade = normalizeDecimalStr(e.target.value);
+          updateSubCalcResult();
+        }
+      });
+      document.getElementById('subcalc-rows').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sc-del]');
+        if (!btn) return;
+        subCalcItems.splice(parseInt(btn.dataset.scDel, 10), 1);
+        renderSubCalcRows();
+      });
+      document.getElementById('subcalc-add-row').addEventListener('click', () => {
+        subCalcItems.push({ label: `Ítem ${subCalcItems.length + 1}`, grade: '' });
+        renderSubCalcRows();
+      });
+      const closeSubCalc = () => document.getElementById('subcalc-modal').classList.add('hidden');
+      document.getElementById('subcalc-close').addEventListener('click', closeSubCalc);
+      document.getElementById('subcalc-cancel').addEventListener('click', closeSubCalc);
+      document.getElementById('subcalc-apply').addEventListener('click', () => {
+        if (!subCalcTarget) return;
+        const avg = formatCleanNum(updateSubCalcResult());
+        const { cIdx, eIdx } = subCalcTarget;
+        const course = appState.courses[cIdx];
+        const ev = course.evaluations[eIdx];
+        if (simMode) {
+          simOverrides[ev.id] = avg;
+        } else {
+          pushUndoSnapshot();
+          ev.grade = avg;
+          saveState(true);
+        }
+        closeSubCalc();
+        renderAll();
+        showToast(`Promedio ${avg} aplicado a ${ev.name}`);
+      });
+
+      // Temporizador Pomodoro
+      let pomoWork = true;
+      let pomoSeconds = 25 * 60;
+      let pomoInterval = null;
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (_) {}
+      }
+
+      function renderPomo() {
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+        const s = String(pomoSeconds % 60).padStart(2, '0');
+        document.getElementById('pomo-display').textContent = `${m}:${s}`;
+        document.getElementById('pomo-mode-icon').textContent = pomoWork ? '🍅' : '☕';
+        document.getElementById('pomo-toggle').textContent = pomoInterval ? '⏸' : '▶';
+      }
+
+      document.getElementById('pomo-toggle').addEventListener('click', () => {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        } else {
+          pomoInterval = setInterval(() => {
+            pomoSeconds--;
+            if (pomoSeconds <= 0) {
+              clearInterval(pomoInterval);
+              pomoInterval = null;
+              playChime();
+              pomoWork = !pomoWork;
+              pomoSeconds = (pomoWork ? 25 : 5) * 60;
+              showToast(pomoWork ? '¡Descanso terminado! Hora de estudiar' : '¡Pomodoro completado! Tómate 5 min');
+            }
+            renderPomo();
+          }, 1000);
+        }
+        renderPomo();
+      });
+      document.getElementById('pomo-reset').addEventListener('click', () => {
+        clearInterval(pomoInterval); pomoInterval = null;
+        pomoSeconds = (pomoWork ? 25 : 5) * 60;
+        renderPomo();
+      });
+      document.getElementById('pomo-switch').addEventListener('click', () => {
+        clearInterval(pomoInterval); pomoInterval = null;
+        pomoWork = !pomoWork;
+        pomoSeconds = (pomoWork ? 25 : 5) * 60;
+        renderPomo();
+      });
+
+      // =======================================================================
+      // 13. EVENTOS GLOBALES (META, PPA, RADAR, FILTROS, IMPORT/EXPORT)
+      // =======================================================================
+      const targetInput = document.getElementById('global-target-input');
+      targetInput.addEventListener('input', (e) => {
+        const val = parseGrade(e.target.value);
+        if (val !== null) {
+          appState.targetGrade = val;
+          saveState();
+          updateComputedUI();
+        }
+      });
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pushUndoSnapshot();
+          appState.targetGrade = parseFloat(btn.dataset.target);
+          targetInput.value = formatCleanNum(appState.targetGrade);
+          saveState(true);
+          updateComputedUI();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-panel]').forEach(head => {
+        head.addEventListener('click', () => {
+          const body = document.getElementById(head.dataset.togglePanel);
+          const isHidden = body.classList.toggle('hidden');
+          const chev = head.querySelector('span:last-child');
+          if (chev) chev.textContent = isHidden ? '▾' : '▴';
+        });
+      });
+
+      document.getElementById('radar-list').addEventListener('click', (e) => {
+        const item = e.target.closest('[data-jump-course]');
+        if (!item) return;
+        activeCourseFilter = item.dataset.jumpCourse;
+        activeStatusFilter = 'all';
+        renderAll();
+      });
+
+      const ppaAvgIn = document.getElementById('ppa-prev-avg');
+      const ppaCrIn = document.getElementById('ppa-prev-credits');
+      ppaAvgIn.addEventListener('input', () => {
+        const v = parseGrade(ppaAvgIn.value);
+        if (v !== null) { appState.ppaPrevAvg = v; saveState(); updateComputedUI(); }
+      });
+      ppaCrIn.addEventListener('input', () => {
+        appState.ppaPrevCredits = parseWeight(ppaCrIn.value);
+        saveState();
+        updateComputedUI();
+      });
+
+      document.getElementById('status-filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-status-filter]');
+        if (!btn) return;
+        activeStatusFilter = btn.dataset.statusFilter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.statusFilter === activeStatusFilter));
+        renderAll();
+      });
+      document.getElementById('course-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-course-tab]');
+        if (!btn) return;
+        activeCourseFilter = btn.dataset.courseTab;
+        renderAll();
+      });
+      document.getElementById('btn-empty-reset').addEventListener('click', () => {
+        activeCourseFilter = 'all';
+        activeStatusFilter = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.statusFilter === 'all'));
+        renderAll();
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      document.getElementById('btn-undo').addEventListener('click', performUndo);
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          performUndo();
+        }
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-add-course').addEventListener('click', () => {
+        pushUndoSnapshot();
+        const id = 'curso-' + Date.now();
+        appState.courses.push({
+          id, shortName: 'Nuevo Curso', name: 'Nuevo Curso', credits: 3,
+          attendance: { attended: 0, total: 0 }, nextExamDate: '', notes: '', tasks: [],
+          substitutory: { enabled: false, grade: '' },
+          evaluations: [
+            { id: id + '-ec1', name: 'EC1', weight: 15, grade: '', examTag: '' },
+            { id: id + '-ex1', name: 'Ex1', weight: 15, grade: '', examTag: 'ex1' },
+            { id: id + '-ec2', name: 'EC2', weight: 15, grade: '', examTag: '' },
+            { id: id + '-ex2', name: 'Ex2', weight: 15, grade: '', examTag: 'ex2' },
+            { id: id + '-ec3', name: 'EC3', weight: 20, grade: '', examTag: '' },
+            { id: id + '-ex3', name: 'Ex3', weight: 20, grade: '', examTag: '' }
+          ]
+        });
+        activeCourseFilter = id;
+        activeStatusFilter = 'all';
+        saveState(true);
+        renderAll();
+        showToast('Nuevo curso creado');
+      });
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `unsa_notas_${activeUserCode || '2026b'}_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Respaldo JSON descargado');
+      });
+
+      document.getElementById('input-import').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.courses)) throw new Error('Inválido');
+            pushUndoSnapshot();
+            appState = normalizeStateShape(parsed, activeUserCode);
+            targetInput.value = formatCleanNum(appState.targetGrade);
+            ppaAvgIn.value = formatCleanNum(appState.ppaPrevAvg);
+            ppaCrIn.value = formatCleanNum(appState.ppaPrevCredits);
+            activeCourseFilter = 'all';
+            saveState(true);
+            renderAll();
+            showToast('Respaldo importado con éxito');
+          } catch (_) {
+            showToast('Archivo JSON no válido', true);
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        const msg = normalizeCode(activeUserCode) === normalizeCode(OWNER_ACCESS_CODE)
+          ? `Se restaurarán los 9 cursos con tus notas iniciales del código ${OWNER_ACCESS_CODE}.`
+          : `Se restaurarán los 9 cursos limpios para el usuario ${activeUserCode}.`;
+        openConfirmModal('Restaurar datos iniciales', msg, () => {
+          pushUndoSnapshot();
+          appState = getDefaultStateForCode(activeUserCode);
+          targetInput.value = formatCleanNum(appState.targetGrade);
+          ppaAvgIn.value = formatCleanNum(appState.ppaPrevAvg);
+          ppaCrIn.value = formatCleanNum(appState.ppaPrevCredits);
+          activeCourseFilter = 'all';
+          activeStatusFilter = 'all';
+          setSimMode(false);
+          saveState(true);
+          renderAll();
+          showToast('Datos iniciales restaurados');
+        });
+      });
+
+      // =======================================================================
+      // 14. MODAL DE SINCRONIZACIÓN CON GITHUB
+      // =======================================================================
+      const syncModal = document.getElementById('sync-modal');
+      let modalSyncMode = 'worker';
+
+      function setModalSyncTab(mode) {
+        modalSyncMode = mode === 'pat' ? 'pat' : 'worker';
+        document.querySelectorAll('.sync-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.syncMode === modalSyncMode);
+        });
+        document.getElementById('sync-pane-worker').classList.toggle('hidden', modalSyncMode !== 'worker');
+        document.getElementById('sync-pane-pat').classList.toggle('hidden', modalSyncMode !== 'pat');
+      }
+
+      function refreshSyncModalFields() {
+        const cfg = getSyncConfig();
+        setModalSyncTab(cfg.mode === 'pat' ? 'pat' : 'worker');
+        document.getElementById('sync-worker-url').value = cfg.workerUrl;
+        document.getElementById('sync-gh-repo').value = cfg.repo;
+        document.getElementById('sync-gh-branch').value = cfg.branch;
+        document.getElementById('sync-gh-token').value = cfg.token;
+        const stEl = document.getElementById('sync-modal-state');
+        if (cfg.mode === 'worker' && cfg.workerUrl) {
+          stEl.textContent = 'Conectado vía Cloudflare Worker (automático)';
+          stEl.className = 'text-emerald';
+        } else if (cfg.mode === 'pat' && cfg.repo && cfg.token) {
+          stEl.textContent = `Conectado directo a ${cfg.repo} (${cfg.branch})`;
+          stEl.className = 'text-emerald';
+        } else {
+          stEl.textContent = 'Solo guardado local (sin sincronizar a GitHub)';
+          stEl.className = 'text-amber';
+        }
+      }
+
+      document.getElementById('btn-github-sync').addEventListener('click', () => {
+        refreshSyncModalFields();
+        syncModal.classList.remove('hidden');
+      });
+      document.getElementById('sync-close').addEventListener('click', () => syncModal.classList.add('hidden'));
+      document.querySelectorAll('.sync-tab').forEach(b => {
+        b.addEventListener('click', () => setModalSyncTab(b.dataset.syncMode));
+      });
+
+      document.getElementById('sync-save-cfg').addEventListener('click', () => {
+        const nextCfg = {
+          mode: modalSyncMode,
+          workerUrl: document.getElementById('sync-worker-url').value.trim().replace(/\/+$/, ''),
+          repo: document.getElementById('sync-gh-repo').value.trim(),
+          branch: document.getElementById('sync-gh-branch').value.trim() || 'main',
+          token: document.getElementById('sync-gh-token').value.trim()
+        };
+        try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(nextCfg)); } catch (_) {}
+        refreshSyncModalFields();
+        if (isCloudConfigured(nextCfg)) {
+          setSaveBadge('GitHub conectado ✓', 'dot-emerald');
+          showToast('Configuración de GitHub guardada');
+        } else {
+          setSaveBadge('Guardado localmente ✓', 'dot-emerald');
+          showToast('Completa los campos para conectar GitHub', true);
+        }
+      });
+
+      document.getElementById('sync-disable').addEventListener('click', () => {
+        try {
+          localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ mode: 'local', workerUrl: '', repo: '', branch: 'main', token: '' }));
+        } catch (_) {}
+        refreshSyncModalFields();
+        setSaveBadge('Guardado localmente ✓', 'dot-emerald');
+        showToast('Sincronización con GitHub desconectada');
+      });
+
+      document.getElementById('sync-push-now').addEventListener('click', async () => {
+        document.getElementById('sync-save-cfg').click();
+        if (!isCloudConfigured()) return;
+        await flushCloudPush(true);
+        refreshSyncModalFields();
+      });
+
+      document.getElementById('sync-pull-now').addEventListener('click', async () => {
+        document.getElementById('sync-save-cfg').click();
+        if (!isCloudConfigured()) return;
+        try {
+          setSaveBadge('Descargando de GitHub...', 'dot-amber');
+          const remote = await fetchFromGitHub(activeUserHash, activeUserCode);
+          if (!remote) {
+            setSaveBadge('Sin archivo previo en GitHub', 'dot-amber');
+            showToast('Aún no hay respaldo en GitHub para este código');
+            return;
+          }
+          pushUndoSnapshot();
+          appState = remote;
+          localStorage.setItem(getStorageKeyForHash(activeUserHash), JSON.stringify(appState));
+          syncHeaderAndInputsFromState();
+          renderAll();
+          setSaveBadge('Sincronizado de GitHub ✓', 'dot-emerald');
+          showToast('Notas descargadas desde GitHub ✓');
+        } catch (err) {
+          setSaveBadge('Error al descargar', 'dot-rose');
+          showToast('Error leyendo desde GitHub', true);
+        }
+      });
+
+      // =======================================================================
+      // 15. MODALES, TOAST & LOGIN POR CÓDIGO SIMPLE
+      // =======================================================================
+      let modalCallback = null;
+      const modal = document.getElementById('confirm-modal');
+      function openConfirmModal(title, msg, cb) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = msg;
+        modalCallback = cb;
+        modal.classList.remove('hidden');
+      }
+      document.getElementById('modal-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modalCallback = null; });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        if (modalCallback) modalCallback();
+        modal.classList.add('hidden'); modalCallback = null;
+      });
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        document.getElementById('toast-dot').className = `dot ${isError ? 'dot-rose' : 'dot-emerald'}`;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      }
+
+      function syncHeaderAndInputsFromState() {
+        targetInput.value = formatCleanNum(appState.targetGrade);
+        ppaAvgIn.value = formatCleanNum(appState.ppaPrevAvg);
+        ppaCrIn.value = formatCleanNum(appState.ppaPrevCredits);
+      }
+
+      async function enterWithUserCode(rawCode, remember = true) {
+        const clean = normalizeCode(rawCode);
+        if (clean.length < 3) {
+          showToast('Usa un código de al menos 3 caracteres (ej. UNSA-2026)', true);
+          return;
+        }
+        activeUserCode = clean;
+        activeUserHash = await computeUserHash(clean);
+        registerKnownUser(clean);
+
+        try {
+          sessionStorage.setItem(SESSION_KEY, clean);
+          if (remember) localStorage.setItem(REMEMBER_KEY, clean);
+          else localStorage.removeItem(REMEMBER_KEY);
+        } catch (_) {}
+
+        document.getElementById('active-user-badge').textContent = clean;
+        document.getElementById('auth-overlay').classList.add('hidden');
+
+        undoStack = [];
+        updateUndoButton();
+        activeCourseFilter = 'all';
+        activeStatusFilter = 'all';
+        setSimMode(false);
+
+        // 1. Carga inmediata desde localStorage o valores iniciales del usuario
+        appState = loadLocalStateForUser(clean, activeUserHash);
+        syncHeaderAndInputsFromState();
+        renderAll();
+
+        // 2. Si hay sincronización con GitHub configurada, sincroniza con el repo
+        if (isCloudConfigured()) {
+          setSaveBadge('Sincronizando con GitHub...', 'dot-amber');
+          try {
+            const remote = await fetchFromGitHub(activeUserHash, clean);
+            if (remote && (!appState.updatedAt || remote.updatedAt > appState.updatedAt)) {
+              appState = remote;
+              localStorage.setItem(getStorageKeyForHash(activeUserHash), JSON.stringify(appState));
+              syncHeaderAndInputsFromState();
+              renderAll();
+              setSaveBadge('Sincronizado con GitHub ✓', 'dot-emerald');
+            } else {
+              setSaveBadge('Conectado a GitHub ✓', 'dot-emerald');
+            }
+          } catch (_) {
+            setSaveBadge('Local ✓ (Sin conexión GitHub)', 'dot-amber');
+          }
+        } else {
+          setSaveBadge('Guardado localmente ✓', 'dot-emerald');
+        }
+      }
+
+      // Eventos de pantalla de acceso
+      const authForm = document.getElementById('auth-form');
+      const authInput = document.getElementById('auth-code-input');
+      const authRemember = document.getElementById('auth-remember-chk');
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await enterWithUserCode(authInput.value, authRemember.checked);
+      });
+
+      document.getElementById('auth-gen-btn').addEventListener('click', () => {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        const generated = `UNSA-${rand}`;
+        authInput.value = generated;
+        authInput.focus();
+        authInput.select();
+        showToast(`Código generado: ${generated}`);
+      });
+
+      document.getElementById('auth-saved-users').addEventListener('click', async (e) => {
+        const chip = e.target.closest('[data-pick-user]');
+        if (!chip) return;
+        const code = chip.dataset.pickUser;
+        authInput.value = code;
+        await enterWithUserCode(code, authRemember.checked);
+      });
+
+      document.getElementById('btn-switch-user').addEventListener('click', () => {
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(REMEMBER_KEY);
+        } catch (_) {}
+        renderKnownUsersChips();
+        authInput.value = '';
+        document.getElementById('auth-overlay').classList.remove('hidden');
+        authInput.focus();
+      });
+
+      // Inicio: restaurar sesión si existe o mostrar pantalla de código simple
+      renderKnownUsersChips();
+      const autoCode = (() => {
+        try {
+          return sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(REMEMBER_KEY) || '';
+        } catch (_) {
+          return '';
+        }
+      })();
+      if (autoCode) {
+        authInput.value = autoCode;
+        enterWithUserCode(autoCode, true);
+      } else {
+        authInput.value = OWNER_ACCESS_CODE;
+      }
+    })();
+  </script>
+</body>
+</html>
