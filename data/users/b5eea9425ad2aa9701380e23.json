@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797371519541,
+  "updatedAt": 1797371771371,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -273,7 +273,7 @@
               "id": "al-ec3",
               "name": "EC3",
               "weight": 20,
-              "grade": "5",
+              "grade": "14",
               "examTag": ""
             },
             {
@@ -810,7 +810,7 @@
           "id": "al-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "5",
+          "grade": "14",
           "examTag": ""
         },
         {
