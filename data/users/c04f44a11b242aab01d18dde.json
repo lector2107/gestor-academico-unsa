@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797371549696,
+  "updatedAt": 1797371554294,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -702,7 +702,7 @@
             {
               "id": "curso-1797371118272-ex3",
               "name": "Ex3",
-              "weight": 18,
+              "weight": 20,
               "grade": "4",
               "examTag": ""
             }
@@ -1413,7 +1413,7 @@
         {
           "id": "curso-1797371118272-ex3",
           "name": "Ex3",
-          "weight": 18,
+          "weight": 20,
           "grade": "4",
           "examTag": ""
         }
