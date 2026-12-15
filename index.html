@@ -1227,11 +1227,20 @@
       </div>
 
       <div class="auth-box">
-        <label for="auth-code-input" style="font-size:12.5px; font-weight:700;">Ingresa tu código de usuario:</label>
-        <input id="auth-code-input" type="text" class="auth-code-input" placeholder="Ej: UNSA-2026" autocomplete="off" maxlength="24" required />
+        <div>
+          <label for="auth-code-input" style="font-size:12.5px; font-weight:700; display:block; margin-bottom:4px;">Nombre de usuario:</label>
+          <input id="auth-code-input" type="text" class="auth-code-input" placeholder="Ej: UNSA-2026" autocomplete="off" maxlength="24" required />
+        </div>
+        <div>
+          <label for="auth-pin-input" style="font-size:12.5px; font-weight:700; display:block; margin-bottom:4px;">Contraseña (PIN de 6 números):</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input id="auth-pin-input" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" class="auth-code-input" placeholder="••••••" autocomplete="off" required style="letter-spacing:0.25em;" />
+            <button id="auth-pin-eye" type="button" class="btn" title="Mostrar u ocultar PIN">👁️</button>
+          </div>
+        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="flex:1;">Entrar al Gestor</button>
-          <button id="auth-gen-btn" type="button" class="btn" title="Generar un código simple nuevo para otro usuario">✨ Nuevo código</button>
+          <button id="auth-gen-btn" type="button" class="btn" title="Generar usuario y PIN de 6 números nuevos">✨ Nuevo usuario</button>
         </div>
         <label class="auth-remember">
           <input id="auth-remember-chk" type="checkbox" checked />
@@ -1245,8 +1254,8 @@
       </div>
 
       <div class="auth-hint">
-        🔑 <strong>Tu código con tus notas ya cargadas:</strong> <code>UNSA-2026</code><br />
-        👥 <strong>Otros usuarios:</strong> escribe cualquier código nuevo (ej. <code>JUAN-01</code>) o pulsa <em>✨ Nuevo código</em> para iniciar un perfil independiente sin tus notas.
+        🔑 <strong>Tu usuario con tus notas precargadas:</strong> <code>UNSA-2026</code> | PIN inicial: <code>123456</code><br />
+        👥 <strong>Otros usuarios:</strong> escribe cualquier nombre + un PIN de 6 números (o pulsa <em>✨ Nuevo usuario</em>). Dentro puedes cambiar tu nombre y PIN cuando quieras.
       </div>
     </form>
   </div>
@@ -1269,10 +1278,11 @@
       </div>
 
       <div class="header-actions">
-        <!-- Usuario activo y cambio rápido -->
-        <div class="user-pill" title="Código de usuario activo">
+        <!-- Usuario activo, editar perfil y cambio rápido -->
+        <div class="user-pill" title="Usuario activo">
           <span>👤</span>
           <code id="active-user-badge">UNSA-2026</code>
+          <button id="btn-profile-edit" type="button" class="pomo-btn" title="Cambiar nombre de usuario o PIN">⚙️</button>
           <button id="btn-switch-user" type="button" class="pomo-btn" title="Cambiar de usuario">⇄</button>
         </div>
 
@@ -1591,6 +1601,31 @@
     </div>
   </div>
 
+  <!-- Modal Editar Perfil (Nombre de usuario y PIN de 6 números) -->
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <form id="profile-form" class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:15.5px; font-weight:800;">⚙️ Cambiar Usuario y PIN</h3>
+        <button id="profile-close" type="button" class="icon-btn">✕</button>
+      </div>
+      <div>
+        <label class="sync-field-label" for="profile-name-input">Nuevo nombre de usuario:</label>
+        <input id="profile-name-input" type="text" maxlength="24" class="field-input" style="text-transform:uppercase; font-weight:700;" required />
+      </div>
+      <div>
+        <label class="sync-field-label" for="profile-pin-input">Nuevo PIN (6 números):</label>
+        <input id="profile-pin-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="6 dígitos (ej. 123456)" class="field-input" style="font-weight:700; letter-spacing:0.2em;" required />
+      </div>
+      <div class="sync-note">
+        Tus notas actuales se moverán automáticamente a tu nuevo usuario y PIN (y se guardarán en GitHub si está conectado).
+      </div>
+      <div class="modal-actions">
+        <button id="profile-cancel" type="button" class="btn">Cancelar</button>
+        <button type="submit" class="btn btn-primary">✓ Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+
   <!-- Notificación Toast -->
   <div id="toast" class="toast hidden">
     <span id="toast-dot" class="dot dot-emerald"></span>
@@ -1606,6 +1641,7 @@
       // =======================================================================
       // Código simple predeterminado que carga todas tus notas precargadas:
       const OWNER_ACCESS_CODE = 'UNSA-2026';
+      const OWNER_DEFAULT_PIN = '123456';
 
       // Si despliegas cloudflare-worker/worker.js, pega aquí su URL antes de
       // subir a GitHub para que cualquier usuario sincronice solo con su código:
@@ -1620,6 +1656,7 @@
       const SYNC_CFG_KEY = 'unsa_gestor_github_sync_v3';
 
       let activeUserCode = '';
+      let activeUserPin = '';
       let activeUserHash = '';
 
       // =======================================================================
@@ -1851,8 +1888,12 @@
         return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       }
 
-      async function computeUserHash(code) {
-        const clean = normalizeCode(code);
+      function normalizePin(raw) {
+        return String(raw || '').replace(/\D/g, '').slice(0, 6);
+      }
+
+      async function computeUserHash(code, pin) {
+        const clean = normalizeCode(code) + ':' + normalizePin(pin);
         if (window.crypto && window.crypto.subtle) {
           const buf = new TextEncoder().encode('unsa2026b:' + clean);
           const digest = await window.crypto.subtle.digest('SHA-256', buf);
@@ -4023,19 +4064,26 @@
         ppaCrIn.value = formatCleanNum(appState.ppaPrevCredits);
       }
 
-      async function enterWithUserCode(rawCode, remember = true) {
+      async function enterWithUserCode(rawCode, rawPin, remember = true) {
         const clean = normalizeCode(rawCode);
+        const pin = normalizePin(rawPin);
         if (clean.length < 3) {
-          showToast('Usa un código de al menos 3 caracteres (ej. UNSA-2026)', true);
+          showToast('Usa un nombre de usuario de al menos 3 caracteres', true);
+          return;
+        }
+        if (!/^\d{6}$/.test(pin)) {
+          showToast('El PIN debe tener exactamente 6 números', true);
           return;
         }
         activeUserCode = clean;
-        activeUserHash = await computeUserHash(clean);
+        activeUserPin = pin;
+        activeUserHash = await computeUserHash(clean, pin);
         registerKnownUser(clean);
 
+        const sessionPayload = JSON.stringify({ code: clean, pin });
         try {
-          sessionStorage.setItem(SESSION_KEY, clean);
-          if (remember) localStorage.setItem(REMEMBER_KEY, clean);
+          sessionStorage.setItem(SESSION_KEY, sessionPayload);
+          if (remember) localStorage.setItem(REMEMBER_KEY, sessionPayload);
           else localStorage.removeItem(REMEMBER_KEY);
         } catch (_) {}
 
@@ -4078,28 +4126,43 @@
       // Eventos de pantalla de acceso
       const authForm = document.getElementById('auth-form');
       const authInput = document.getElementById('auth-code-input');
+      const authPinInput = document.getElementById('auth-pin-input');
       const authRemember = document.getElementById('auth-remember-chk');
+
+      authPinInput.addEventListener('input', () => {
+        authPinInput.value = normalizePin(authPinInput.value);
+      });
+
+      document.getElementById('auth-pin-eye').addEventListener('click', () => {
+        authPinInput.type = authPinInput.type === 'password' ? 'text' : 'password';
+      });
 
       authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        await enterWithUserCode(authInput.value, authRemember.checked);
+        await enterWithUserCode(authInput.value, authPinInput.value, authRemember.checked);
       });
 
       document.getElementById('auth-gen-btn').addEventListener('click', () => {
-        const rand = Math.floor(1000 + Math.random() * 9000);
-        const generated = `UNSA-${rand}`;
+        const randUser = Math.floor(1000 + Math.random() * 9000);
+        const randPin = String(Math.floor(100000 + Math.random() * 900000));
+        const generated = `UNSA-${randUser}`;
         authInput.value = generated;
+        authPinInput.value = randPin;
+        authPinInput.type = 'text';
         authInput.focus();
         authInput.select();
-        showToast(`Código generado: ${generated}`);
+        showToast(`Usuario: ${generated} | PIN: ${randPin}`);
       });
 
-      document.getElementById('auth-saved-users').addEventListener('click', async (e) => {
+      document.getElementById('auth-saved-users').addEventListener('click', () => {
+        // Al elegir un usuario reciente, rellena el nombre y pide su PIN
+      });
+      document.getElementById('auth-saved-users').addEventListener('click', (e) => {
         const chip = e.target.closest('[data-pick-user]');
         if (!chip) return;
-        const code = chip.dataset.pickUser;
-        authInput.value = code;
-        await enterWithUserCode(code, authRemember.checked);
+        authInput.value = chip.dataset.pickUser;
+        authPinInput.value = chip.dataset.pickUser === OWNER_ACCESS_CODE ? OWNER_DEFAULT_PIN : '';
+        authPinInput.focus();
       });
 
       document.getElementById('btn-switch-user').addEventListener('click', () => {
@@ -4109,24 +4172,84 @@
         } catch (_) {}
         renderKnownUsersChips();
         authInput.value = '';
+        authPinInput.value = '';
+        authPinInput.type = 'password';
         document.getElementById('auth-overlay').classList.remove('hidden');
         authInput.focus();
       });
 
-      // Inicio: restaurar sesión si existe o mostrar pantalla de código simple
-      renderKnownUsersChips();
-      const autoCode = (() => {
-        try {
-          return sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(REMEMBER_KEY) || '';
-        } catch (_) {
-          return '';
+      // Modal Editar Perfil (Cambiar nombre de usuario y PIN de 6 números)
+      const profileModal = document.getElementById('profile-modal');
+      const profileNameIn = document.getElementById('profile-name-input');
+      const profilePinIn = document.getElementById('profile-pin-input');
+
+      profilePinIn.addEventListener('input', () => {
+        profilePinIn.value = normalizePin(profilePinIn.value);
+      });
+
+      document.getElementById('btn-profile-edit').addEventListener('click', () => {
+        profileNameIn.value = activeUserCode;
+        profilePinIn.value = activeUserPin;
+        profileModal.classList.remove('hidden');
+        profileNameIn.focus();
+      });
+      const closeProfileModal = () => profileModal.classList.add('hidden');
+      document.getElementById('profile-close').addEventListener('click', closeProfileModal);
+      document.getElementById('profile-cancel').addEventListener('click', closeProfileModal);
+
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newCode = normalizeCode(profileNameIn.value);
+        const newPin = normalizePin(profilePinIn.value);
+        if (newCode.length < 3) {
+          showToast('El nombre de usuario debe tener al menos 3 caracteres', true);
+          return;
         }
+        if (!/^\d{6}$/.test(newPin)) {
+          showToast('El PIN debe tener exactamente 6 números', true);
+          return;
+        }
+        const newHash = await computeUserHash(newCode, newPin);
+        activeUserCode = newCode;
+        activeUserPin = newPin;
+        activeUserHash = newHash;
+        registerKnownUser(newCode);
+
+        const sessionPayload = JSON.stringify({ code: newCode, pin: newPin });
+        try {
+          sessionStorage.setItem(SESSION_KEY, sessionPayload);
+          if (localStorage.getItem(REMEMBER_KEY)) {
+            localStorage.setItem(REMEMBER_KEY, sessionPayload);
+          }
+        } catch (_) {}
+
+        document.getElementById('active-user-badge').textContent = newCode;
+        saveState(true);
+        if (isCloudConfigured()) {
+          await flushCloudPush(true);
+        }
+        closeProfileModal();
+        showToast(`Perfil actualizado: ${newCode} ✓`);
+      });
+
+      // Inicio: restaurar sesión si existe o mostrar pantalla de acceso
+      renderKnownUsersChips();
+      const autoSession = (() => {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(REMEMBER_KEY) || '';
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.code && parsed.pin) return parsed;
+        } catch (_) {}
+        return null;
       })();
-      if (autoCode) {
-        authInput.value = autoCode;
-        enterWithUserCode(autoCode, true);
+      if (autoSession) {
+        authInput.value = autoSession.code;
+        authPinInput.value = autoSession.pin;
+        enterWithUserCode(autoSession.code, autoSession.pin, true);
       } else {
         authInput.value = OWNER_ACCESS_CODE;
+        authPinInput.value = OWNER_DEFAULT_PIN;
       }
     })();
   </script>
