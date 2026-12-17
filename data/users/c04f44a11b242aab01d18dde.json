@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797513622734,
+  "updatedAt": 1797513623384,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -67,7 +67,7 @@
               "id": "f-ex3",
               "name": "Ex3",
               "weight": 18,
-              "grade": "6",
+              "grade": "6.5",
               "examTag": ""
             }
           ],
@@ -790,7 +790,7 @@
           "id": "f-ex3",
           "name": "Ex3",
           "weight": 18,
-          "grade": "6",
+          "grade": "6.5",
           "examTag": ""
         }
       ],
