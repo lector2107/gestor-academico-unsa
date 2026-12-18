@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797623544671,
+  "updatedAt": 1797623588603,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -514,7 +514,7 @@
               "id": "ib-ec3",
               "name": "EC3",
               "weight": 20,
-              "grade": "",
+              "grade": "18",
               "examTag": ""
             },
             {
@@ -1044,7 +1044,7 @@
           "id": "ib-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
