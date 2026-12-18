@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797600399221,
+  "updatedAt": 1797600404252,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -46,7 +46,7 @@
               "id": "f-ec2",
               "name": "EC2",
               "weight": 15,
-              "grade": "12",
+              "grade": "10",
               "examTag": ""
             },
             {
@@ -576,7 +576,7 @@
           "id": "f-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "12",
+          "grade": "10",
           "examTag": ""
         },
         {
