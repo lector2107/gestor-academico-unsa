@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797626214187,
+  "updatedAt": 1797626223624,
   "activeSemester": "2027-A",
   "semesters": {
     "2026-B": {
@@ -592,7 +592,7 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": true
         },
         {
           "id": "lab-fisica-2",
@@ -937,7 +937,7 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": true
     },
     {
       "id": "lab-fisica-2",
