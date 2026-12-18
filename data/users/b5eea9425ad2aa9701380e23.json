@@ -1,6 +1,6 @@
 {
-  "updatedAt": 1797626198689,
-  "activeSemester": "2027-A",
+  "updatedAt": 1797626212258,
+  "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
       "targetGrade": 10.5,
@@ -883,57 +883,63 @@
       "name": "Física II (Electricidad y Magnetismo)",
       "credits": 4,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 22,
+        "total": 24
       },
       "nextExamDate": "",
-      "notes": "",
-      "tasks": [],
+      "notes": "Sustitutorio con 11 reemplaza Ex1 (6).",
+      "tasks": [
+        {
+          "id": "t-f1",
+          "text": "Repasar Inducción de Faraday y Circuito RCL",
+          "done": false
+        }
+      ],
       "substitutory": {
-        "enabled": false,
-        "grade": ""
+        "enabled": true,
+        "grade": "11"
       },
       "evaluations": [
         {
           "id": "f-ec1",
           "name": "EC1",
           "weight": 15,
-          "grade": "",
+          "grade": "14",
           "examTag": ""
         },
         {
           "id": "f-ex1",
           "name": "Ex1",
           "weight": 16,
-          "grade": "",
+          "grade": "2",
           "examTag": "ex1"
         },
         {
           "id": "f-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "",
+          "grade": "12",
           "examTag": ""
         },
         {
           "id": "f-ex2",
           "name": "Ex2",
           "weight": 18,
-          "grade": "",
+          "grade": "10",
           "examTag": "ex2"
         },
         {
           "id": "f-ec3",
           "name": "EC3",
-          "weight": 18,
-          "grade": "",
+          "weight": 19,
+          "grade": "10",
           "examTag": ""
         },
         {
           "id": "f-ex3",
           "name": "Ex3",
-          "weight": 18,
-          "grade": "",
+          "weight": 17,
+          "grade": "7",
           "examTag": ""
         }
       ],
@@ -945,8 +951,8 @@
       "name": "Laboratorio de Física II",
       "credits": 1,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 10,
+        "total": 10
       },
       "nextExamDate": "",
       "notes": "",
@@ -960,14 +966,14 @@
           "id": "lf-ec1",
           "name": "EC1",
           "weight": 33,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
           "id": "lf-ec2",
           "name": "EC2",
           "weight": 33,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
@@ -986,57 +992,57 @@
       "name": "Programación para Electrónica II",
       "credits": 4,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 20,
+        "total": 22
       },
       "nextExamDate": "",
-      "notes": "",
+      "notes": "Sustitutorio con 14 reemplaza Ex1 (11).",
       "tasks": [],
       "substitutory": {
-        "enabled": false,
-        "grade": ""
+        "enabled": true,
+        "grade": "14"
       },
       "evaluations": [
         {
           "id": "p-ec1",
           "name": "EC1",
           "weight": 15,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
           "id": "p-ex1",
           "name": "Ex1",
           "weight": 10,
-          "grade": "",
+          "grade": "11",
           "examTag": "ex1"
         },
         {
           "id": "p-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
           "id": "p-ex2",
           "name": "Ex2",
           "weight": 10,
-          "grade": "",
+          "grade": "19",
           "examTag": "ex2"
         },
         {
           "id": "p-ec3",
           "name": "EC3",
-          "weight": 25,
-          "grade": "",
+          "weight": 30,
+          "grade": "17",
           "examTag": ""
         },
         {
           "id": "p-ex3",
           "name": "Ex3",
-          "weight": 25,
-          "grade": "",
+          "weight": 20,
+          "grade": "20",
           "examTag": ""
         }
       ],
@@ -1048,8 +1054,8 @@
       "name": "Laboratorio de Programación para Electrónica II",
       "credits": 1,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 10,
+        "total": 10
       },
       "nextExamDate": "",
       "notes": "",
@@ -1063,28 +1069,21 @@
           "id": "lp-ec1",
           "name": "EC1",
           "weight": 20,
-          "grade": "",
+          "grade": "17",
           "examTag": ""
         },
         {
           "id": "lp-ec2",
           "name": "EC2",
           "weight": 20,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
           "id": "lp-ec3",
           "name": "EC3",
-          "weight": 30,
-          "grade": "",
-          "examTag": ""
-        },
-        {
-          "id": "lp-fin",
-          "name": "Ex. Final Lab",
-          "weight": 30,
-          "grade": "",
+          "weight": 60,
+          "grade": "17",
           "examTag": ""
         }
       ],
@@ -1096,8 +1095,8 @@
       "name": "Álgebra Lineal",
       "credits": 4,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 21,
+        "total": 24
       },
       "nextExamDate": "",
       "notes": "",
@@ -1111,42 +1110,42 @@
           "id": "al-ec1",
           "name": "EC1",
           "weight": 15,
-          "grade": "",
+          "grade": "13",
           "examTag": ""
         },
         {
           "id": "al-ex1",
           "name": "Ex1",
           "weight": 15,
-          "grade": "",
+          "grade": "14",
           "examTag": "ex1"
         },
         {
           "id": "al-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "",
+          "grade": "18",
           "examTag": ""
         },
         {
           "id": "al-ex2",
           "name": "Ex2",
           "weight": 15,
-          "grade": "",
+          "grade": "13",
           "examTag": "ex2"
         },
         {
           "id": "al-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "",
+          "grade": "12",
           "examTag": ""
         },
         {
           "id": "al-ex3",
           "name": "Ex3",
           "weight": 20,
-          "grade": "",
+          "grade": "13",
           "examTag": ""
         }
       ],
@@ -1158,8 +1157,8 @@
       "name": "Cálculo II",
       "credits": 4,
       "attendance": {
-        "attended": 0,
-        "total": 0
+        "attended": 22,
+        "total": 24
       },
       "nextExamDate": "",
       "notes": "",
@@ -1173,42 +1172,228 @@
           "id": "c2-ec1",
           "name": "EC1",
           "weight": 15,
-          "grade": "",
+          "grade": "14",
           "examTag": ""
         },
         {
           "id": "c2-ex1",
           "name": "Ex1",
           "weight": 15,
-          "grade": "",
+          "grade": "15",
           "examTag": "ex1"
         },
         {
           "id": "c2-ec2",
           "name": "EC2",
           "weight": 15,
-          "grade": "",
+          "grade": "16",
           "examTag": ""
         },
         {
           "id": "c2-ex2",
           "name": "Ex2",
           "weight": 15,
-          "grade": "",
+          "grade": "16",
           "examTag": "ex2"
         },
         {
           "id": "c2-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "",
+          "grade": "16",
           "examTag": ""
         },
         {
           "id": "c2-ex3",
           "name": "Ex3",
           "weight": 20,
-          "grade": "",
+          "grade": "13",
+          "examTag": ""
+        }
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "linguistica",
+      "shortName": "Lingüística",
+      "name": "Lingüística, Comprensión y Redacción Académica",
+      "credits": 3,
+      "attendance": {
+        "attended": 18,
+        "total": 20
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "lg-ec1",
+          "name": "EC1",
+          "weight": 20,
+          "grade": "17",
+          "examTag": ""
+        },
+        {
+          "id": "lg-ex1",
+          "name": "Ex1",
+          "weight": 10,
+          "grade": "16",
+          "examTag": "ex1"
+        },
+        {
+          "id": "lg-ec2",
+          "name": "EC2",
+          "weight": 25,
+          "grade": "18",
+          "examTag": ""
+        },
+        {
+          "id": "lg-ex2",
+          "name": "Ex2",
+          "weight": 10,
+          "grade": "8",
+          "examTag": "ex2"
+        },
+        {
+          "id": "lg-ec3",
+          "name": "EC3",
+          "weight": 25,
+          "grade": "19",
+          "examTag": ""
+        },
+        {
+          "id": "lg-ex3",
+          "name": "Ex3",
+          "weight": 10,
+          "grade": "19",
+          "examTag": ""
+        }
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "realidad-nacional",
+      "shortName": "Real. Nac.",
+      "name": "Realidad Nacional",
+      "credits": 3,
+      "attendance": {
+        "attended": 16,
+        "total": 18
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "rn-ec1",
+          "name": "EC1",
+          "weight": 20,
+          "grade": "15",
+          "examTag": ""
+        },
+        {
+          "id": "rn-ex1",
+          "name": "Ex1",
+          "weight": 10,
+          "grade": "13",
+          "examTag": "ex1"
+        },
+        {
+          "id": "rn-ec2",
+          "name": "EC2",
+          "weight": 25,
+          "grade": "18",
+          "examTag": ""
+        },
+        {
+          "id": "rn-ex2",
+          "name": "Ex2",
+          "weight": 10,
+          "grade": "17",
+          "examTag": "ex2"
+        },
+        {
+          "id": "rn-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "17",
+          "examTag": ""
+        },
+        {
+          "id": "rn-ex3",
+          "name": "Ex3",
+          "weight": 15,
+          "grade": "17",
+          "examTag": ""
+        }
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "ingles-basico",
+      "shortName": "Inglés Bás.",
+      "name": "Inglés Básico",
+      "credits": 2,
+      "attendance": {
+        "attended": 16,
+        "total": 18
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "ib-ec1",
+          "name": "EC1",
+          "weight": 20,
+          "grade": "17",
+          "examTag": ""
+        },
+        {
+          "id": "ib-ex1",
+          "name": "Ex1",
+          "weight": 10,
+          "grade": "20",
+          "examTag": "ex1"
+        },
+        {
+          "id": "ib-ec2",
+          "name": "EC2",
+          "weight": 20,
+          "grade": "18",
+          "examTag": ""
+        },
+        {
+          "id": "ib-ex2",
+          "name": "Ex2",
+          "weight": 10,
+          "grade": "14",
+          "examTag": "ex2"
+        },
+        {
+          "id": "ib-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "18",
+          "examTag": ""
+        },
+        {
+          "id": "ib-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "20",
           "examTag": ""
         }
       ],
