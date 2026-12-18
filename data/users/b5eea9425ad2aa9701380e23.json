@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797627437208,
+  "updatedAt": 1797627438820,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -113,7 +113,7 @@
               "examTag": ""
             }
           ],
-          "collapsed": false,
+          "collapsed": true,
           "planCode": "2501276"
         },
         {
@@ -1235,7 +1235,7 @@
           "examTag": ""
         }
       ],
-      "collapsed": false,
+      "collapsed": true,
       "planCode": "2501276"
     },
     {
