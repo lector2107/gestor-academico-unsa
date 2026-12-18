@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797599971559,
+  "updatedAt": 1797600300802,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -15,7 +15,7 @@
             "total": 24
           },
           "nextExamDate": "",
-          "notes": "Sustitutorio con 12 reemplaza Ex1 (6). Acumulado real: 7.62 en 64%.",
+          "notes": "Sustitutorio con 11 reemplaza Ex1 (6).",
           "tasks": [
             {
               "id": "t-f1",
@@ -25,7 +25,7 @@
           ],
           "substitutory": {
             "enabled": true,
-            "grade": "12"
+            "grade": "11"
           },
           "evaluations": [
             {
@@ -39,7 +39,7 @@
               "id": "f-ex1",
               "name": "Ex1",
               "weight": 16,
-              "grade": "11",
+              "grade": "6",
               "examTag": "ex1"
             },
             {
@@ -60,14 +60,14 @@
               "id": "f-ec3",
               "name": "EC3",
               "weight": 18,
-              "grade": "5",
+              "grade": "",
               "examTag": ""
             },
             {
               "id": "f-ex3",
               "name": "Ex3",
               "weight": 18,
-              "grade": "9",
+              "grade": "",
               "examTag": ""
             }
           ],
@@ -124,11 +124,11 @@
             "total": 22
           },
           "nextExamDate": "",
-          "notes": "",
+          "notes": "Sustitutorio con 14 reemplaza Ex1 (11).",
           "tasks": [],
           "substitutory": {
-            "enabled": false,
-            "grade": ""
+            "enabled": true,
+            "grade": "14"
           },
           "evaluations": [
             {
@@ -162,15 +162,15 @@
             {
               "id": "p-ec3",
               "name": "EC3",
-              "weight": 25,
-              "grade": "",
+              "weight": 30,
+              "grade": "17",
               "examTag": ""
             },
             {
               "id": "p-ex3",
               "name": "Ex3",
-              "weight": 25,
-              "grade": "",
+              "weight": 20,
+              "grade": "20",
               "examTag": ""
             }
           ],
@@ -210,15 +210,8 @@
             {
               "id": "lp-ec3",
               "name": "EC3",
-              "weight": 30,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "lp-fin",
-              "name": "Ex. Final Lab",
-              "weight": 30,
-              "grade": "",
+              "weight": 60,
+              "grade": "17",
               "examTag": ""
             }
           ],
@@ -273,14 +266,14 @@
               "id": "al-ec3",
               "name": "EC3",
               "weight": 20,
-              "grade": "14",
+              "grade": "",
               "examTag": ""
             },
             {
               "id": "al-ex3",
               "name": "Ex3",
               "weight": 20,
-              "grade": "0",
+              "grade": "13",
               "examTag": ""
             }
           ],
@@ -335,14 +328,14 @@
               "id": "c2-ec3",
               "name": "EC3",
               "weight": 20,
-              "grade": "",
+              "grade": "16",
               "examTag": ""
             },
             {
               "id": "c2-ex3",
               "name": "Ex3",
               "weight": 20,
-              "grade": "",
+              "grade": "13",
               "examTag": ""
             }
           ],
@@ -396,15 +389,15 @@
             {
               "id": "lg-ec3",
               "name": "EC3",
-              "weight": 20,
-              "grade": "",
+              "weight": 25,
+              "grade": "19",
               "examTag": ""
             },
             {
               "id": "lg-ex3",
               "name": "Ex3",
-              "weight": 15,
-              "grade": "",
+              "weight": 10,
+              "grade": "19",
               "examTag": ""
             }
           ],
@@ -552,7 +545,7 @@
         "total": 24
       },
       "nextExamDate": "",
-      "notes": "Sustitutorio con 12 reemplaza Ex1 (6). Acumulado real: 7.62 en 64%.",
+      "notes": "Sustitutorio con 11 reemplaza Ex1 (6).",
       "tasks": [
         {
           "id": "t-f1",
@@ -562,7 +555,7 @@
       ],
       "substitutory": {
         "enabled": true,
-        "grade": "12"
+        "grade": "11"
       },
       "evaluations": [
         {
@@ -576,7 +569,7 @@
           "id": "f-ex1",
           "name": "Ex1",
           "weight": 16,
-          "grade": "11",
+          "grade": "6",
           "examTag": "ex1"
         },
         {
@@ -597,14 +590,14 @@
           "id": "f-ec3",
           "name": "EC3",
           "weight": 18,
-          "grade": "5",
+          "grade": "",
           "examTag": ""
         },
         {
           "id": "f-ex3",
           "name": "Ex3",
           "weight": 18,
-          "grade": "9",
+          "grade": "",
           "examTag": ""
         }
       ],
@@ -661,11 +654,11 @@
         "total": 22
       },
       "nextExamDate": "",
-      "notes": "",
+      "notes": "Sustitutorio con 14 reemplaza Ex1 (11).",
       "tasks": [],
       "substitutory": {
-        "enabled": false,
-        "grade": ""
+        "enabled": true,
+        "grade": "14"
       },
       "evaluations": [
         {
@@ -699,15 +692,15 @@
         {
           "id": "p-ec3",
           "name": "EC3",
-          "weight": 25,
-          "grade": "",
+          "weight": 30,
+          "grade": "17",
           "examTag": ""
         },
         {
           "id": "p-ex3",
           "name": "Ex3",
-          "weight": 25,
-          "grade": "",
+          "weight": 20,
+          "grade": "20",
           "examTag": ""
         }
       ],
@@ -747,15 +740,8 @@
         {
           "id": "lp-ec3",
           "name": "EC3",
-          "weight": 30,
-          "grade": "",
-          "examTag": ""
-        },
-        {
-          "id": "lp-fin",
-          "name": "Ex. Final Lab",
-          "weight": 30,
-          "grade": "",
+          "weight": 60,
+          "grade": "17",
           "examTag": ""
         }
       ],
@@ -810,14 +796,14 @@
           "id": "al-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "14",
+          "grade": "",
           "examTag": ""
         },
         {
           "id": "al-ex3",
           "name": "Ex3",
           "weight": 20,
-          "grade": "0",
+          "grade": "13",
           "examTag": ""
         }
       ],
@@ -872,14 +858,14 @@
           "id": "c2-ec3",
           "name": "EC3",
           "weight": 20,
-          "grade": "",
+          "grade": "16",
           "examTag": ""
         },
         {
           "id": "c2-ex3",
           "name": "Ex3",
           "weight": 20,
-          "grade": "",
+          "grade": "13",
           "examTag": ""
         }
       ],
@@ -933,15 +919,15 @@
         {
           "id": "lg-ec3",
           "name": "EC3",
-          "weight": 20,
-          "grade": "",
+          "weight": 25,
+          "grade": "19",
           "examTag": ""
         },
         {
           "id": "lg-ex3",
           "name": "Ex3",
-          "weight": 15,
-          "grade": "",
+          "weight": 10,
+          "grade": "19",
           "examTag": ""
         }
       ],
