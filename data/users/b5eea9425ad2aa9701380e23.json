@@ -1,6 +1,6 @@
 {
-  "updatedAt": 1797627146790,
-  "activeSemester": "2026-B",
+  "updatedAt": 1797627362975,
+  "activeSemester": "2027-A",
   "semesters": {
     "2026-B": {
       "targetGrade": 10.5,
@@ -542,10 +542,12 @@
       "targetGrade": 10.5,
       "courses": [
         {
-          "id": "fisica-2",
-          "shortName": "Física II",
-          "name": "Física II (Electricidad y Magnetismo)",
-          "credits": 4,
+          "id": "plan-2502115",
+          "planCode": "2502115",
+          "shortName": "Fundamentos de l",
+          "name": "Fundamentos de la Ciencia de Datos",
+          "credits": 2,
+          "collapsed": false,
           "attendance": {
             "attended": 0,
             "total": 0
@@ -559,56 +561,56 @@
           },
           "evaluations": [
             {
-              "id": "f-ec1",
+              "id": "plan-2502115-ec1",
               "name": "EC1",
               "weight": 15,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "f-ex1",
+              "id": "plan-2502115-ex1",
               "name": "Ex1",
-              "weight": 16,
+              "weight": 15,
               "grade": "",
               "examTag": "ex1"
             },
             {
-              "id": "f-ec2",
+              "id": "plan-2502115-ec2",
               "name": "EC2",
               "weight": 15,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "f-ex2",
+              "id": "plan-2502115-ex2",
               "name": "Ex2",
-              "weight": 18,
+              "weight": 15,
               "grade": "",
               "examTag": "ex2"
             },
             {
-              "id": "f-ec3",
+              "id": "plan-2502115-ec3",
               "name": "EC3",
-              "weight": 18,
+              "weight": 20,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "f-ex3",
+              "id": "plan-2502115-ex3",
               "name": "Ex3",
-              "weight": 18,
+              "weight": 20,
               "grade": "",
               "examTag": ""
             }
-          ],
-          "collapsed": true,
-          "planCode": "2501288"
+          ]
         },
         {
-          "id": "lab-fisica-2",
-          "shortName": "Lab. Fís II",
-          "name": "Laboratorio de Física II",
-          "credits": 1,
+          "id": "plan-2502116",
+          "planCode": "2502116",
+          "shortName": "Química para Con",
+          "name": "Química para Control de Procesos",
+          "credits": 2,
+          "collapsed": false,
           "attendance": {
             "attended": 0,
             "total": 0
@@ -622,98 +624,413 @@
           },
           "evaluations": [
             {
-              "id": "lf-ec1",
+              "id": "plan-2502116-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502116-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502116-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502116-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502116-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502116-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502117",
+          "planCode": "2502117",
+          "shortName": "Ciudadanía e Int",
+          "name": "Ciudadanía e Interculturalidad",
+          "credits": 2,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502117-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502117-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502117-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502117-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502117-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502117-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502118",
+          "planCode": "2502118",
+          "shortName": "Matemáticas Disc",
+          "name": "Matemáticas Discretas",
+          "credits": 4,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502118-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502118-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502118-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502118-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502118-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502118-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502119",
+          "planCode": "2502119",
+          "shortName": "Ecuaciones Difer",
+          "name": "Ecuaciones Diferenciales",
+          "credits": 4,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502119-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502119-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502119-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502119-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502119-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502119-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502120",
+          "planCode": "2502120",
+          "shortName": "Física III (Flui",
+          "name": "Física III (Fluidos y Termodinámica)",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502120-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502120-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502120-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502120-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502120-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502120-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502121",
+          "planCode": "2502121",
+          "shortName": "Circuitos Eléctr",
+          "name": "Circuitos Eléctricos I",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502121-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502121-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502121-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502121-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502121-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502121-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502177",
+          "planCode": "2502177",
+          "shortName": "Lab. Química par",
+          "name": "Laboratorio de Química para Control de Procesos",
+          "credits": 1,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502177-ec1",
               "name": "EC1",
               "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "lf-ec2",
+              "id": "plan-2502177-ec2",
               "name": "EC2",
               "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "lf-ec3",
+              "id": "plan-2502177-ec3",
               "name": "EC3",
               "weight": 34,
               "grade": "",
               "examTag": ""
             }
-          ],
-          "collapsed": false,
-          "planCode": "2501276"
+          ]
         },
         {
-          "id": "prog-2",
-          "shortName": "Prog. II",
-          "name": "Programación para Electrónica II",
-          "credits": 4,
-          "attendance": {
-            "attended": 0,
-            "total": 0
-          },
-          "nextExamDate": "",
-          "notes": "",
-          "tasks": [],
-          "substitutory": {
-            "enabled": false,
-            "grade": ""
-          },
-          "evaluations": [
-            {
-              "id": "p-ec1",
-              "name": "EC1",
-              "weight": 15,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "p-ex1",
-              "name": "Ex1",
-              "weight": 10,
-              "grade": "",
-              "examTag": "ex1"
-            },
-            {
-              "id": "p-ec2",
-              "name": "EC2",
-              "weight": 15,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "p-ex2",
-              "name": "Ex2",
-              "weight": 10,
-              "grade": "",
-              "examTag": "ex2"
-            },
-            {
-              "id": "p-ec3",
-              "name": "EC3",
-              "weight": 25,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "p-ex3",
-              "name": "Ex3",
-              "weight": 25,
-              "grade": "",
-              "examTag": ""
-            }
-          ],
-          "collapsed": false,
-          "planCode": "2501287"
-        },
-        {
-          "id": "lab-prog-2",
-          "shortName": "Lab. Prog II",
-          "name": "Laboratorio de Programación para Electrónica II",
+          "id": "plan-2502178",
+          "planCode": "2502178",
+          "shortName": "Lab. Física III ",
+          "name": "Laboratorio de Física III (Fluidos y Termodinámica)",
           "credits": 1,
+          "collapsed": false,
           "attendance": {
             "attended": 0,
             "total": 0
@@ -727,42 +1044,35 @@
           },
           "evaluations": [
             {
-              "id": "lp-ec1",
+              "id": "plan-2502178-ec1",
               "name": "EC1",
-              "weight": 20,
+              "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "lp-ec2",
+              "id": "plan-2502178-ec2",
               "name": "EC2",
-              "weight": 20,
+              "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "lp-ec3",
+              "id": "plan-2502178-ec3",
               "name": "EC3",
-              "weight": 30,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "lp-fin",
-              "name": "Ex. Final Lab",
-              "weight": 30,
+              "weight": 34,
               "grade": "",
               "examTag": ""
             }
-          ],
-          "collapsed": false,
-          "planCode": "2501286"
+          ]
         },
         {
-          "id": "algebra-lineal",
-          "shortName": "Álg. Lineal",
-          "name": "Álgebra Lineal",
-          "credits": 4,
+          "id": "plan-2502179",
+          "planCode": "2502179",
+          "shortName": "Lab. Circuitos E",
+          "name": "Laboratorio de Circuitos Eléctricos I",
+          "credits": 1,
+          "collapsed": false,
           "attendance": {
             "attended": 0,
             "total": 0
@@ -776,113 +1086,27 @@
           },
           "evaluations": [
             {
-              "id": "al-ec1",
+              "id": "plan-2502179-ec1",
               "name": "EC1",
-              "weight": 15,
+              "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "al-ex1",
-              "name": "Ex1",
-              "weight": 15,
-              "grade": "",
-              "examTag": "ex1"
-            },
-            {
-              "id": "al-ec2",
+              "id": "plan-2502179-ec2",
               "name": "EC2",
-              "weight": 15,
+              "weight": 33,
               "grade": "",
               "examTag": ""
             },
             {
-              "id": "al-ex2",
-              "name": "Ex2",
-              "weight": 15,
-              "grade": "",
-              "examTag": "ex2"
-            },
-            {
-              "id": "al-ec3",
+              "id": "plan-2502179-ec3",
               "name": "EC3",
-              "weight": 20,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "al-ex3",
-              "name": "Ex3",
-              "weight": 20,
+              "weight": 34,
               "grade": "",
               "examTag": ""
             }
-          ],
-          "collapsed": false,
-          "planCode": "2501210"
-        },
-        {
-          "id": "calculo-2",
-          "shortName": "Cálculo II",
-          "name": "Cálculo II",
-          "credits": 4,
-          "attendance": {
-            "attended": 0,
-            "total": 0
-          },
-          "nextExamDate": "",
-          "notes": "",
-          "tasks": [],
-          "substitutory": {
-            "enabled": false,
-            "grade": ""
-          },
-          "evaluations": [
-            {
-              "id": "c2-ec1",
-              "name": "EC1",
-              "weight": 15,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "c2-ex1",
-              "name": "Ex1",
-              "weight": 15,
-              "grade": "",
-              "examTag": "ex1"
-            },
-            {
-              "id": "c2-ec2",
-              "name": "EC2",
-              "weight": 15,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "c2-ex2",
-              "name": "Ex2",
-              "weight": 15,
-              "grade": "",
-              "examTag": "ex2"
-            },
-            {
-              "id": "c2-ec3",
-              "name": "EC3",
-              "weight": 20,
-              "grade": "",
-              "examTag": ""
-            },
-            {
-              "id": "c2-ex3",
-              "name": "Ex3",
-              "weight": 20,
-              "grade": "",
-              "examTag": ""
-            }
-          ],
-          "collapsed": false,
-          "planCode": "2501211"
+          ]
         }
       ]
     }
@@ -904,82 +1128,15 @@
   "ppaPrevCredits": 44,
   "courses": [
     {
-      "id": "fisica-2",
-      "shortName": "Física II",
-      "name": "Física II (Electricidad y Magnetismo)",
-      "credits": 4,
-      "attendance": {
-        "attended": 22,
-        "total": 24
-      },
-      "nextExamDate": "",
-      "notes": "Sustitutorio con 11 reemplaza Ex1 (6).",
-      "tasks": [
-        {
-          "id": "t-f1",
-          "text": "Repasar Inducción de Faraday y Circuito RCL",
-          "done": false
-        }
-      ],
-      "substitutory": {
-        "enabled": true,
-        "grade": "11"
-      },
-      "evaluations": [
-        {
-          "id": "f-ec1",
-          "name": "EC1",
-          "weight": 15,
-          "grade": "14",
-          "examTag": ""
-        },
-        {
-          "id": "f-ex1",
-          "name": "Ex1",
-          "weight": 16,
-          "grade": "2",
-          "examTag": "ex1"
-        },
-        {
-          "id": "f-ec2",
-          "name": "EC2",
-          "weight": 15,
-          "grade": "12",
-          "examTag": ""
-        },
-        {
-          "id": "f-ex2",
-          "name": "Ex2",
-          "weight": 18,
-          "grade": "10",
-          "examTag": "ex2"
-        },
-        {
-          "id": "f-ec3",
-          "name": "EC3",
-          "weight": 19,
-          "grade": "10",
-          "examTag": ""
-        },
-        {
-          "id": "f-ex3",
-          "name": "Ex3",
-          "weight": 17,
-          "grade": "7",
-          "examTag": ""
-        }
-      ],
+      "id": "plan-2502115",
+      "planCode": "2502115",
+      "shortName": "Fundamentos de l",
+      "name": "Fundamentos de la Ciencia de Datos",
+      "credits": 2,
       "collapsed": false,
-      "planCode": "2501288"
-    },
-    {
-      "id": "lab-fisica-2",
-      "shortName": "Lab. Fís II",
-      "name": "Laboratorio de Física II",
-      "credits": 1,
       "attendance": {
-        "attended": 10,
-        "total": 10
+        "attended": 0,
+        "total": 0
       },
       "nextExamDate": "",
       "notes": "",
@@ -990,101 +1147,479 @@
       },
       "evaluations": [
         {
-          "id": "lf-ec1",
+          "id": "plan-2502115-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502115-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502115-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502115-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502115-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502115-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502116",
+      "planCode": "2502116",
+      "shortName": "Química para Con",
+      "name": "Química para Control de Procesos",
+      "credits": 2,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502116-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502116-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502116-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502116-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502116-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502116-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502117",
+      "planCode": "2502117",
+      "shortName": "Ciudadanía e Int",
+      "name": "Ciudadanía e Interculturalidad",
+      "credits": 2,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502117-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502117-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502117-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502117-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502117-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502117-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502118",
+      "planCode": "2502118",
+      "shortName": "Matemáticas Disc",
+      "name": "Matemáticas Discretas",
+      "credits": 4,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502118-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502118-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502118-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502118-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502118-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502118-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502119",
+      "planCode": "2502119",
+      "shortName": "Ecuaciones Difer",
+      "name": "Ecuaciones Diferenciales",
+      "credits": 4,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502119-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502119-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502119-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502119-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502119-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502119-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502120",
+      "planCode": "2502120",
+      "shortName": "Física III (Flui",
+      "name": "Física III (Fluidos y Termodinámica)",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502120-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502120-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502120-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502120-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502120-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502120-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502121",
+      "planCode": "2502121",
+      "shortName": "Circuitos Eléctr",
+      "name": "Circuitos Eléctricos I",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502121-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502121-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502121-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502121-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502121-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502121-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502177",
+      "planCode": "2502177",
+      "shortName": "Lab. Química par",
+      "name": "Laboratorio de Química para Control de Procesos",
+      "credits": 1,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502177-ec1",
           "name": "EC1",
           "weight": 33,
-          "grade": "18",
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "lf-ec2",
+          "id": "plan-2502177-ec2",
           "name": "EC2",
           "weight": 33,
-          "grade": "18",
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "lf-ec3",
+          "id": "plan-2502177-ec3",
           "name": "EC3",
           "weight": 34,
           "grade": "",
           "examTag": ""
         }
-      ],
-      "collapsed": false,
-      "planCode": "2501276"
+      ]
     },
     {
-      "id": "prog-2",
-      "shortName": "Prog. II",
-      "name": "Programación para Electrónica II",
-      "credits": 4,
-      "attendance": {
-        "attended": 20,
-        "total": 22
-      },
-      "nextExamDate": "",
-      "notes": "Sustitutorio con 14 reemplaza Ex1 (11).",
-      "tasks": [],
-      "substitutory": {
-        "enabled": true,
-        "grade": "14"
-      },
-      "evaluations": [
-        {
-          "id": "p-ec1",
-          "name": "EC1",
-          "weight": 15,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "p-ex1",
-          "name": "Ex1",
-          "weight": 10,
-          "grade": "11",
-          "examTag": "ex1"
-        },
-        {
-          "id": "p-ec2",
-          "name": "EC2",
-          "weight": 15,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "p-ex2",
-          "name": "Ex2",
-          "weight": 10,
-          "grade": "19",
-          "examTag": "ex2"
-        },
-        {
-          "id": "p-ec3",
-          "name": "EC3",
-          "weight": 30,
-          "grade": "17",
-          "examTag": ""
-        },
-        {
-          "id": "p-ex3",
-          "name": "Ex3",
-          "weight": 20,
-          "grade": "20",
-          "examTag": ""
-        }
-      ],
-      "collapsed": false,
-      "planCode": "2501287"
-    },
-    {
-      "id": "lab-prog-2",
-      "shortName": "Lab. Prog II",
-      "name": "Laboratorio de Programación para Electrónica II",
+      "id": "plan-2502178",
+      "planCode": "2502178",
+      "shortName": "Lab. Física III ",
+      "name": "Laboratorio de Física III (Fluidos y Termodinámica)",
       "credits": 1,
+      "collapsed": false,
       "attendance": {
-        "attended": 10,
-        "total": 10
+        "attended": 0,
+        "total": 0
       },
       "nextExamDate": "",
       "notes": "",
@@ -1095,38 +1630,38 @@
       },
       "evaluations": [
         {
-          "id": "lp-ec1",
+          "id": "plan-2502178-ec1",
           "name": "EC1",
-          "weight": 20,
-          "grade": "17",
+          "weight": 33,
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "lp-ec2",
+          "id": "plan-2502178-ec2",
           "name": "EC2",
-          "weight": 20,
-          "grade": "18",
+          "weight": 33,
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "lp-ec3",
+          "id": "plan-2502178-ec3",
           "name": "EC3",
-          "weight": 60,
-          "grade": "17",
+          "weight": 34,
+          "grade": "",
           "examTag": ""
         }
-      ],
-      "collapsed": false,
-      "planCode": "2501286"
+      ]
     },
     {
-      "id": "algebra-lineal",
-      "shortName": "Álg. Lineal",
-      "name": "Álgebra Lineal",
-      "credits": 4,
+      "id": "plan-2502179",
+      "planCode": "2502179",
+      "shortName": "Lab. Circuitos E",
+      "name": "Laboratorio de Circuitos Eléctricos I",
+      "credits": 1,
+      "collapsed": false,
       "attendance": {
-        "attended": 21,
-        "total": 24
+        "attended": 0,
+        "total": 0
       },
       "nextExamDate": "",
       "notes": "",
@@ -1137,302 +1672,27 @@
       },
       "evaluations": [
         {
-          "id": "al-ec1",
+          "id": "plan-2502179-ec1",
           "name": "EC1",
-          "weight": 15,
-          "grade": "13",
+          "weight": 33,
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "al-ex1",
-          "name": "Ex1",
-          "weight": 15,
-          "grade": "14",
-          "examTag": "ex1"
-        },
-        {
-          "id": "al-ec2",
+          "id": "plan-2502179-ec2",
           "name": "EC2",
-          "weight": 15,
-          "grade": "18",
+          "weight": 33,
+          "grade": "",
           "examTag": ""
         },
         {
-          "id": "al-ex2",
-          "name": "Ex2",
-          "weight": 15,
-          "grade": "13",
-          "examTag": "ex2"
-        },
-        {
-          "id": "al-ec3",
+          "id": "plan-2502179-ec3",
           "name": "EC3",
-          "weight": 20,
-          "grade": "12",
-          "examTag": ""
-        },
-        {
-          "id": "al-ex3",
-          "name": "Ex3",
-          "weight": 20,
-          "grade": "13",
+          "weight": 34,
+          "grade": "",
           "examTag": ""
         }
-      ],
-      "collapsed": false,
-      "planCode": "2501210"
-    },
-    {
-      "id": "calculo-2",
-      "shortName": "Cálculo II",
-      "name": "Cálculo II",
-      "credits": 4,
-      "attendance": {
-        "attended": 22,
-        "total": 24
-      },
-      "nextExamDate": "",
-      "notes": "",
-      "tasks": [],
-      "substitutory": {
-        "enabled": false,
-        "grade": ""
-      },
-      "evaluations": [
-        {
-          "id": "c2-ec1",
-          "name": "EC1",
-          "weight": 15,
-          "grade": "14",
-          "examTag": ""
-        },
-        {
-          "id": "c2-ex1",
-          "name": "Ex1",
-          "weight": 15,
-          "grade": "15",
-          "examTag": "ex1"
-        },
-        {
-          "id": "c2-ec2",
-          "name": "EC2",
-          "weight": 15,
-          "grade": "16",
-          "examTag": ""
-        },
-        {
-          "id": "c2-ex2",
-          "name": "Ex2",
-          "weight": 15,
-          "grade": "16",
-          "examTag": "ex2"
-        },
-        {
-          "id": "c2-ec3",
-          "name": "EC3",
-          "weight": 20,
-          "grade": "16",
-          "examTag": ""
-        },
-        {
-          "id": "c2-ex3",
-          "name": "Ex3",
-          "weight": 20,
-          "grade": "13",
-          "examTag": ""
-        }
-      ],
-      "collapsed": false,
-      "planCode": "2501211"
-    },
-    {
-      "id": "linguistica",
-      "shortName": "Lingüística",
-      "name": "Lingüística, Comprensión y Redacción Académica",
-      "credits": 3,
-      "attendance": {
-        "attended": 18,
-        "total": 20
-      },
-      "nextExamDate": "",
-      "notes": "",
-      "tasks": [],
-      "substitutory": {
-        "enabled": false,
-        "grade": ""
-      },
-      "evaluations": [
-        {
-          "id": "lg-ec1",
-          "name": "EC1",
-          "weight": 20,
-          "grade": "17",
-          "examTag": ""
-        },
-        {
-          "id": "lg-ex1",
-          "name": "Ex1",
-          "weight": 10,
-          "grade": "16",
-          "examTag": "ex1"
-        },
-        {
-          "id": "lg-ec2",
-          "name": "EC2",
-          "weight": 25,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "lg-ex2",
-          "name": "Ex2",
-          "weight": 10,
-          "grade": "8",
-          "examTag": "ex2"
-        },
-        {
-          "id": "lg-ec3",
-          "name": "EC3",
-          "weight": 25,
-          "grade": "19",
-          "examTag": ""
-        },
-        {
-          "id": "lg-ex3",
-          "name": "Ex3",
-          "weight": 10,
-          "grade": "19",
-          "examTag": ""
-        }
-      ],
-      "collapsed": false,
-      "planCode": "2501208"
-    },
-    {
-      "id": "realidad-nacional",
-      "shortName": "Real. Nac.",
-      "name": "Realidad Nacional",
-      "credits": 3,
-      "attendance": {
-        "attended": 16,
-        "total": 18
-      },
-      "nextExamDate": "",
-      "notes": "",
-      "tasks": [],
-      "substitutory": {
-        "enabled": false,
-        "grade": ""
-      },
-      "evaluations": [
-        {
-          "id": "rn-ec1",
-          "name": "EC1",
-          "weight": 20,
-          "grade": "15",
-          "examTag": ""
-        },
-        {
-          "id": "rn-ex1",
-          "name": "Ex1",
-          "weight": 10,
-          "grade": "13",
-          "examTag": "ex1"
-        },
-        {
-          "id": "rn-ec2",
-          "name": "EC2",
-          "weight": 25,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "rn-ex2",
-          "name": "Ex2",
-          "weight": 10,
-          "grade": "17",
-          "examTag": "ex2"
-        },
-        {
-          "id": "rn-ec3",
-          "name": "EC3",
-          "weight": 20,
-          "grade": "17",
-          "examTag": ""
-        },
-        {
-          "id": "rn-ex3",
-          "name": "Ex3",
-          "weight": 15,
-          "grade": "17",
-          "examTag": ""
-        }
-      ],
-      "collapsed": false,
-      "planCode": "2501209"
-    },
-    {
-      "id": "ingles-basico",
-      "shortName": "Inglés Bás.",
-      "name": "Inglés Básico",
-      "credits": 2,
-      "attendance": {
-        "attended": 16,
-        "total": 18
-      },
-      "nextExamDate": "",
-      "notes": "",
-      "tasks": [],
-      "substitutory": {
-        "enabled": false,
-        "grade": ""
-      },
-      "evaluations": [
-        {
-          "id": "ib-ec1",
-          "name": "EC1",
-          "weight": 20,
-          "grade": "17",
-          "examTag": ""
-        },
-        {
-          "id": "ib-ex1",
-          "name": "Ex1",
-          "weight": 10,
-          "grade": "20",
-          "examTag": "ex1"
-        },
-        {
-          "id": "ib-ec2",
-          "name": "EC2",
-          "weight": 20,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "ib-ex2",
-          "name": "Ex2",
-          "weight": 10,
-          "grade": "14",
-          "examTag": "ex2"
-        },
-        {
-          "id": "ib-ec3",
-          "name": "EC3",
-          "weight": 20,
-          "grade": "18",
-          "examTag": ""
-        },
-        {
-          "id": "ib-ex3",
-          "name": "Ex3",
-          "weight": 20,
-          "grade": "20",
-          "examTag": ""
-        }
-      ],
-      "collapsed": false,
-      "planCode": "2501213"
+      ]
     }
   ]
 }
