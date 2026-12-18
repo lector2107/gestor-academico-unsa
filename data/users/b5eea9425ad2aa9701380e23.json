@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797626315305,
+  "updatedAt": 1797627146790,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -71,7 +71,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501288"
         },
         {
           "id": "lab-fisica-2",
@@ -112,7 +113,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501276"
         },
         {
           "id": "prog-2",
@@ -174,7 +176,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501287"
         },
         {
           "id": "lab-prog-2",
@@ -215,7 +218,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501286"
         },
         {
           "id": "algebra-lineal",
@@ -277,7 +281,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501210"
         },
         {
           "id": "calculo-2",
@@ -339,7 +344,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501211"
         },
         {
           "id": "linguistica",
@@ -401,7 +407,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501208"
         },
         {
           "id": "realidad-nacional",
@@ -463,7 +470,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501209"
         },
         {
           "id": "ingles-basico",
@@ -525,7 +533,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501213"
         }
       ]
     },
@@ -592,7 +601,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": true
+          "collapsed": true,
+          "planCode": "2501288"
         },
         {
           "id": "lab-fisica-2",
@@ -633,7 +643,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501276"
         },
         {
           "id": "prog-2",
@@ -695,7 +706,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501287"
         },
         {
           "id": "lab-prog-2",
@@ -743,7 +755,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501286"
         },
         {
           "id": "algebra-lineal",
@@ -805,7 +818,8 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501210"
         },
         {
           "id": "calculo-2",
@@ -867,11 +881,23 @@
               "examTag": ""
             }
           ],
-          "collapsed": false
+          "collapsed": false,
+          "planCode": "2501211"
         }
       ]
     }
   },
+  "passedPlanCodes": [
+    "2501101",
+    "2501102",
+    "2501103",
+    "2501104",
+    "2501107",
+    "2501174",
+    "2501175",
+    "2501176",
+    "2501177"
+  ],
   "deadlines": [],
   "targetGrade": 10.5,
   "ppaPrevAvg": 14.5,
@@ -943,7 +969,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501288"
     },
     {
       "id": "lab-fisica-2",
@@ -984,7 +1011,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501276"
     },
     {
       "id": "prog-2",
@@ -1046,7 +1074,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501287"
     },
     {
       "id": "lab-prog-2",
@@ -1087,7 +1116,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501286"
     },
     {
       "id": "algebra-lineal",
@@ -1149,7 +1179,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501210"
     },
     {
       "id": "calculo-2",
@@ -1211,7 +1242,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501211"
     },
     {
       "id": "linguistica",
@@ -1273,7 +1305,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501208"
     },
     {
       "id": "realidad-nacional",
@@ -1335,7 +1368,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501209"
     },
     {
       "id": "ingles-basico",
@@ -1397,7 +1431,8 @@
           "examTag": ""
         }
       ],
-      "collapsed": false
+      "collapsed": false,
+      "planCode": "2501213"
     }
   ]
 }
