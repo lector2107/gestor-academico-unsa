@@ -1,0 +1,1141 @@
+{
+  "updatedAt": 1797693043215,
+  "activeSemester": "2027-B",
+  "semesters": {
+    "2027-B": {
+      "targetGrade": 10.5,
+      "courses": [
+        {
+          "id": "plan-2502222",
+          "planCode": "2502222",
+          "shortName": "Ecología y Conse",
+          "name": "Ecología y Conservación Ambiental",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502222-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502222-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502222-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502222-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502222-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502222-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502223",
+          "planCode": "2502223",
+          "shortName": "Matemática Aplic",
+          "name": "Matemática Aplicada a la Ingeniería",
+          "credits": 4,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502223-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502223-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502223-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502223-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502223-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502223-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502224",
+          "planCode": "2502224",
+          "shortName": "Física IV (Ondas",
+          "name": "Física IV (Ondas y Ópticas)",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502224-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502224-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502224-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502224-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502224-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502224-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502225",
+          "planCode": "2502225",
+          "shortName": "Circuitos Eléctr",
+          "name": "Circuitos Eléctricos II",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502225-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502225-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502225-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502225-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502225-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502225-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502226",
+          "planCode": "2502226",
+          "shortName": "Electrónica Digi",
+          "name": "Electrónica Digital",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502226-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502226-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502226-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502226-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502226-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502226-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502227",
+          "planCode": "2502227",
+          "shortName": "Circuitos Electr",
+          "name": "Circuitos Electrónicos I",
+          "credits": 3,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502227-ec1",
+              "name": "EC1",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502227-ex1",
+              "name": "Ex1",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex1"
+            },
+            {
+              "id": "plan-2502227-ec2",
+              "name": "EC2",
+              "weight": 15,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502227-ex2",
+              "name": "Ex2",
+              "weight": 15,
+              "grade": "",
+              "examTag": "ex2"
+            },
+            {
+              "id": "plan-2502227-ec3",
+              "name": "EC3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502227-ex3",
+              "name": "Ex3",
+              "weight": 20,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502280",
+          "planCode": "2502280",
+          "shortName": "Lab. Física IV (",
+          "name": "Laboratorio de Física IV (Ondas y Ópticas)",
+          "credits": 1,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502280-ec1",
+              "name": "EC1",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502280-ec2",
+              "name": "EC2",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502280-ec3",
+              "name": "EC3",
+              "weight": 34,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502281",
+          "planCode": "2502281",
+          "shortName": "Lab. Circuitos E",
+          "name": "Laboratorio de Circuitos Eléctricos II",
+          "credits": 1,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502281-ec1",
+              "name": "EC1",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502281-ec2",
+              "name": "EC2",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502281-ec3",
+              "name": "EC3",
+              "weight": 34,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502282",
+          "planCode": "2502282",
+          "shortName": "Lab. Circuitos E",
+          "name": "Laboratorio de Circuitos Electrónicos I",
+          "credits": 1,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502282-ec1",
+              "name": "EC1",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502282-ec2",
+              "name": "EC2",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502282-ec3",
+              "name": "EC3",
+              "weight": 34,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        },
+        {
+          "id": "plan-2502287",
+          "planCode": "2502287",
+          "shortName": "Lab. Electrónica",
+          "name": "Laboratorio de Electrónica Digital",
+          "credits": 1,
+          "collapsed": false,
+          "attendance": {
+            "attended": 0,
+            "total": 0
+          },
+          "nextExamDate": "",
+          "notes": "",
+          "tasks": [],
+          "substitutory": {
+            "enabled": false,
+            "grade": ""
+          },
+          "evaluations": [
+            {
+              "id": "plan-2502287-ec1",
+              "name": "EC1",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502287-ec2",
+              "name": "EC2",
+              "weight": 33,
+              "grade": "",
+              "examTag": ""
+            },
+            {
+              "id": "plan-2502287-ec3",
+              "name": "EC3",
+              "weight": 34,
+              "grade": "",
+              "examTag": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "passedPlanCodes": [
+    "2501101",
+    "2501102",
+    "2501103",
+    "2501104",
+    "2501107",
+    "2501174",
+    "2501175",
+    "2501176",
+    "2501177",
+    "2501208",
+    "2501209",
+    "2501210",
+    "2501211",
+    "2501213",
+    "2501276",
+    "2501286",
+    "2501287",
+    "2501288",
+    "2502115",
+    "2502116",
+    "2502117",
+    "2502118",
+    "2502119",
+    "2502120",
+    "2502121",
+    "2502177",
+    "2502178",
+    "2502179"
+  ],
+  "deadlines": [],
+  "scheduleCatalog": [],
+  "scheduleSelection": {},
+  "targetGrade": 10.5,
+  "ppaPrevAvg": 14,
+  "ppaPrevCredits": 67,
+  "courses": [
+    {
+      "id": "plan-2502222",
+      "planCode": "2502222",
+      "shortName": "Ecología y Conse",
+      "name": "Ecología y Conservación Ambiental",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502222-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502222-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502222-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502222-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502222-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502222-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502223",
+      "planCode": "2502223",
+      "shortName": "Matemática Aplic",
+      "name": "Matemática Aplicada a la Ingeniería",
+      "credits": 4,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502223-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502223-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502223-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502223-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502223-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502223-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502224",
+      "planCode": "2502224",
+      "shortName": "Física IV (Ondas",
+      "name": "Física IV (Ondas y Ópticas)",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502224-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502224-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502224-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502224-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502224-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502224-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502225",
+      "planCode": "2502225",
+      "shortName": "Circuitos Eléctr",
+      "name": "Circuitos Eléctricos II",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502225-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502225-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502225-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502225-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502225-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502225-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502226",
+      "planCode": "2502226",
+      "shortName": "Electrónica Digi",
+      "name": "Electrónica Digital",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502226-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502226-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502226-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502226-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502226-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502226-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502227",
+      "planCode": "2502227",
+      "shortName": "Circuitos Electr",
+      "name": "Circuitos Electrónicos I",
+      "credits": 3,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502227-ec1",
+          "name": "EC1",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502227-ex1",
+          "name": "Ex1",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex1"
+        },
+        {
+          "id": "plan-2502227-ec2",
+          "name": "EC2",
+          "weight": 15,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502227-ex2",
+          "name": "Ex2",
+          "weight": 15,
+          "grade": "",
+          "examTag": "ex2"
+        },
+        {
+          "id": "plan-2502227-ec3",
+          "name": "EC3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502227-ex3",
+          "name": "Ex3",
+          "weight": 20,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502280",
+      "planCode": "2502280",
+      "shortName": "Lab. Física IV (",
+      "name": "Laboratorio de Física IV (Ondas y Ópticas)",
+      "credits": 1,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502280-ec1",
+          "name": "EC1",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502280-ec2",
+          "name": "EC2",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502280-ec3",
+          "name": "EC3",
+          "weight": 34,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502281",
+      "planCode": "2502281",
+      "shortName": "Lab. Circuitos E",
+      "name": "Laboratorio de Circuitos Eléctricos II",
+      "credits": 1,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502281-ec1",
+          "name": "EC1",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502281-ec2",
+          "name": "EC2",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502281-ec3",
+          "name": "EC3",
+          "weight": 34,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502282",
+      "planCode": "2502282",
+      "shortName": "Lab. Circuitos E",
+      "name": "Laboratorio de Circuitos Electrónicos I",
+      "credits": 1,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502282-ec1",
+          "name": "EC1",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502282-ec2",
+          "name": "EC2",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502282-ec3",
+          "name": "EC3",
+          "weight": 34,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    },
+    {
+      "id": "plan-2502287",
+      "planCode": "2502287",
+      "shortName": "Lab. Electrónica",
+      "name": "Laboratorio de Electrónica Digital",
+      "credits": 1,
+      "collapsed": false,
+      "attendance": {
+        "attended": 0,
+        "total": 0
+      },
+      "nextExamDate": "",
+      "notes": "",
+      "tasks": [],
+      "substitutory": {
+        "enabled": false,
+        "grade": ""
+      },
+      "evaluations": [
+        {
+          "id": "plan-2502287-ec1",
+          "name": "EC1",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502287-ec2",
+          "name": "EC2",
+          "weight": 33,
+          "grade": "",
+          "examTag": ""
+        },
+        {
+          "id": "plan-2502287-ec3",
+          "name": "EC3",
+          "weight": 34,
+          "grade": "",
+          "examTag": ""
+        }
+      ]
+    }
+  ]
+}
