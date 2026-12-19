@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797691034016,
+  "updatedAt": 1797691040820,
   "activeSemester": "2026-B",
   "semesters": {
     "2026-B": {
@@ -1111,17 +1111,7 @@
       ]
     }
   },
-  "passedPlanCodes": [
-    "2501208",
-    "2501209",
-    "2501210",
-    "2501211",
-    "2501213",
-    "2501276",
-    "2501287",
-    "2501286",
-    "2501288"
-  ],
+  "passedPlanCodes": [],
   "deadlines": [],
   "scheduleCatalog": [],
   "scheduleSelection": {},
